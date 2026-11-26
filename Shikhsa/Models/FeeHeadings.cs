@@ -18,8 +18,13 @@ namespace Shikhsa.Models
         public string Text { get; set; }
 
         public int DisplayOrder { get; set; }
+        // 1 = month, 3 = quarter, 6 = half-year, 12 = year
+        // Custom frequency can use null.
+        public int? Months { get; set; }
 
-       
+        public bool IsCustom { get; set; } = false;
+
+
     }
     public class FeeHeading:BaseEntity
     {

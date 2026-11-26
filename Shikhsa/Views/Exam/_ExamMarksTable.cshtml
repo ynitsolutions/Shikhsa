@@ -23,7 +23,7 @@
                                     <div class="fw-bold">@Model.Columns[c].SubjectName</div>
                                     <small>@Model.Columns[c].ExamName</small>
                                     <br />
-                                    <span class="badge bg-primary">@Localizer.Get("Max") : @Model.Columns[c].MaxMarks</span>
+                                    <span class="badge ">@Localizer.Get("Max") : @Model.Columns[c].MaxMarks</span>
                                     <input type="hidden" asp-for="Columns[c].ExamId" />
                                     <input type="hidden" asp-for="Columns[c].SubjectId" />
                                     <input type="hidden" asp-for="Columns[c].MaxMarks" />

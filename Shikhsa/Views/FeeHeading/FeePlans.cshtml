@@ -1,4 +1,5 @@
-﻿@model Shikhsa.ViewModels.FeePlanIndexViewModel
+﻿
+@model Shikhsa.ViewModels.FeePlanIndexViewModel
 @{
     ViewData["Title"] = "Configure Fee Plans";
     var feeHeadings = ViewBag.FeeHeadingList as List<FeeHeading>;
@@ -87,7 +88,7 @@
 <div class="container-fluid mt-2 mt-sm-3">
 
     <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white py-2 py-sm-3">
+        <div class="card-header  text-white py-2 py-sm-3">
             <h4 class="mb-0 fs-5 fs-sm-4">
                 @Localizer.Get("Configure Fee Plans")
             </h4>

@@ -88,6 +88,7 @@ namespace Shikhsa.Models
         public string? HostelName { get; set; }
         [NotMapped]
         public string? TransportName { get; set; }
+        public decimal? DistanceFromSchool { get; set; }
         [ForeignKey("ParentId")]
             public virtual Tbl_Parents? Parent { get; set; }
 
@@ -263,6 +264,7 @@ namespace Shikhsa.Models
         public string? HostelName { get; set; }
         [NotMapped]
         public string? TransportName { get; set; }
+        public decimal? DistanceFromSchool { get; set; }
         [ForeignKey("ParentId")]
         public virtual Tbl_Parents? Parent { get; set; }
         //public virtual Tbl_PreviousSchoolRecord? PreviousSchoolRecord { get; set; }

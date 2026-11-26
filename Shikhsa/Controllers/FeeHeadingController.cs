@@ -13,6 +13,7 @@ using Shikhsa.Models.Common;
 using Shikhsa.Repository;
 using Shikhsa.Services;
 using Shikhsa.ViewModels;
+using Shikhsa.ViewModels.Shikhsa.ViewModels.Transport;
 using System.Text;
 using System.Text.Json;
 
@@ -776,6 +777,245 @@ namespace Shikhsa.Controllers
             {
                 return null;
             }
+        }
+
+        #endregion
+        #region TransportFeePlan
+        
+                [HttpGet]
+    public async Task<IActionResult> TransportFeeConfig(int? id, CancellationToken ct)
+        {
+            var vm = new TransportFeeConfigPageVM
+            {
+                Items = await GetTransportFeeConfigItemsAsync(ct)
+            };
+
+            if (id.HasValue)
+            {
+                var item = await _context.Set<TransportFeeConfig>().Include(x => x.Slabs)
+                    .FirstOrDefaultAsync(x => x.Id == id.Value, ct);
+                if (item != null)
+                {
+                    vm.Form = new TransportFeeConfigFormVM
+                    {
+                        Id = item.Id,
+                        AcademicYearId = item.AcademicYearId,
+                        FeeTypeId = item.FeeTypeId,
+                        FeeBasisId = item.FeeBasisId,
+                        CalculationRuleId = item.CalculationRuleId,
+                        BillingFrequencyId = item.BillingFrequencyId,
+                        DirectionId = item.DirectionId,
+                        PricingModeId = item.PricingModeId,
+                        EffectiveFrom = item.EffectiveFrom,
+                        EffectiveTo = item.EffectiveTo,
+                        FixedAmount = item.FixedAmount,
+                        PerKmRate = item.PerKmRate,
+                        PerTripRate = item.PerTripRate,
+                        MinimumFee = item.MinimumFee,
+                        MaximumFee = item.MaximumFee,
+                        TwoWayMultiplier = item.TwoWayMultiplier,
+                        TwoWayAdditionalAmount = item.TwoWayAdditionalAmount,
+                        Slabs = item.Slabs.OrderBy(s => s.SortOrder).Select(s => new TransportFeeSlabInputVM
+                        { MinKm = s.MinKm, MaxKm = s.MaxKm, Fee = s.Fee }).ToList()
+                    };
+                }
+            }
+
+            if (vm.Form.EffectiveFrom == default) vm.Form.EffectiveFrom = DateOnly.FromDateTime(DateTime.Today);
+            if (vm.Form.EffectiveTo == default) vm.Form.EffectiveTo = DateOnly.FromDateTime(DateTime.Today.AddYears(1));
+            await LoadTransportMasters(vm);
+            return View(vm);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveTransportFeeConfig(TransportFeeConfigPageVM vm, CancellationToken ct)
+        {
+            var form = vm.Form;
+            if (form.EffectiveTo < form.EffectiveFrom) ModelState.AddModelError("Form.EffectiveTo", "Effective To must be on or after Effective From.");
+
+            var slabs = form.Slabs.OrderBy(x => x.MinKm).ToList();
+            for (var i = 0; i < slabs.Count; i++)
+            {
+                if (slabs[i].MaxKm <= slabs[i].MinKm) ModelState.AddModelError("Form.Slabs", "Each slab maximum must be greater than minimum.");
+                if (i > 0 && slabs[i].MinKm <= slabs[i - 1].MaxKm) ModelState.AddModelError("Form.Slabs", "Distance slabs cannot overlap.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+               vm. Items = await GetTransportFeeConfigItemsAsync(ct);
+                return View(vm);
+            }
+
+            TransportFeeConfig entity;
+            if (form.Id == 0)
+            {
+                entity = new TransportFeeConfig();
+                entity.AddedDate = DateTime.UtcNow;
+                entity.AddedBy = User.Identity?.Name;
+                _context.Set<TransportFeeConfig>().Add(entity);
+            }
+            else
+            {
+                entity = await _context.Set<TransportFeeConfig>().Include(x => x.Slabs)
+                    .FirstOrDefaultAsync(x => x.Id == form.Id, ct)
+                    ?? throw new InvalidOperationException("Fee configuration not found.");
+                _context.Set<TransportFeeSlab>().RemoveRange(entity.Slabs);
+                entity.UpdatedDate = DateTime.UtcNow;
+                entity.UpdatedBy = User.Identity?.Name;
+            }
+
+            entity.AcademicYearId = form.AcademicYearId;
+            entity.FeeTypeId = form.FeeTypeId;
+            entity.FeeBasisId = form.FeeBasisId;
+            entity.CalculationRuleId = form.CalculationRuleId;
+            entity.BillingFrequencyId = form.BillingFrequencyId;
+            entity.DirectionId = form.DirectionId;
+            entity.PricingModeId = form.PricingModeId;
+            entity.EffectiveFrom = form.EffectiveFrom;
+            entity.EffectiveTo = form.EffectiveTo;
+            entity.FixedAmount = form.FixedAmount;
+            entity.PerKmRate = form.PerKmRate;
+            entity.PerTripRate = form.PerTripRate;
+            entity.MinimumFee = form.MinimumFee;
+            entity.MaximumFee = form.MaximumFee;
+            entity.TwoWayMultiplier = form.TwoWayMultiplier;
+            entity.TwoWayAdditionalAmount = form.TwoWayAdditionalAmount;
+            entity.Slabs = slabs.Select((s, i) => new TransportFeeSlab
+            {
+                MinKm = s.MinKm,
+                MaxKm = s.MaxKm,
+                Fee = s.Fee,
+                SortOrder = i + 1
+            }).ToList();
+
+            await _context.SaveChangesAsync(ct);
+            TempData["Success"] = "Transport fee configuration saved.";
+            return RedirectToAction(nameof(TransportFeeConfig));
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteTransportFeeConfig(int id, CancellationToken ct)
+        {
+            var entity = await _context.Set<TransportFeeConfig>().FirstOrDefaultAsync(x => x.Id == id, ct);
+            if (entity == null) return NotFound();
+            entity.IsActive = false;
+            entity.UpdatedDate = DateTime.UtcNow;
+            entity.UpdatedBy = User.Identity?.Name;
+            await _context.SaveChangesAsync(ct);
+            TempData["Success"] = "Configuration deactivated.";
+            return RedirectToAction(nameof(TransportFeeConfig));
+        }
+        private async Task LoadTransportMasters(TransportFeeConfigPageVM vm)
+        {
+            vm.AcademicYears = await _context.Batches
+                .Where(x => x.IsActive)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.BatchId.ToString(),
+                    Text = x.AcademicYear
+                }).ToListAsync();
+            vm.BillingFrequencies= await _context.FeeFrequencies
+               .Where(x => x.IsActive)
+               .Select(x => new SelectListItem
+               {
+                   Value = x.FrequencyId.ToString(),
+                   Text = x.Text
+               }).ToListAsync();
+
+            vm.FeeBases = await _context.TransportFeeBases
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.SortOrder)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.Id.ToString(),
+                    Text = x.Name
+                }).ToListAsync();
+
+            vm.CalculationRules = await _context.TransportCalculationRules
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.SortOrder)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.Id.ToString(),
+                    Text = x.Name
+                }).ToListAsync();
+
+            vm.BillingFrequencies = await _context.FeeFrequencies
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.FrequencyId.ToString(),
+                    Text = x.Text
+                }).ToListAsync();
+
+            vm.Directions = GetDataListItems("Transport Directions");
+
+            vm.PricingModes = GetDataListItems("Pricing Modes");
+            vm.FeeTypes = GetDataListItems("Fee Type");
+        }
+        private async Task<List<TransportFeeConfigListItemVM>> GetTransportFeeConfigItemsAsync(CancellationToken ct)
+        {
+            return await _context.Set<TransportFeeConfig>()
+                .AsNoTracking()
+                .OrderByDescending(x => x.AddedDate)
+                .Select(x => new TransportFeeConfigListItemVM
+                {
+                    Id = x.Id,
+
+                    AcademicYearId = x.AcademicYearId,
+                    AcademicYearName = _context.Set<Batches>()
+                        .Where(b => b.BatchId == x.AcademicYearId)
+                        .Select(b => b.AcademicYear)
+                        .FirstOrDefault() ?? "N/A",
+
+                    FeeTypeId = x.FeeTypeId,
+                    FeeTypeName = _context.Set<DataListItem>()
+                        .Where(d => d.DataListItemId == x.FeeTypeId)
+                        .Select(d => d.DataListItemText)
+                        .FirstOrDefault() ?? "N/A",
+                    Frequency = _context.Set<FeeFrequency>()
+                        .Where(d => d.FrequencyId == x.BillingFrequencyId)
+                        .Select(d => d.Text)
+                        .FirstOrDefault() ?? "N/A",
+
+                    FeeBasisId = x.FeeBasisId,
+                    FeeBasisName = _context.Set<TransportFeeBasis>()
+                        .Where(b => b.Id == x.FeeBasisId)
+                        .Select(b => b.Name)
+                        .FirstOrDefault() ?? "N/A",
+
+                    CalculationRuleId = x.CalculationRuleId,
+                    CalculationRuleName = _context.Set<TransportCalculationRule>()
+                        .Where(r => r.Id == x.CalculationRuleId)
+                        .Select(r => r.Name)
+                        .FirstOrDefault() ?? "N/A",
+
+                   DirectionId = x.DirectionId??0,
+                    DirectionName= _context.Set<DataListItem>()
+                        .Where(r => r.DataListItemId == x.DirectionId)
+                        .Select(r => r.DataListItemText)
+                        .FirstOrDefault() ?? "N/A",
+
+                    PricingModeId = x.PricingModeId,
+                    PricingModeName = _context.Set<DataListItem>()
+                        .Where(r => r.DataListItemId == x.DirectionId)
+                        .Select(r => r.DataListItemText)
+                        .FirstOrDefault() ?? "N/A",
+
+                    EffectiveFrom = x.EffectiveFrom,
+                    EffectiveTo = x.EffectiveTo,
+                    IsActive = x.IsActive,
+                    AddedDate = x.AddedDate,
+                    FixedAmounts=x.FixedAmount.ToString()?? "0",
+                    PerKMRate=x.PerKmRate.ToString()?? "0",
+                    PerTripRate=x.PerTripRate.ToString()?? "0",
+                    MinimumAmount=x.MinimumFee.ToString() ?? "0",
+                    MaximumAmount=x.MaximumFee.ToString() ?? "0",
+                    TwoWayMultiplier=x.TwoWayMultiplier.ToString() ?? "0",
+                    TwoWayAdditionalAmount=x.TwoWayAdditionalAmount.ToString() ?? "0"
+                })
+                .ToListAsync(ct);
         }
 
         #endregion

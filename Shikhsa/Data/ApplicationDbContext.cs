@@ -100,6 +100,14 @@ namespace Shikhsa.Data
         public DbSet<SchoolEmailSetting> SchoolEmailSettings { get; set; } = null!;
         public DbSet<PaymentGatewaySettingValue> PaymentGatewaySettingValues { get; set; }
         public DbSet<LeaveApplication> LeaveApplications { get; set; }
+        public DbSet<TransportFeeConfig> TransportFeeConfig { get; set; }
+        public DbSet<TransportFeeDetail> TransportFeeConfigDetails { get; set; }
+        public DbSet<TransportFeeBasis> TransportFeeBases { get; set; }
+        public DbSet<TransportCalculationRule> TransportCalculationRules { get; set; }
+        public DbSet<TransportVehicle> TransportVehicles { get; set; }
+
+        public DbSet<TransportFeeConfigVehicle> TransportFeeConfigVehicles { get; set; }
+        public DbSet<StudentTransportAssignment> StudentTransportAssignments{ get; set; }
         #endregion Fee
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -212,7 +220,7 @@ namespace Shikhsa.Data
             builder.Entity<NotificationTemplateCategory>().HasOne(x => x.NotificationTemplate).WithMany(x => x.NotificationTemplateCategories).HasForeignKey(x => x.NotificationTemplateId).OnDelete(DeleteBehavior.NoAction);
 
             builder.Entity<NotificationTemplateCategory>().HasOne(x => x.NotificationCategory).WithMany(x => x.NotificationTemplateCategories).HasForeignKey(x => x.NotificationCategoryId).OnDelete(DeleteBehavior.NoAction);
-            builder.Entity<FeeFrequency>().HasData(new FeeFrequency{    FrequencyId = 1,    Value = "ONETIME",    Text = "One Time",    DisplayOrder = 1,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) }, new FeeFrequency{    FrequencyId = 2,    Value = "MONTHLY",    Text = "Monthly",    DisplayOrder = 2,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) }, new FeeFrequency{    FrequencyId = 3,    Value = "QUARTERLY",    Text = "Quarterly",    DisplayOrder = 3,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) },new FeeFrequency{    FrequencyId = 4,    Value = "HALFYEARLY",    Text = "Half Yearly",    DisplayOrder = 4,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) },new FeeFrequency{    FrequencyId = 5,    Value = "YEARLY",    Text = "Yearly",    DisplayOrder = 5,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) } );
+            builder.Entity<FeeFrequency>().HasData(new FeeFrequency{    FrequencyId = 1,    Value = "ONETIME",    Text = "One Time", Months=0,   DisplayOrder = 1,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) }, new FeeFrequency{    FrequencyId = 2,    Value = "MONTHLY",    Text = "Monthly",  Months=1,  DisplayOrder = 2,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) }, new FeeFrequency{    FrequencyId = 3,    Value = "QUARTERLY",    Text = "Quarterly", Months=3,   DisplayOrder = 3,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) },new FeeFrequency{    FrequencyId = 4,    Value = "HALFYEARLY",    Text = "Half Yearly",Months=6,    DisplayOrder = 4,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) },new FeeFrequency{    FrequencyId = 5,    Value = "YEARLY",    Text = "Yearly",   Months=12, DisplayOrder = 5,    IsActive = true, AddedDate = new DateTime(2025, 1, 1) } );
             builder.Entity<MenuPermissionItem>().HasOne(x => x.SubMenu).WithMany().HasForeignKey(x => x.SubMenuId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<TuitionFeePlan>().HasOne(x => x.Batch).WithMany().HasForeignKey(x => x.BatchId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<TuitionFeePlan>().HasOne(x => x.FeeHeading).WithMany().HasForeignKey(x => x.FeeHeadingId).OnDelete(DeleteBehavior.Restrict);
@@ -553,6 +561,141 @@ namespace Shikhsa.Data
                 .HasForeignKey(v => v.PaymentGatewaySettingId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<PaymentGatewaySettingValue>()
                 .HasIndex(v => new { v.PaymentGatewaySettingId, v.SettingKey }).IsUnique();
+            //builder.Entity<TransportFeeConfig>().HasMany(x => x.Details).WithOne(x => x.Config).HasForeignKey(x => x.ConfigId).OnDelete(DeleteBehavior.Cascade);
+            //builder.Entity<TransportFeeConfig>().HasIndex(x => new { x.AcademicYearId, x.VehicleId, x.FeeBasis }).IsUnique();
+            builder.Entity<TransportRoute>(e => { e.ToTable("TransportRoutes"); e.HasKey(x => x.Id); e.HasIndex(x => x.RouteCode).IsUnique(); e.Property(x => x.TotalDistanceKm).HasPrecision(10, 2); e.HasMany(x => x.Stops).WithOne(x => x.Route).HasForeignKey(x => x.RouteId).OnDelete(DeleteBehavior.Cascade); });
+
+            builder.Entity<TransportStop>(e => { e.ToTable("TransportStops"); e.HasKey(x => x.Id); e.HasIndex(x => x.StopCode).IsUnique(); e.Property(x => x.Latitude).HasPrecision(10, 7); e.Property(x => x.Longitude).HasPrecision(10, 7); });
+
+            builder.Entity<TransportRouteStop>(e => { e.HasKey(x => x.Id); e.HasIndex(x => new { x.RouteId, x.StopId }).IsUnique(); e.ToTable("TransportRouteStops"); e.HasIndex(x => new { x.RouteId, x.SequenceNo }).IsUnique(); e.Property(x => x.DistanceFromPreviousKm).HasPrecision(10, 2); });
+
+            builder.Entity<TransportZone>(e => { e.ToTable("TransportZones"); e.HasKey(x => x.Id); e.HasIndex(x => x.ZoneCode).IsUnique(); e.HasMany(x => x.Stops).WithOne(x => x.Zone).HasForeignKey(x => x.ZoneId).OnDelete(DeleteBehavior.Cascade); });
+            builder.Entity<TransportZoneStop>(e => { e.ToTable("TransportZoneStops"); e.HasKey(x => x.Id); e.HasIndex(x => new { x.ZoneId, x.StopId }).IsUnique(); });
+            
+            builder.Entity<TransportDriver>(e => { e.ToTable("TransportDrivers"); e.HasKey(x => x.Id); });
+            builder.Entity<TransportVehicleAssignment>(e => { e.ToTable("TransportVehicleAssignments"); e.HasKey(x => x.Id); e.HasIndex(x => new { x.VehicleId, x.EffectiveFrom }); });
+            builder.Entity<TransportFeeConfig>(e => { e.ToTable("TransportFeeConfigs"); e.HasKey(x => x.Id); e.Property(x => x.FixedAmount).HasPrecision(18, 2); e.Property(x => x.PerKmRate).HasPrecision(18, 4); e.Property(x => x.PerTripRate).HasPrecision(18, 2); e.Property(x => x.MinimumFee).HasPrecision(18, 2); e.Property(x => x.MaximumFee).HasPrecision(18, 2); e.Property(x => x.TwoWayMultiplier).HasPrecision(10, 4); e.Property(x => x.TwoWayAdditionalAmount).HasPrecision(18, 2); e.HasMany(x => x.Slabs).WithOne(x => x.FeeConfig).HasForeignKey(x => x.FeeConfigId).OnDelete(DeleteBehavior.Cascade); e.HasIndex(x => new { x.AcademicYearId, x.FeeTypeId, x.EffectiveFrom, x.EffectiveTo }); });
+            builder.Entity<TransportFeeSlab>(e => { e.ToTable("TransportFeeSlabs"); e.HasKey(x => x.Id); e.Property(x => x.MinKm).HasPrecision(10, 2); e.Property(x => x.MaxKm).HasPrecision(10, 2); e.Property(x => x.Fee).HasPrecision(18, 2); e.HasIndex(x => new { x.FeeConfigId, x.MinKm, x.MaxKm }); });
+            //builder.Entity<StudentTransportAssignment>(e => { e.ToTable("StudentTransportAssignments"); e.HasKey(x => x.Id); e.Property(x => x.AgreedFee).HasPrecision(18, 2); e.HasIndex(x => new { x.StudentId, x.AcademicYearId, x.EffectiveFrom, x.EffectiveTo }); });
+            builder.Entity<StudentTransportAssignmentHistory>(e =>{    e.ToTable("StudentTransportAssignmentHistory");    e.HasKey(x => x.Id);});builder.Entity<TransportBillingPeriod>(e => { e.ToTable("TransportBillingPeriods"); e.HasKey(x => x.Id); e.HasIndex(x => new { x.AcademicYearId, x.StartDate, x.EndDate }).IsUnique(); });
+            builder.Entity<TransportFeeDemand>(e => { e.ToTable("TransportFeeDemands"); e.HasKey(x => x.Id); e.Property(x => x.GrossAmount).HasPrecision(18, 2); e.Property(x => x.DiscountAmount).HasPrecision(18, 2); e.Property(x => x.AdjustmentAmount).HasPrecision(18, 2); e.Property(x => x.NetAmount).HasPrecision(18, 2); e.Property(x => x.PaidAmount).HasPrecision(18, 2); e.HasIndex(x => new { x.StudentId, x.AssignmentId, x.BillingPeriodId }).IsUnique(); });
+            builder.Entity<TransportFeeAdjustment>(e => { e.ToTable("TransportFeeAdjustments"); e.HasKey(x => x.Id); e.Property(x => x.Amount).HasPrecision(18, 2); });
+            builder.Entity<TransportFeeLedgerEntry>(e =>{    e.ToTable("TransportFeeLedger");    e.HasKey(x => x.Id);    e.Property(x => x.Debit).HasPrecision(18, 2);    e.Property(x => x.Credit).HasPrecision(18, 2);    e.HasIndex(x => new { x.StudentId, x.TransactionDate });});
+            var transportSeedDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Unspecified);
+            builder.Entity<TransportFeeBasis>().HasData(new TransportFeeBasis { Id = 1, Code = "ROUTE", Name = "Route Based", RequiresRoute = true, SortOrder = 1,AddedDate = transportSeedDate }, new TransportFeeBasis { Id = 2, Code = "STOP", Name = "Stop Based", AddedDate = transportSeedDate, RequiresStop = true, SortOrder = 2 }, new TransportFeeBasis { Id = 3, Code = "DISTANCE", Name = "Distance Based", RequiresDistance = true, AddedDate = transportSeedDate, SortOrder = 3 }, new TransportFeeBasis { Id = 4, Code = "ZONE", Name = "Zone Based", RequiresZone = true, AddedDate = transportSeedDate, SortOrder = 4 }, new TransportFeeBasis { Id = 5, Code = "FIXED", Name = "Fixed Fee", AddedDate = transportSeedDate, SortOrder = 5 }, new TransportFeeBasis { Id = 6, Code = "TRIP", Name = "Trip Based", RequiresTrip = true, AddedDate = transportSeedDate, SortOrder = 6 });
+            builder.Entity<TransportCalculationRule>().HasData(
+    new TransportCalculationRule
+    {
+        Id = 1,
+        Code = "FIXED",
+        Name = "Fixed Amount",
+        RequiresFixedAmount = true,
+        SortOrder = 1,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    },
+    new TransportCalculationRule
+    {
+        Id = 2,
+        Code = "DISTANCE_SLAB",
+        Name = "Distance Slab",
+        RequiresSlabs = true,
+        SortOrder = 2,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    },
+    new TransportCalculationRule
+    {
+        Id = 3,
+        Code = "PER_KM",
+        Name = "Per KM",
+        RequiresPerKmRate = true,
+        SortOrder = 3,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    },
+    new TransportCalculationRule
+    {
+        Id = 4,
+        Code = "PER_TRIP",
+        Name = "Per Trip",
+        RequiresPerTripRate = true,
+        SortOrder = 4,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    },
+    new TransportCalculationRule
+    {
+        Id = 5,
+        Code = "ZONE",
+        Name = "Zone Based",
+        SortOrder = 5,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    },
+    new TransportCalculationRule
+    {
+        Id = 6,
+        Code = "ROUTE",
+        Name = "Route Based",
+        SortOrder = 6,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    },
+    new TransportCalculationRule
+    {
+        Id = 7,
+        Code = "STOP",
+        Name = "Stop Based",
+        SortOrder = 7,
+        AddedDate = transportSeedDate,
+        IsActive = true
+    }
+);
+            builder.Entity<TransportVehicle>().HasIndex(x => x.VehicleNumber).IsUnique();
+            builder.Entity<TransportFeeConfigVehicle>() .HasIndex(x => new {     x.TransportFeeConfigId,     x.VehicleId }) .IsUnique();
+            builder.Entity<TransportFeeConfigVehicle>().HasOne(x => x.FeeConfig).WithMany(x => x.Vehicles).HasForeignKey(x => x.TransportFeeConfigId).OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<TransportFeeConfigVehicle>().HasOne(x => x.Vehicle).WithMany(x => x.FeeConfigurations).HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<TransportFeeConfig>().HasOne(x => x.FeeHeading).WithMany().HasForeignKey(x => x.FeeHeadingId).OnDelete(DeleteBehavior.Restrict);
+            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
+            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.AcademicYear).WithMany().HasForeignKey(x => x.AcademicYearId).OnDelete(DeleteBehavior.Restrict);
+            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.Vehicle).WithMany().HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Restrict);
+            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.FeeConfig).WithMany().HasForeignKey(x => x.TransportFeeConfigId).OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<StudentTransportAssignment>(e =>
+            {
+                e.ToTable("StudentTransportAssignments");
+
+                e.HasKey(x => x.Id);
+
+                e.HasIndex(x => new
+                {
+                    x.StudentId,
+                    x.AcademicYearId,
+                    x.EffectiveFrom,
+                    x.EffectiveTo
+                });
+
+                e.HasOne<Tbl_Students>()
+                    .WithMany()
+                    .HasForeignKey(x => x.StudentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne<Batches>()
+                    .WithMany()
+                    .HasForeignKey(x => x.AcademicYearId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne<TransportVehicle>()
+                    .WithMany()
+                    .HasForeignKey(x => x.VehicleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne<TransportFeeConfig>()
+                    .WithMany()
+                    .HasForeignKey(x => x.TransportFeeConfigId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+           
         }
         public override int SaveChanges()
         {

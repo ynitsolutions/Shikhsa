@@ -1,0 +1,319 @@
+﻿@model Shikhsa.ViewModels.TransportFeeConfigPageVM
+@{
+    ViewData["Title"] = Localizer.Get("Transport Fee Configuration");
+    bool isEdit = Model.Form.Id > 0;
+}
+
+<div class="container-fluid py-3">
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h3 class="mb-0 fs-4">@Localizer.Get("Transport Fee Configuration")</h3>
+    </div>
+    <!-- Configuration Form Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold">
+            @(isEdit ? Localizer.Get("Edit Fee Configuration") : Localizer.Get("Fee Configuration"))
+        </div>
+        <div class="card-body">
+            <form asp-action="SaveTransportFeeConfig" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="Form.Id" type="hidden" />
+                <input asp-for="Form.FeeTypeId" value="2" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Responsive Grid: 1 col on mobile, 2 on sm, 3 on md, 4 on lg+ -->
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.AcademicYearId" class="form-label">@Localizer.Get("Academic Year")</label>
+                        <select asp-for="Form.AcademicYearId" asp-items="Model.AcademicYears" class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Academic Year")</option>
+                        </select>
+                        <span asp-validation-for="Form.AcademicYearId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.FeeBasisId" class="form-label">@Localizer.Get("Fee Basis")</label>
+                        <select asp-for="Form.FeeBasisId" asp-items="Model.FeeBases" class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Fee Basis")</option>
+                        </select>
+                        <span asp-validation-for="Form.FeeBasisId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.CalculationRuleId" class="form-label">@Localizer.Get("Calculation Rule")</label>
+                        <select asp-for="Form.CalculationRuleId" asp-items="Model.CalculationRules" class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Calculation Rule")</option>
+                        </select>
+                        <span asp-validation-for="Form.CalculationRuleId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.BillingFrequencyId" class="form-label">@Localizer.Get("Billing Frequency")</label>
+                        <select asp-for="Form.BillingFrequencyId" asp-items="Model.BillingFrequencies" class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Billing Frequency")</option>
+                        </select>
+                        <span asp-validation-for="Form.BillingFrequencyId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.DirectionId" class="form-label">@Localizer.Get("Direction")</label>
+                        <select asp-for="Form.DirectionId"
+                                asp-items="@(Model.Directions != null ? new SelectList(Model.Directions, "DataListItemId", "DataListItemText") : Enumerable.Empty<SelectListItem>())"
+                                class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Direction")</option>
+                        </select>
+                        <span asp-validation-for="Form.DirectionId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.PricingModeId" class="form-label">@Localizer.Get("Pricing Mode")</label>
+                        <select asp-for="Form.PricingModeId"
+                                asp-items="@(Model.PricingModes != null ? new SelectList(Model.PricingModes, "DataListItemId", "DataListItemText") : Enumerable.Empty<SelectListItem>())"
+                                class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Pricing Mode")</option>
+                        </select>
+                        <span asp-validation-for="Form.PricingModeId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.EffectiveFrom" class="form-label">@Localizer.Get("Effective From")</label>
+                        <input asp-for="Form.EffectiveFrom" type="date" class="form-control" />
+                        <span asp-validation-for="Form.EffectiveFrom" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.EffectiveTo" class="form-label">@Localizer.Get("Effective To")</label>
+                        <input asp-for="Form.EffectiveTo" type="date" class="form-control" />
+                        <span asp-validation-for="Form.EffectiveTo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.FixedAmount" class="form-label">@Localizer.Get("Fixed Amount")</label>
+                        <input asp-for="Form.FixedAmount" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.FixedAmount" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.PerKmRate" class="form-label">@Localizer.Get("Per KM Rate")</label>
+                        <input asp-for="Form.PerKmRate" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.PerKmRate" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.PerTripRate" class="form-label">@Localizer.Get("Per Trip Rate")</label>
+                        <input asp-for="Form.PerTripRate" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.PerTripRate" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.MinimumFee" class="form-label">@Localizer.Get("Minimum Fee")</label>
+                        <input asp-for="Form.MinimumFee" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.MinimumFee" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.MaximumFee" class="form-label">@Localizer.Get("Maximum Fee")</label>
+                        <input asp-for="Form.MaximumFee" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.MaximumFee" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.TwoWayMultiplier" class="form-label">@Localizer.Get("Two Way Multiplier")</label>
+                        <input asp-for="Form.TwoWayMultiplier" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.TwoWayMultiplier" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.TwoWayAdditionalAmount" class="form-label">@Localizer.Get("Two Way Additional Amount")</label>
+                        <input asp-for="Form.TwoWayAdditionalAmount" type="number" step="0.01" min="0" class="form-control" />
+                        <span asp-validation-for="Form.TwoWayAdditionalAmount" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- Distance Slabs Section -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h5 class="mb-0">@Localizer.Get("Distance Slabs")</h5>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="addSlab">
+                        + @Localizer.Get("Add Slab")
+                    </button>
+                </div>
+
+                <div class="table-responsive mb-3">
+                    <table class="table table-bordered align-middle mb-0" id="slabTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="min-width: 120px;">@Localizer.Get("Min KM")</th>
+                                <th style="min-width: 120px;">@Localizer.Get("Max KM")</th>
+                                <th style="min-width: 130px;">@Localizer.Get("Fee")</th>
+                                <th style="width: 100px;" class="text-center">@Localizer.Get("Action")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var i = 0; i < Model.Form.Slabs.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <input name="Form.Slabs[@i].MinKm" value="@Model.Form.Slabs[i].MinKm" class="form-control form-control-sm" type="number" step="0.01" min="0" />
+                                    </td>
+                                    <td>
+                                        <input name="Form.Slabs[@i].MaxKm" value="@Model.Form.Slabs[i].MaxKm" class="form-control form-control-sm" type="number" step="0.01" min="0" />
+                                    </td>
+                                    <td>
+                                        <input name="Form.Slabs[@i].Fee" value="@Model.Form.Slabs[i].Fee" class="form-control form-control-sm" type="number" step="0.01" min="0" />
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-sm btn-outline-danger removeSlab">@Localizer.Get("Remove")</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Responsive Form Actions (full-width stacked on mobile, inline on sm+) -->
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-start mt-3">
+                    <button class="btn btn-primary" type="submit">
+                        @(isEdit ? Localizer.Get("Update Configuration") : Localizer.Get("Save Configuration"))
+                    </button>
+                    <a asp-action="TransportFeeConfig" class="btn btn-secondary">@Localizer.Get("Reset")</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Saved Configurations Card -->
+    <div class="card shadow-sm">
+        <div class="card-header fw-semibold">@Localizer.Get("Saved Configurations")</div>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0 datatable">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Localizer.Get("ID")</th>
+                        <th>@Localizer.Get("Academic Year")</th>
+                      <th>@Localizer.Get("Fee Type")</th>
+                          @* <th>@Localizer.Get("Basis")</th> *@
+                        <th class="text-nowrap">@Localizer.Get("Rule")</th>
+                        <th class="text-nowrap">@Localizer.Get("Frequency")</th>
+                        <th class="text-nowrap">@Localizer.Get("Direction")</th>
+                        <th class="text-nowrap">@Localizer.Get("Pricing Mode")</th>
+                        <th class="text-nowrap">@Localizer.Get("Effective")</th>
+                        <th class="text-nowrap">@Localizer.Get("Fixed Amount")</th>
+                        <th class="text-nowrap">@Localizer.Get("Per KM Rate")</th>
+                        <th class="text-nowrap">@Localizer.Get("Per Trip Rate")</th>
+                        <th class="text-nowrap">@Localizer.Get("Minimum Fee")</th>
+                        <th class="text-nowrap">@Localizer.Get("Maximum Fee")</th>
+                        <th class="text-nowrap">@Localizer.Get("Two Way Multiplier")</th>
+                        <th class="text-nowrap">@Localizer.Get("Two Way Additional Amount")</th>
+                      
+                        <th>@Localizer.Get("Status")</th>
+                        <th class="text-nowrap">@Localizer.Get("Action")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Items != null && Model.Items.Any())
+                    {
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td class="text-nowrap">@item.AcademicYearName</td>
+                                <td class="text-nowrap">@item.FeeTypeName</td>
+                                <td class="text-nowrap">@item.CalculationRuleName</td>
+                                <td class="text-nowrap">@item.Frequency</td>
+                                <td class="text-nowrap">@item.DirectionName</td>
+                                <td class="text-nowrap">@item.PricingModeName</td>
+                                <td class="text-nowrap">@item.EffectiveFrom - @item.EffectiveTo</td>
+                                <td class="text-nowrap">@item.FixedAmounts</td>
+                                <td class="text-nowrap">@item.PerKMRate</td>
+                                <td class="text-nowrap">@item.PerTripRate</td>
+                                <td class="text-nowrap">@item.MinimumAmount</td>
+                                <td class="text-nowrap">@item.MaximumAmount</td>
+                                <td class="text-nowrap">@item.TwoWayMultiplier</td>
+                                <td class="text-nowrap">@item.TwoWayAdditionalAmount</td>
+
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">@Localizer.Get("Active")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@Localizer.Get("Inactive")</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="d-flex gap-1">
+                                        <a asp-action="TransportFeeConfig" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                            @Localizer.Get("Edit")
+                                        </a>
+                                        @if (item.IsActive)
+                                        {
+                                            <form asp-action="DeleteTransportFeeConfig" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('@Localizer.Get("Deactivate this configuration?")')">
+                                                    @Localizer.Get("Deactivate")
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                @Localizer.Get("No configurations found.")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            // Ensure Select2 scales properly on mobile/resize
+            if ($.fn.select2) {
+                $('.select2').select2({
+                    width: '100%'
+                });
+            }
+
+            const removeText = '@Html.Raw(Localizer.Get("Remove"))';
+
+            function reindexSlabs() {
+                $('#slabTable tbody tr').each(function (i) {
+                    $(this).find('input').eq(0).attr('name', `Form.Slabs[${i}].MinKm`);
+                    $(this).find('input').eq(1).attr('name', `Form.Slabs[${i}].MaxKm`);
+                    $(this).find('input').eq(2).attr('name', `Form.Slabs[${i}].Fee`);
+                });
+            }
+
+            $('#addSlab').on('click', function () {
+                const row = `<tr>
+                            <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" value="0" /></td>
+                            <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" value="0" /></td>
+                            <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" value="0" /></td>
+                            <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger removeSlab">${removeText}</button></td>
+                        </tr>`;
+                $('#slabTable tbody').append(row);
+                reindexSlabs();
+            });
+
+            $(document).on('click', '.removeSlab', function () {
+                $(this).closest('tr').remove();
+                reindexSlabs();
+            });
+        });
+    </script>
+}

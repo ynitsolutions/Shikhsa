@@ -1571,6 +1571,12 @@ namespace Shikhsa.Data.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsCustom")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("Months")
+                        .HasColumnType("int");
+
                     b.Property<string>("Text")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -1598,6 +1604,8 @@ namespace Shikhsa.Data.Migrations
                             AddedDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DisplayOrder = 1,
                             IsActive = true,
+                            IsCustom = false,
+                            Months = 0,
                             Text = "One Time",
                             Value = "ONETIME"
                         },
@@ -1607,6 +1615,8 @@ namespace Shikhsa.Data.Migrations
                             AddedDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DisplayOrder = 2,
                             IsActive = true,
+                            IsCustom = false,
+                            Months = 1,
                             Text = "Monthly",
                             Value = "MONTHLY"
                         },
@@ -1616,6 +1626,8 @@ namespace Shikhsa.Data.Migrations
                             AddedDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DisplayOrder = 3,
                             IsActive = true,
+                            IsCustom = false,
+                            Months = 3,
                             Text = "Quarterly",
                             Value = "QUARTERLY"
                         },
@@ -1625,6 +1637,8 @@ namespace Shikhsa.Data.Migrations
                             AddedDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DisplayOrder = 4,
                             IsActive = true,
+                            IsCustom = false,
+                            Months = 6,
                             Text = "Half Yearly",
                             Value = "HALFYEARLY"
                         },
@@ -1634,6 +1648,8 @@ namespace Shikhsa.Data.Migrations
                             AddedDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DisplayOrder = 5,
                             IsActive = true,
+                            IsCustom = false,
+                            Months = 12,
                             Text = "Yearly",
                             Value = "YEARLY"
                         });
@@ -4216,6 +4232,97 @@ namespace Shikhsa.Data.Migrations
                     b.ToTable("StudentExamSummaries");
                 });
 
+            modelBuilder.Entity("Shikhsa.Models.StudentTransportAssignment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AcademicYearId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("StudentId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("TransportFeeConfigId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcademicYearId");
+
+                    b.HasIndex("TransportFeeConfigId");
+
+                    b.HasIndex("VehicleId");
+
+                    b.HasIndex("StudentId", "AcademicYearId", "EffectiveFrom", "EffectiveTo");
+
+                    b.ToTable("StudentTransportAssignments", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.StudentTransportAssignmentHistory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ChangedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("NewValuesJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OldValuesJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("StudentId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("StudentTransportAssignmentHistory", (string)null);
+                });
+
             modelBuilder.Entity("Shikhsa.Models.StudentUnpaidFeeSPResult", b =>
                 {
                     b.Property<decimal>("Amount")
@@ -4612,6 +4719,10 @@ namespace Shikhsa.Data.Migrations
                     b.Property<DateTime>("DOB")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal?>("DistanceFromSchool")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
@@ -4739,6 +4850,10 @@ namespace Shikhsa.Data.Migrations
                     b.Property<DateTime>("DOB")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal?>("DistanceFromSchool")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
@@ -4863,6 +4978,740 @@ namespace Shikhsa.Data.Migrations
                     b.ToTable("Translations");
                 });
 
+            modelBuilder.Entity("Shikhsa.Models.TransportBillingPeriod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AcademicYearId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("BillingFrequencyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsLocked")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PeriodName")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcademicYearId", "StartDate", "EndDate")
+                        .IsUnique();
+
+                    b.ToTable("TransportBillingPeriods", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportCalculationRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("RequiresFixedAmount")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresPerKmRate")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresPerTripRate")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresSlabs")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransportCalculationRules");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "FIXED",
+                            IsActive = true,
+                            Name = "Fixed Amount",
+                            RequiresFixedAmount = true,
+                            RequiresPerKmRate = false,
+                            RequiresPerTripRate = false,
+                            RequiresSlabs = false,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "DISTANCE_SLAB",
+                            IsActive = true,
+                            Name = "Distance Slab",
+                            RequiresFixedAmount = false,
+                            RequiresPerKmRate = false,
+                            RequiresPerTripRate = false,
+                            RequiresSlabs = true,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "PER_KM",
+                            IsActive = true,
+                            Name = "Per KM",
+                            RequiresFixedAmount = false,
+                            RequiresPerKmRate = true,
+                            RequiresPerTripRate = false,
+                            RequiresSlabs = false,
+                            SortOrder = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "PER_TRIP",
+                            IsActive = true,
+                            Name = "Per Trip",
+                            RequiresFixedAmount = false,
+                            RequiresPerKmRate = false,
+                            RequiresPerTripRate = true,
+                            RequiresSlabs = false,
+                            SortOrder = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "ZONE",
+                            IsActive = true,
+                            Name = "Zone Based",
+                            RequiresFixedAmount = false,
+                            RequiresPerKmRate = false,
+                            RequiresPerTripRate = false,
+                            RequiresSlabs = false,
+                            SortOrder = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "ROUTE",
+                            IsActive = true,
+                            Name = "Route Based",
+                            RequiresFixedAmount = false,
+                            RequiresPerKmRate = false,
+                            RequiresPerTripRate = false,
+                            RequiresSlabs = false,
+                            SortOrder = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "STOP",
+                            IsActive = true,
+                            Name = "Stop Based",
+                            RequiresFixedAmount = false,
+                            RequiresPerKmRate = false,
+                            RequiresPerTripRate = false,
+                            RequiresSlabs = false,
+                            SortOrder = 7
+                        });
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportDriver", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("DriverName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateOnly?>("LicenceExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("LicenceNumber")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("MobileNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransportDrivers", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeAdjustment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("AdjustmentTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ApprovedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("DemandId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransportFeeAdjustments", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeBasis", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("RequiresDistance")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresRoute")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresStop")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresTrip")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequiresZone")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransportFeeBases");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "ROUTE",
+                            IsActive = true,
+                            Name = "Route Based",
+                            RequiresDistance = false,
+                            RequiresRoute = true,
+                            RequiresStop = false,
+                            RequiresTrip = false,
+                            RequiresZone = false,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "STOP",
+                            IsActive = true,
+                            Name = "Stop Based",
+                            RequiresDistance = false,
+                            RequiresRoute = false,
+                            RequiresStop = true,
+                            RequiresTrip = false,
+                            RequiresZone = false,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "DISTANCE",
+                            IsActive = true,
+                            Name = "Distance Based",
+                            RequiresDistance = true,
+                            RequiresRoute = false,
+                            RequiresStop = false,
+                            RequiresTrip = false,
+                            RequiresZone = false,
+                            SortOrder = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "ZONE",
+                            IsActive = true,
+                            Name = "Zone Based",
+                            RequiresDistance = false,
+                            RequiresRoute = false,
+                            RequiresStop = false,
+                            RequiresTrip = false,
+                            RequiresZone = true,
+                            SortOrder = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "FIXED",
+                            IsActive = true,
+                            Name = "Fixed Fee",
+                            RequiresDistance = false,
+                            RequiresRoute = false,
+                            RequiresStop = false,
+                            RequiresTrip = false,
+                            RequiresZone = false,
+                            SortOrder = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AddedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "TRIP",
+                            IsActive = true,
+                            Name = "Trip Based",
+                            RequiresDistance = false,
+                            RequiresRoute = false,
+                            RequiresStop = false,
+                            RequiresTrip = true,
+                            RequiresZone = false,
+                            SortOrder = 6
+                        });
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeConfig", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AcademicYearId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("BillingFrequencyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CalculationRuleId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DirectionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("EffectiveTo")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FeeBasisId")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("FeeHeadingId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("FeeTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("FixedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("MaximumFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("MinimumFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("PerKmRate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal?>("PerTripRate")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PricingModeId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("TwoWayAdditionalAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("TwoWayMultiplier")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("decimal(10,4)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeeHeadingId");
+
+                    b.HasIndex("AcademicYearId", "FeeTypeId", "EffectiveFrom", "EffectiveTo");
+
+                    b.ToTable("TransportFeeConfigs", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeConfigVehicle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TransportFeeConfigId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehicleId");
+
+                    b.HasIndex("TransportFeeConfigId", "VehicleId")
+                        .IsUnique();
+
+                    b.ToTable("TransportFeeConfigVehicles");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeDemand", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AcademicYearId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("AdjustmentAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BillingPeriodId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CalculationReference")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FeeConfigId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("GrossAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("NetAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("PaidAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<long>("StudentId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId", "AssignmentId", "BillingPeriodId")
+                        .IsUnique();
+
+                    b.ToTable("TransportFeeDemands", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeDetail", b =>
+                {
+                    b.Property<int>("DetailId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DetailId"));
+
+                    b.Property<int>("ConfigId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Fee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("MaxKm")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("MinKm")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<byte>("TripNo")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("DetailId");
+
+                    b.ToTable("TransportFeeConfigDetails");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeLedgerEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<decimal>("Credit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Debit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("DemandId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<long>("StudentId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TransactionType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId", "TransactionDate");
+
+                    b.ToTable("TransportFeeLedger", (string)null);
+                });
+
             modelBuilder.Entity("Shikhsa.Models.TransportFeePlan", b =>
                 {
                     b.Property<long>("TransportFeePlanId")
@@ -4910,6 +5759,388 @@ namespace Shikhsa.Data.Migrations
                     b.HasIndex("FeeHeadingId");
 
                     b.ToTable("TransportFeePlans");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeSlab", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Fee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("FeeConfigId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MaxKm")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal>("MinKm")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeeConfigId", "MinKm", "MaxKm");
+
+                    b.ToTable("TransportFeeSlabs", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportRoute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EndingPoint")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int?>("EstimatedMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("RouteCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("RouteName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("StartingPoint")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<decimal?>("TotalDistanceKm")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RouteCode")
+                        .IsUnique();
+
+                    b.ToTable("TransportRoutes", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportRouteStop", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("DistanceFromPreviousKm")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<TimeOnly?>("DropTime")
+                        .HasColumnType("time");
+
+                    b.Property<bool>("IsDropAllowed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPickupAllowed")
+                        .HasColumnType("bit");
+
+                    b.Property<TimeOnly?>("PickupTime")
+                        .HasColumnType("time");
+
+                    b.Property<int>("RouteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SequenceNo")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StopId");
+
+                    b.HasIndex("RouteId", "SequenceNo")
+                        .IsUnique();
+
+                    b.HasIndex("RouteId", "StopId")
+                        .IsUnique();
+
+                    b.ToTable("TransportRouteStops", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportStop", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("Latitude")
+                        .HasPrecision(10, 7)
+                        .HasColumnType("decimal(10,7)");
+
+                    b.Property<decimal?>("Longitude")
+                        .HasPrecision(10, 7)
+                        .HasColumnType("decimal(10,7)");
+
+                    b.Property<string>("StopCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("StopName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StopCode")
+                        .IsUnique();
+
+                    b.ToTable("TransportStops", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportVehicle", b =>
+                {
+                    b.Property<int>("VehicleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VehicleId"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FitnessExpiryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("InsuranceExpiryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("InsuranceNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Make")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ManufacturingYear")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Model")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("PermitExpiryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RegistrationNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Remarks")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("SeatingCapacity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("VehicleName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("VehicleNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("VehicleType")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("VehicleId");
+
+                    b.HasIndex("VehicleNumber")
+                        .IsUnique();
+
+                    b.ToTable("TransportVehicles");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportVehicleAssignment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DriverId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("RouteId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ShiftName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehicleId", "EffectiveFrom");
+
+                    b.ToTable("TransportVehicleAssignments", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportZone", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ZoneCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("ZoneName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ZoneCode")
+                        .IsUnique();
+
+                    b.ToTable("TransportZones", (string)null);
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportZoneStop", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("StopId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ZoneId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StopId");
+
+                    b.HasIndex("ZoneId", "StopId")
+                        .IsUnique();
+
+                    b.ToTable("TransportZoneStops", (string)null);
                 });
 
             modelBuilder.Entity("Shikhsa.Models.TuitionFeePlan", b =>
@@ -5678,6 +6909,32 @@ namespace Shikhsa.Data.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Shikhsa.Models.StudentTransportAssignment", b =>
+                {
+                    b.HasOne("Shikhsa.Models.Batches", null)
+                        .WithMany()
+                        .HasForeignKey("AcademicYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shikhsa.Models.Tbl_Students", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shikhsa.Models.TransportFeeConfig", null)
+                        .WithMany()
+                        .HasForeignKey("TransportFeeConfigId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shikhsa.Models.TransportVehicle", null)
+                        .WithMany()
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Shikhsa.Models.Tbl_ExamObtainedMarks", b =>
                 {
                     b.HasOne("Shikhsa.Models.Batches", "Batch")
@@ -5788,6 +7045,35 @@ namespace Shikhsa.Data.Migrations
                     b.Navigation("Language");
                 });
 
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeConfig", b =>
+                {
+                    b.HasOne("Shikhsa.Models.FeeHeading", "FeeHeading")
+                        .WithMany()
+                        .HasForeignKey("FeeHeadingId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("FeeHeading");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeConfigVehicle", b =>
+                {
+                    b.HasOne("Shikhsa.Models.TransportFeeConfig", "FeeConfig")
+                        .WithMany("Vehicles")
+                        .HasForeignKey("TransportFeeConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shikhsa.Models.TransportVehicle", "Vehicle")
+                        .WithMany("FeeConfigurations")
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FeeConfig");
+
+                    b.Navigation("Vehicle");
+                });
+
             modelBuilder.Entity("Shikhsa.Models.TransportFeePlan", b =>
                 {
                     b.HasOne("Shikhsa.Models.Batches", "Batch")
@@ -5805,6 +7091,55 @@ namespace Shikhsa.Data.Migrations
                     b.Navigation("Batch");
 
                     b.Navigation("FeeHeading");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeSlab", b =>
+                {
+                    b.HasOne("Shikhsa.Models.TransportFeeConfig", "FeeConfig")
+                        .WithMany("Slabs")
+                        .HasForeignKey("FeeConfigId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FeeConfig");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportRouteStop", b =>
+                {
+                    b.HasOne("Shikhsa.Models.TransportRoute", "Route")
+                        .WithMany("Stops")
+                        .HasForeignKey("RouteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Shikhsa.Models.TransportStop", "Stop")
+                        .WithMany()
+                        .HasForeignKey("StopId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Route");
+
+                    b.Navigation("Stop");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportZoneStop", b =>
+                {
+                    b.HasOne("Shikhsa.Models.TransportStop", "Stop")
+                        .WithMany()
+                        .HasForeignKey("StopId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Shikhsa.Models.TransportZone", "Zone")
+                        .WithMany("Stops")
+                        .HasForeignKey("ZoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Stop");
+
+                    b.Navigation("Zone");
                 });
 
             modelBuilder.Entity("Shikhsa.Models.TuitionFeePlan", b =>
@@ -5915,6 +7250,28 @@ namespace Shikhsa.Data.Migrations
                     b.Navigation("PreviousSchoolRecord");
 
                     b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportFeeConfig", b =>
+                {
+                    b.Navigation("Slabs");
+
+                    b.Navigation("Vehicles");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportRoute", b =>
+                {
+                    b.Navigation("Stops");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportVehicle", b =>
+                {
+                    b.Navigation("FeeConfigurations");
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.TransportZone", b =>
+                {
+                    b.Navigation("Stops");
                 });
 #pragma warning restore 612, 618
         }
