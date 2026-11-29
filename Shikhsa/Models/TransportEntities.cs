@@ -410,4 +410,16 @@ namespace Shikhsa.Models
 
         public DateOnly? EffectiveTo { get; set; }
     }
+    public class StudentTransportAssignmentFee:BaseEntity
+    {
+        public int Id { get; set; }
+
+        public int AssignmentId { get; set; }
+
+        public int TransportFeeConfigId { get; set; }
+
+        public StudentTransportAssignment? Assignment { get; set; }
+
+        public TransportFeeConfig? TransportFeeConfig { get; set; }
+    }
 }

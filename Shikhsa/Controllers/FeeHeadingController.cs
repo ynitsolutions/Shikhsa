@@ -13,9 +13,9 @@ using Shikhsa.Models.Common;
 using Shikhsa.Repository;
 using Shikhsa.Services;
 using Shikhsa.ViewModels;
-using Shikhsa.ViewModels.Shikhsa.ViewModels.Transport;
 using System.Text;
 using System.Text.Json;
+using WebDriverBiDi.Protocol;
 
 namespace Shikhsa.Controllers
 {
@@ -32,10 +32,11 @@ namespace Shikhsa.Controllers
         private readonly IRazorViewToStringRenderer _viewRenderer;
         private readonly PdfGeneratorService _pdfGenerator;
         private readonly FeeReceiptRecordRepository _feeReceiptRecordRepository;
+        private readonly StudentTransportAssignmentRepository _studentTransportAssignmentRepository;
         public FeeHeadingController(FeeHeadingRepository repository, RoleManager<ApplicationRole> roleManager, ApplicationDbContext context,
      UserManager<ApplicationUser> userManager,
      PermissionService permissionService, IWebHostEnvironment env, EmailService email, LookupService lookup, NotificationService notificationService, IRazorViewToStringRenderer viewRenderer,      // 👈 constructor param
-        PdfGeneratorService pdfGenerator, FeeReceiptRecordRepository feeReceiptRecordRepository) : base(userManager, permissionService, context, email, lookup)
+        PdfGeneratorService pdfGenerator, FeeReceiptRecordRepository feeReceiptRecordRepository,StudentTransportAssignmentRepository studentTransportAssignmentRepository) : base(userManager, permissionService, context, email, lookup)
         {
             _repository = repository;
             _context = context;
@@ -45,6 +46,7 @@ namespace Shikhsa.Controllers
             _pdfGenerator = pdfGenerator;
             _feeReceiptRecordRepository = feeReceiptRecordRepository;
             _env = env;
+            _studentTransportAssignmentRepository = studentTransportAssignmentRepository;
         }
         #region Frequency
         public async Task<IActionResult> FeeFrequency(int id = 0)
@@ -815,6 +817,7 @@ namespace Shikhsa.Controllers
                         MaximumFee = item.MaximumFee,
                         TwoWayMultiplier = item.TwoWayMultiplier,
                         TwoWayAdditionalAmount = item.TwoWayAdditionalAmount,
+                        FeeHeadingId=item.FeeHeadingId,
                         Slabs = item.Slabs.OrderBy(s => s.SortOrder).Select(s => new TransportFeeSlabInputVM
                         { MinKm = s.MinKm, MaxKm = s.MaxKm, Fee = s.Fee }).ToList()
                     };
@@ -842,8 +845,17 @@ namespace Shikhsa.Controllers
 
             if (!ModelState.IsValid)
             {
-               vm. Items = await GetTransportFeeConfigItemsAsync(ct);
-                return View(vm);
+                foreach (var state in ModelState)
+                {
+                    foreach (var error in state.Value.Errors)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Field: {state.Key} - Error: {error.ErrorMessage}");
+                    }
+                }
+
+                vm. Items = await GetTransportFeeConfigItemsAsync(ct);
+
+                return View("TransportFeeConfig",vm);
             }
 
             TransportFeeConfig entity;
@@ -880,6 +892,7 @@ namespace Shikhsa.Controllers
             entity.MaximumFee = form.MaximumFee;
             entity.TwoWayMultiplier = form.TwoWayMultiplier;
             entity.TwoWayAdditionalAmount = form.TwoWayAdditionalAmount;
+            entity.FeeHeadingId = form.FeeHeadingId;
             entity.Slabs = slabs.Select((s, i) => new TransportFeeSlab
             {
                 MinKm = s.MinKm,
@@ -948,7 +961,7 @@ namespace Shikhsa.Controllers
                     Value = x.FrequencyId.ToString(),
                     Text = x.Text
                 }).ToListAsync();
-
+            vm.feeHeadings = await _context.FeeHeadings.Where(x => x.IsActive == true).ToListAsync();
             vm.Directions = GetDataListItems("Transport Directions");
 
             vm.PricingModes = GetDataListItems("Pricing Modes");
@@ -1002,6 +1015,10 @@ namespace Shikhsa.Controllers
                         .Where(r => r.DataListItemId == x.DirectionId)
                         .Select(r => r.DataListItemText)
                         .FirstOrDefault() ?? "N/A",
+                    FeeHeadingId=x.FeeHeadingId,
+                    FeeHeadingName=_context.Set<FeeHeading>()
+                    .Where(r=>r.IsActive==true && r.FeeHeadingId==x.FeeHeadingId)
+                    .Select(r=>r.FeeHeadingName).FirstOrDefault()??"N/A",
 
                     EffectiveFrom = x.EffectiveFrom,
                     EffectiveTo = x.EffectiveTo,
@@ -1433,9 +1450,226 @@ namespace Shikhsa.Controllers
         }
 
         #endregion
+        #region Student Transport Assignment
+        public async Task<IActionResult> StudentTransportAssignment(int? id)
+        {
+            var model = await BuildViewModelAsync();
 
-       
+            model.Form.EffectiveFrom = DateOnly.FromDateTime(DateTime.Today);
 
+            if (id.HasValue)
+            {
+                var assignment =
+                    await _studentTransportAssignmentRepository.GetByIdAsync(id.Value);
+
+                if (assignment != null)
+                {
+                    model.Form = assignment;
+
+                    model.SelectedFeeIds =
+                        await _studentTransportAssignmentRepository
+                            .GetSelectedFeeIdsAsync(id.Value);
+
+                    // Old assignments ke liye fallback
+                    if (!model.SelectedFeeIds.Any() &&
+                        assignment.TransportFeeConfigId.HasValue)
+                    {
+                        model.SelectedFeeIds.Add(
+                            assignment.TransportFeeConfigId.Value);
+                    }
+
+                    model.SelectedClassId = await _context.Tbl_Students
+                        .Where(x => x.StudentId == assignment.StudentId)
+                        .Select(x => x.AdmitClassId)
+                        .FirstOrDefaultAsync();
+
+                    model.Students =
+                        await _studentTransportAssignmentRepository.GetStudentsAsync(
+                            assignment.AcademicYearId,
+                            model.SelectedClassId ?? 0);
+                }
+            }
+
+            return View(model);
         }
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> SaveStudentTransportAssignment([Bind(Prefix = "Form")] StudentTransportAssignment assignment,List<int> SelectedFeeIds)
+        //{
+        //    try
+        //    {
+        //        if (!ModelState.IsValid)
+        //        {
+        //            var message = string.Join("; ",
+        //                ModelState.Values
+        //                    .SelectMany(v => v.Errors)
+        //                    .Select(e => e.ErrorMessage));
+
+        //            throw new Exception(
+        //                string.IsNullOrWhiteSpace(message)
+        //                    ? "Please enter valid assignment details."
+        //                    : message);
+        //        }
+
+        //        bool isNew = assignment.Id == 0;
+
+        //        await _studentTransportAssignmentRepository.SaveAsync(
+        //            assignment, SelectedFeeIds);
+
+        //        SuccessMessage(isNew
+        //            ? "Student transport assigned successfully."
+        //            : "Student transport assignment updated successfully.");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ErrorMessage(ex.Message);
+        //    }
+
+        //    return RedirectToAction(nameof(StudentTransportAssignment));
+        //}
+        public async Task<IActionResult> SaveStudentTransportAssignment([Bind(Prefix = "Form")] StudentTransportAssignment assignment,List<int> SelectedFeeIds,List<long> SelectedStudentIds,List<long> UnselectedStudentIds)
+        {
+            var selectedIds = SelectedStudentIds?
+                .Distinct()
+                .ToList() ?? new List<long>();
+
+            var unselectedIds = UnselectedStudentIds?
+                .Distinct()
+                .ToList() ?? new List<long>();
+
+            if (!selectedIds.Any() && !unselectedIds.Any() &&
+                assignment.StudentId > 0)
+            {
+                selectedIds.Add(assignment.StudentId);
+            }
+
+            if (!selectedIds.Any() && !unselectedIds.Any())
+            {
+                ErrorMessage("Please select at least one student.");
+                return RedirectToAction(nameof(StudentTransportAssignment));
+            }
+
+            if (assignment.Id > 0 && selectedIds.Count > 1)
+            {
+                ErrorMessage("Bulk selection is available for new assignments only.");
+                return RedirectToAction(nameof(StudentTransportAssignment));
+            }
+
+            try
+            {
+                var originalId = assignment.Id;
+
+                // Save selected students
+                foreach (var studentId in selectedIds)
+                {
+                    assignment.Id = originalId;
+                    assignment.StudentId = studentId;
+
+                    await _studentTransportAssignmentRepository.SaveAsync(
+                        assignment,
+                        SelectedFeeIds,
+                        false);
+
+                    originalId = 0;
+                }
+
+                // Remove unchecked students
+                foreach (var studentId in unselectedIds.Except(selectedIds))
+                {
+                    assignment.Id = 0;
+                    assignment.StudentId = studentId;
+
+                    await _studentTransportAssignmentRepository.SaveAsync(
+                        assignment,
+                        new List<int>(),
+                        true);
+                }
+
+                SuccessMessage("Student transport assignments saved successfully.");
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage(ex.Message);
+            }
+
+            return RedirectToAction(nameof(StudentTransportAssignment));
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteStudentTransportAssignment(int id)
+        {
+            try
+            {
+                await _studentTransportAssignmentRepository.DeactivateAsync(id);
+                SuccessMessage("Assignment deactivated successfully.");
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage(ex.Message);
+            }
+
+            return RedirectToAction(nameof(StudentTransportAssignment));
+        }
+        //private async Task<StudentTransportAssignmentViewModel>BuildViewModelAsync()
+        //{
+        //    var model = new StudentTransportAssignmentViewModel
+        //    {
+        //        Assignments = await _studentTransportAssignmentRepository.GetAssignmentsAsync(),
+        //        Students = await _studentTransportAssignmentRepository.GetStudentsAsync(),
+        //        AcademicYears =  GetBatchList(),
+        //        Vehicles = await _studentTransportAssignmentRepository.GetVehiclesAsync(),
+        //        FeeConfigurations = await _studentTransportAssignmentRepository.GetFeeConfigurationsAsync()
+        //    };
+
+        //    return model;
+        //}
+        [HttpGet]
+        [SkipPermission]
+        public async Task<IActionResult> GetTransportStudentsBulk(int batchId,[FromQuery] List<int> classIds, List<long> SelectedStudentIds,List<long> UnselectedStudentIds)
+        {
+            if (batchId <= 0 || classIds == null || !classIds.Any())
+                return Json(new List<TransportBulkStudentViewModel>());
+
+            var students = await _studentTransportAssignmentRepository.GetTransportStudentsBulkAsync(
+                batchId,
+                classIds
+            );
+
+            return Json(students);
+        }
+        private async Task<StudentTransportAssignmentViewModel>BuildViewModelAsync()
+        {
+            return new StudentTransportAssignmentViewModel
+            {
+                Assignments = await _studentTransportAssignmentRepository.GetAssignmentsAsync(),
+
+                AcademicYears = GetBatchList(),
+
+                // Apne existing class lookup helper ka use karein
+                Classes = GetDataListItems("Class"),
+
+                Vehicles = await _studentTransportAssignmentRepository.GetVehiclesAsync(),
+
+                FeeConfigurations = await _studentTransportAssignmentRepository.GetFeeConfigurationsAsync()
+            };
+        }
+
+        [HttpGet]
+        [SkipPermission]
+        public async Task<IActionResult> GetStudentTransportAssignment(int batchId,int classId)
+        {
+            if (batchId <= 0 || classId <= 0)
+                return Json(new List<SelectListItem>());
+
+            var students = await
+                _studentTransportAssignmentRepository
+                .GetStudentsAsync(batchId, classId);
+
+            return Json(students);
+        }
+        #endregion
+
+
     }
+}
 

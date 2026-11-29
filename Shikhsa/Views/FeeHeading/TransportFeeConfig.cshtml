@@ -1,4 +1,5 @@
-﻿@model Shikhsa.ViewModels.TransportFeeConfigPageVM
+﻿
+@model Shikhsa.ViewModels.TransportFeeConfigPageVM
 @{
     ViewData["Title"] = Localizer.Get("Transport Fee Configuration");
     bool isEdit = Model.Form.Id > 0;
@@ -30,6 +31,24 @@
                             <option value="">@Localizer.Get("Select Academic Year")</option>
                         </select>
                         <span asp-validation-for="Form.AcademicYearId" class="text-danger small"></span>
+                    </div>
+
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <label asp-for="Form.FeeHeadingId" class="form-label">@Localizer.Get("Fee Heading")</label>
+                       @*  <select asp-for="Form.FeeHeadingId" asp-items="Model.feeHeadings" class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Fee Heading")</option>
+                        </select> *@
+                        <select asp-for="Form.FeeHeadingId" class="form-select select2 w-100">
+                            <option value="">@Localizer.Get("Select Fee Heading")</option>
+                            @if (Model.feeHeadings != null)
+                            {
+                                foreach (var item in Model.feeHeadings)
+                                {
+                                    <option value="@item.FeeHeadingId">@item.FeeHeadingName</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="Form.FeeHeadingId" class="text-danger small"></span>
                     </div>
 
                     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -193,6 +212,7 @@
                     <tr>
                         <th>@Localizer.Get("ID")</th>
                         <th>@Localizer.Get("Academic Year")</th>
+                        <th>@Localizer.Get("Fee Heading")</th>
                       <th>@Localizer.Get("Fee Type")</th>
                           @* <th>@Localizer.Get("Basis")</th> *@
                         <th class="text-nowrap">@Localizer.Get("Rule")</th>
@@ -220,6 +240,7 @@
                             <tr>
                                 <td>@item.Id</td>
                                 <td class="text-nowrap">@item.AcademicYearName</td>
+                                <td class="text-nowrap">@item.FeeHeadingName</td>
                                 <td class="text-nowrap">@item.FeeTypeName</td>
                                 <td class="text-nowrap">@item.CalculationRuleName</td>
                                 <td class="text-nowrap">@item.Frequency</td>

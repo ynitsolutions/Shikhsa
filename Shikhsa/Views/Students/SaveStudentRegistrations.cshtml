@@ -232,7 +232,12 @@
                             </select>
                             <span asp-validation-for="HostelId" class="text-danger"></span>
                         </div>
-
+                        
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <label asp-for="DistanceFromSchool" class="form-label">@Localizer.Get("Distance From School")</label>
+                            <input asp-for="DistanceFromSchool" class="form-control required decimal" placeholder="Identification Mark" />
+                            <span asp-validation-for="DistanceFromSchool" class="text-danger"></span>
+                        </div>
                         <div class="col-12 col-md-6 col-lg-4">
                             <label asp-for="IdentificationMark" class="form-label">@Localizer.Get("Identification Mark")</label>
                             <input asp-for="IdentificationMark" class="form-control required" maxlength="100" placeholder="Identification Mark" />

@@ -4286,6 +4286,45 @@ namespace Shikhsa.Data.Migrations
                     b.ToTable("StudentTransportAssignments", (string)null);
                 });
 
+            modelBuilder.Entity("Shikhsa.Models.StudentTransportAssignmentFee", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TransportFeeConfigId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TransportFeeConfigId");
+
+                    b.HasIndex("AssignmentId", "TransportFeeConfigId")
+                        .IsUnique();
+
+                    b.ToTable("StudentTransportAssignmentFees");
+                });
+
             modelBuilder.Entity("Shikhsa.Models.StudentTransportAssignmentHistory", b =>
                 {
                     b.Property<long>("Id")
@@ -6933,6 +6972,25 @@ namespace Shikhsa.Data.Migrations
                         .HasForeignKey("VehicleId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Shikhsa.Models.StudentTransportAssignmentFee", b =>
+                {
+                    b.HasOne("Shikhsa.Models.StudentTransportAssignment", "Assignment")
+                        .WithMany()
+                        .HasForeignKey("AssignmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Shikhsa.Models.TransportFeeConfig", "TransportFeeConfig")
+                        .WithMany()
+                        .HasForeignKey("TransportFeeConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Assignment");
+
+                    b.Navigation("TransportFeeConfig");
                 });
 
             modelBuilder.Entity("Shikhsa.Models.Tbl_ExamObtainedMarks", b =>

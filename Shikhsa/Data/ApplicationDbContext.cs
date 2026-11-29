@@ -108,6 +108,7 @@ namespace Shikhsa.Data
 
         public DbSet<TransportFeeConfigVehicle> TransportFeeConfigVehicles { get; set; }
         public DbSet<StudentTransportAssignment> StudentTransportAssignments{ get; set; }
+        public DbSet<StudentTransportAssignmentFee> StudentTransportAssignmentFees=> Set<StudentTransportAssignmentFee>();
         #endregion Fee
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -657,45 +658,18 @@ namespace Shikhsa.Data
             builder.Entity<TransportFeeConfigVehicle>().HasOne(x => x.FeeConfig).WithMany(x => x.Vehicles).HasForeignKey(x => x.TransportFeeConfigId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<TransportFeeConfigVehicle>().HasOne(x => x.Vehicle).WithMany(x => x.FeeConfigurations).HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<TransportFeeConfig>().HasOne(x => x.FeeHeading).WithMany().HasForeignKey(x => x.FeeHeadingId).OnDelete(DeleteBehavior.Restrict);
-            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
-            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.AcademicYear).WithMany().HasForeignKey(x => x.AcademicYearId).OnDelete(DeleteBehavior.Restrict);
-            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.Vehicle).WithMany().HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Restrict);
-            //builder.Entity<StudentTransportAssignment>().HasOne(x => x.FeeConfig).WithMany().HasForeignKey(x => x.TransportFeeConfigId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<StudentTransportAssignment>(e =>
             {
-                e.ToTable("StudentTransportAssignments");
-
-                e.HasKey(x => x.Id);
-
-                e.HasIndex(x => new
-                {
-                    x.StudentId,
-                    x.AcademicYearId,
-                    x.EffectiveFrom,
-                    x.EffectiveTo
-                });
-
-                e.HasOne<Tbl_Students>()
-                    .WithMany()
-                    .HasForeignKey(x => x.StudentId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                e.HasOne<Batches>()
-                    .WithMany()
-                    .HasForeignKey(x => x.AcademicYearId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                e.HasOne<TransportVehicle>()
-                    .WithMany()
-                    .HasForeignKey(x => x.VehicleId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                e.HasOne<TransportFeeConfig>()
-                    .WithMany()
-                    .HasForeignKey(x => x.TransportFeeConfigId)
-                    .OnDelete(DeleteBehavior.Restrict);
+              e.ToTable("StudentTransportAssignments");e.HasKey(x => x.Id);e.HasIndex(x => new { x.StudentId, x.AcademicYearId, x.EffectiveFrom, x.EffectiveTo });
+                e.HasOne<Tbl_Students>().WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<Batches>().WithMany().HasForeignKey(x => x.AcademicYearId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<TransportVehicle>().WithMany().HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<TransportFeeConfig>().WithMany().HasForeignKey(x => x.TransportFeeConfigId).OnDelete(DeleteBehavior.Restrict);
             });
-           
+            builder.Entity<StudentTransportAssignmentFee>().HasOne(x => x.Assignment).WithMany().HasForeignKey(x => x.AssignmentId).OnDelete(DeleteBehavior.Cascade);
+            builder.Entity<StudentTransportAssignmentFee>().HasOne(x => x.TransportFeeConfig).WithMany().HasForeignKey(x => x.TransportFeeConfigId).OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<StudentTransportAssignmentFee>().HasIndex(x => new { x.AssignmentId, x.TransportFeeConfigId }).IsUnique();
+
         }
         public override int SaveChanges()
         {

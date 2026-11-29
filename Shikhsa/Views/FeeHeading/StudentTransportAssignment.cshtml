@@ -1,0 +1,939 @@
+﻿@model Shikhsa.ViewModels.StudentTransportAssignmentViewModel
+
+@{
+    ViewData["Title"] = Localizer.Get("Student Transport Assignment");
+}
+
+<div class="container-fluid px-2 px-md-3">
+
+    <!-- Assignment Form -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header py-3">
+            <h5 class="mb-0">
+                @(Model.Form.Id == 0
+                    ? Localizer.Get("New Assignment")
+                    : Localizer.Get("Edit Assignment"))
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="SaveStudentTransportAssignment" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Form.Id" />
+
+                <div class="row g-3">
+
+                    <!-- Academic Year -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <label class="form-label">
+                            @Localizer.Get("Academic Year / Batch") *
+                        </label>
+
+                        <select asp-for="Form.AcademicYearId"
+                                class="form-select select2"
+                                id="BatchId"
+                                required>
+                            <option value="">@Localizer.Get("Select Batch")</option>
+
+                            @foreach (var item in Model.AcademicYears)
+                            {
+                                <option value="@item.BatchId">
+                                    @item.AcademicYear
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Class -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <label class="form-label">
+                            @Localizer.Get("Class")
+                        </label>
+
+                        <select asp-for="SelectedClassId"
+                                class="form-select select2"
+                                id="ClassId">
+                            <option value="">@Localizer.Get("Select Class")</option>
+
+                            @foreach (var item in Model.Classes)
+                            {
+                                <option value="@item.DataListItemId">
+                                    @item.DataListItemValue
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Student -->
+                 @*    <div class="col-12 col-lg-6">
+                        <label class="form-label">
+                            @Localizer.Get("Student") *
+                        </label>
+
+                        <select asp-for="Form.StudentId"
+                                asp-items="Model.Students"
+                                class="form-select select2"
+                                id="StudentId"
+                                required>
+                            <option value="">@Localizer.Get("Select Student")</option>
+                        </select>
+                    </div> *@
+                    
+                    <!-- Student -->
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label">
+                            @Localizer.Get("Student")
+                        </label>
+
+                        <div class="input-group">
+                            <select asp-for="Form.StudentId"
+                                    asp-items="Model.Students"
+                                    class="form-select select2"
+                                    id="StudentId">
+                                <option value="">
+                                    @Localizer.Get("Select Student")
+                                </option>
+                            </select>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    id="btnBulkStudents"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#bulkStudentModal"
+                                    title="@Localizer.Get("Select Multiple Students")">
+                                <i class="ti ti-table-plus"></i>
+                                <span class="d-none d-sm-inline">
+                                    @Localizer.Get("Bulk Select")
+                                </span>
+                            </button>
+                        </div>
+
+                        <div id="draftStudentSummary"
+                             class="small text-success mt-2"></div>
+
+                        <!-- Selected students will be added here by Draft -->
+                        <div id="selectedStudentInputs"></div>
+                    </div>
+
+                    <!-- Vehicle -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label class="form-label">
+                            @Localizer.Get("Vehicle") *
+                        </label>
+
+                        <select asp-for="Form.VehicleId"
+                                asp-items="Model.Vehicles"
+                                class="form-select select2"
+                                required>
+                            <option value="">@Localizer.Get("Select Vehicle")</option>
+                        </select>
+                    </div>
+
+                    <!-- Multiple Fees -->
+                    <div class="col-12 col-md-6 col-lg-8">
+                        <label class="form-label">
+                            @Localizer.Get("Transport Fee Configurations") *
+                        </label>
+
+                        <select name="SelectedFeeIds"
+                                id="FeeIds"
+                                class="form-select select2"
+                                multiple="multiple"
+                                required>
+
+                            @foreach (var fee in Model.FeeConfigurations)
+                            {
+                                <option value="@fee.Value"
+                                        selected="@Model.SelectedFeeIds.Contains(Convert.ToInt32(fee.Value))">
+                                    @fee.Text
+                                </option>
+                            }
+                        </select>
+
+                        <small class="text-muted">
+                            @Localizer.Get("You can select multiple fee configurations.")
+                        </small>
+                    </div>
+
+                    <!-- Effective From -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <label class="form-label">
+                            @Localizer.Get("Effective From") *
+                        </label>
+
+                        <input asp-for="Form.EffectiveFrom"
+                               type="date"
+                               class="form-control"
+                               value="@Model.Form.EffectiveFrom.ToString("yyyy-MM-dd")"
+                               required />
+                    </div>
+
+                    <!-- Effective To -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <label class="form-label">
+                            @Localizer.Get("Effective To")
+                        </label>
+
+                        <input asp-for="Form.EffectiveTo"
+                               type="date"
+                               class="form-control" />
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="ti ti-device-floppy me-1"></i>
+                        @(Model.Form.Id == 0
+                            ? Localizer.Get("Save Assignment")
+                            : Localizer.Get("Update Assignment"))
+                    </button>
+
+                    <a asp-action="StudentTransportAssignment"
+                       class="btn btn-light border">
+                        <i class="ti ti-refresh me-1"></i>
+                        @Localizer.Get("Clear")
+                    </a>
+
+                </div>
+                
+                <div class="modal fade"
+                     id="bulkStudentModal"
+                     tabindex="-1"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    @Localizer.Get("Bulk Student Selection")
+                                </h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal">
+                                </button>
+                            </div>
+
+                            <div class="modal-body">
+
+                                <!-- Vehicle -->
+                                <div class="row g-3 mb-3">
+
+                                    <div class="col-12 col-md-4">
+                                        <label class="form-label">
+                                            @Localizer.Get("Selected Vehicle")
+                                        </label>
+
+                                        <input type="text"
+                                               id="bulkVehicleName"
+                                               class="form-control"
+                                               readonly />
+                                    </div>
+
+                                    <!-- Multiple Class -->
+                                    <div class="col-12 col-md-8">
+                                        <label class="form-label">
+                                            @Localizer.Get("Select Multiple Classes")
+                                        </label>
+
+                                        <select id="bulkClassIds"
+                                                class="form-select select2"
+                                                multiple="multiple">
+                                            @foreach (var item in Model.Classes)
+                                            {
+                                                <option value="@item.DataListItemId">
+                                                    @item.DataListItemValue
+                                                </option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-2 align-items-center
+                                    justify-content-between mb-3">
+
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               id="selectAllBulkStudents" />
+
+                                        <label class="form-check-label"
+                                               for="selectAllBulkStudents">
+                                            @Localizer.Get("Select All")
+                                        </label>
+                                    </div>
+
+                                    <span class="badge bg-primary"
+                                          id="bulkSelectedCount">
+                                        0 @Localizer.Get("Selected")
+                                    </span>
+                                </div>
+
+                                <!-- Student List -->
+                                <div class="table-responsive border rounded">
+
+                                    <table class="table table-hover table-striped
+                                        align-middle mb-0"
+                                           id="bulkStudentTable">
+
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>
+                                                    @Localizer.Get("Select")
+                                                </th>
+                                                <th>
+                                                    @Localizer.Get("Full Name")
+                                                </th>
+                                                <th>
+                                                    @Localizer.Get("Father Name")
+                                                </th>
+                                                <th>
+                                                    @Localizer.Get("Class - Section")
+                                                </th>
+                                                <th>
+                                                    @Localizer.Get("Address")
+                                                </th>
+                                                <th>
+                                                    @Localizer.Get("Distance From School")
+                                                </th>
+                                                <th>
+                                                    @Localizer.Get("Assigned Fees")
+                                                </th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody id="bulkStudentBody">
+                                            <tr>
+                                                <td colspan="6"
+                                                    class="text-center text-muted py-4">
+                                                    @Localizer.Get("Select class to load students")
+                                                </td>
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-light border"
+                                        data-bs-dismiss="modal">
+                                    @Localizer.Get("Cancel")
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-primary"
+                                        id="btnDraftStudents">
+                                    <i class="ti ti-device-floppy me-1"></i>
+                                    @Localizer.Get("Draft")
+                                </button>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Assignment List -->
+    <div class="card shadow-sm">
+
+        <div class="card-header py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h5 class="mb-0">
+                @Localizer.Get("Student Assignment List")
+            </h5>
+
+            <span class="badge bg-primary-subtle text-primary">
+                @Model.Assignments.Count() @Localizer.Get("Records")
+            </span>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer.Get("Student")</th>
+                            <th>@Localizer.Get("Class / Section")</th>
+                            <th>@Localizer.Get("Academic Year")</th>
+                            <th>@Localizer.Get("Vehicle")</th>
+                            <th>@Localizer.Get("Fee Configurations")</th>
+                            <th>@Localizer.Get("Effective From")</th>
+                            <th>@Localizer.Get("Effective To")</th>
+                            <th class="text-center">@Localizer.Get("Action")</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Assignments.Any())
+                        {
+                            var index = 0;
+
+                            foreach (var item in Model.Assignments)
+                            {
+                                index++;
+
+                                <tr>
+                                    <td>@index</td>
+
+                                    <td class="fw-semibold">
+                                        @item.StudentName
+                                    </td>
+
+                                    <td>
+                                        @item.ClassSection
+                                    </td>
+
+                                    <td>
+                                        @item.AcademicYear
+                                    </td>
+
+                                    <td>
+                                        @item.VehicleNumber
+                                    </td>
+
+                                    <td style="min-width:180px; white-space:normal;">
+                                        @item.FeeNames
+                                    </td>
+
+                                    <td class="text-nowrap">
+                                        @item.EffectiveFrom.ToString("dd-MMM-yyyy")
+                                    </td>
+
+                                    <td class="text-nowrap">
+                                        @(item.EffectiveTo?.ToString("dd-MMM-yyyy")
+                                            ?? Localizer.Get("Ongoing"))
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-1">
+
+                                            <a asp-action="StudentTransportAssignment"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary"
+                                               title="@Localizer.Get("Edit")">
+                                                <i class="ti ti-edit"></i>
+                                            </a>
+
+                                            <form asp-action="DeleteStudentTransportAssignment"
+                                                  method="post"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('@Localizer.Get("Deactivate this assignment?")');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@item.Id" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        title="@Localizer.Get("Deactivate")">
+                                                    <i class="ti ti-ban"></i>
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="9"
+                                    class="text-center text-muted py-4">
+                                    <i class="ti ti-database-off fs-2 d-block mb-2"></i>
+                                    @Localizer.Get("No student assignments found.")
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+        $(document).ready(function () {
+
+            const selectPlaceholder = '@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Select option")))';
+            const studentPlaceholder = '@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Select Student")))';
+
+            // Select2 Initialization
+            $('.select2').select2({
+                width: '100%',
+                placeholder: selectPlaceholder,
+                allowClear: true
+            });
+
+            // Batch / Class Change
+            $('#BatchId, #ClassId').on('change', function () {
+                loadStudents();
+            });
+
+            function loadStudents() {
+
+                var batchId = $('#BatchId').val();
+                var classId = $('#ClassId').val();
+
+                var studentDropdown = $('#StudentId');
+
+                studentDropdown.empty();
+
+                studentDropdown.append(
+                    new Option(studentPlaceholder, '')
+                );
+
+                if (!batchId || !classId) {
+                    studentDropdown.val(null).trigger('change');
+                    return;
+                }
+
+                $.getJSON(
+                    '@Url.Action("GetStudentTransportAssignment")',
+                    {
+                        batchId: batchId,
+                        classId: classId
+                    },
+                    function (students) {
+
+                        $.each(students, function (i, student) {
+
+                            studentDropdown.append(
+                                new Option(
+                                    student.text,
+                                    student.value
+                                )
+                            );
+                        });
+
+                        studentDropdown.val(null).trigger('change');
+                    }
+                ).fail(function () {
+                    ShowError('@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Unable to load students. Please try again.")))');
+                });
+            }
+
+        });
+        
+    
+$(document).ready(function () {
+
+    let selectedBulkStudents = {};
+    let removedBulkStudents = {};
+
+    const messages = {
+        selectClass: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Select class to load students"))),
+        noStudents: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("No students found"))),
+        selectStudents: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Please select at least one student"))),
+        selected: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Selected"))),
+        loadError: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Unable to load students")))
+    };
+
+    // Select2 initialization
+    $('.select2').select2({
+        width: '100%',
+        placeholder: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Select option"))),
+        allowClear: true
+    });
+
+    $('#bulkClassIds').select2({
+        width: '100%',
+        dropdownParent: $('#bulkStudentModal'),
+        placeholder: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Select Classes"))),
+        allowClear: true
+    });
+
+    // Single student filtering
+    $('#BatchId, #ClassId').on('change', function () {
+        loadStudents();
+    });
+
+    function loadStudents() {
+
+        const batchId = $('#BatchId').val();
+        const classId = $('#ClassId').val();
+        const studentDropdown = $('#StudentId');
+
+        studentDropdown.empty();
+
+        studentDropdown.append(
+            new Option(
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Select Student"))),
+                ''
+            )
+        );
+
+        if (!batchId || !classId) {
+            studentDropdown.val(null).trigger('change');
+            return;
+        }
+
+        $.getJSON('@Url.Action("GetTransportStudents")', {
+            batchId: batchId,
+            classId: classId
+        }, function (students) {
+
+            $.each(students, function (i, student) {
+                studentDropdown.append(
+                    new Option(student.text, student.value)
+                );
+            });
+
+            studentDropdown.trigger('change');
+        });
+    }
+
+    // Open bulk modal
+    $('#btnBulkStudents').on('click', function () {
+
+        const vehicleName = $('#Form_VehicleId option:selected').text();
+
+        $('#bulkVehicleName').val(
+            $('#Form_VehicleId').val() ? vehicleName : ''
+        );
+
+        if (!$('#BatchId').val()) {
+            ShowWarning(
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Localizer.Get("Please select Academic Year first")))
+            );
+            return;
+        }
+    });
+
+    // Load bulk students on class selection
+    $('#bulkClassIds').on('change', function () {
+        loadBulkStudents();
+    });
+
+    function loadBulkStudents() {
+
+        const batchId = $('#BatchId').val();
+        const classIds = $('#bulkClassIds').val() || [];
+
+        const tbody = $('#bulkStudentBody');
+
+        tbody.empty();
+
+        $('#selectAllBulkStudents').prop('checked', false);
+
+        if (!batchId || classIds.length === 0) {
+
+            tbody.append(
+                $('<tr>').append(
+                    $('<td>', {
+                        colspan: 7,
+                        class: 'text-center text-muted py-4',
+                        text: messages.selectClass
+                    })
+                )
+            );
+
+            updateSelectedCount();
+            return;
+        }
+
+        tbody.html(
+            '<tr><td colspan="7" class="text-center py-4">' +
+            '<span class="spinner-border spinner-border-sm"></span></td></tr>'
+        );
+
+        $.ajax({
+            url: '@Url.Action("GetTransportStudentsBulk")',
+            type: 'GET',
+            traditional: true,
+            data: {
+                batchId: batchId,
+                classIds: classIds
+            },
+
+            success: function (students) {
+
+                tbody.empty();
+
+                if (!students || students.length === 0) {
+
+                    tbody.append(
+                        $('<tr>').append(
+                            $('<td>', {
+                                colspan: 8,
+                                class: 'text-center text-muted py-4',
+                                text: messages.noStudents
+                            })
+                        )
+                    );
+
+                    updateSelectedCount();
+                    return;
+                }
+
+                $.each(students, function (i, student) {
+
+                    const studentId = String(student.studentId);
+
+                    const assignedFeeIds = student.assignedFeeIds || [];
+                    const assignedFees = student.assignedFees || [];
+
+                    // Existing transport assignment
+                    const hasTransportAssigned =
+                        student.hasTransportAssigned === true ||
+                        assignedFeeIds.length > 0;
+
+                    // Initial checkbox state
+                    let isChecked;
+
+                    if (removedBulkStudents[studentId] === true) {
+                        isChecked = false;
+                    }
+                    else if (selectedBulkStudents[studentId] === true) {
+                        isChecked = true;
+                    }
+                    else if (hasTransportAssigned) {
+                        isChecked = true;
+                        selectedBulkStudents[studentId] = true;
+                    }
+                    else {
+                        isChecked = false;
+                    }
+
+                    // Checkbox
+                    const checkbox = $('<input>', {
+                        type: 'checkbox',
+                        class: 'form-check-input bulk-student-check',
+                        value: studentId
+                    })
+                    .prop('checked', isChecked)
+                    .attr('data-has-transport', hasTransportAssigned);
+
+                    checkbox.attr(
+                        'title',
+                        hasTransportAssigned
+                            ? 'Uncheck to remove transport facility'
+                            : 'Select student'
+                    );
+
+                    // Assigned fee names
+                    const assignedFeeHtml = assignedFees.length
+                        ? assignedFees.map(function (fee) {
+                            return $('<span>', {
+                                class: 'badge bg-light text-dark me-1',
+                                text: fee.feeName
+                            })[0].outerHTML;
+                        }).join('')
+                        : '-';
+
+                    const row = $('<tr>');
+
+                    row.append(
+                        $('<td>').append(checkbox),
+                        $('<td>').text(student.fullName || '-'),
+                        $('<td>').text(student.fatherName || '-'),
+                        $('<td>').text(student.classSection || '-'),
+                        $('<td>').text(student.address || '-'),
+                        $('<td>').text(student.distanceFromSchool ?? '-'),
+                        $('<td>').html(assignedFeeHtml)
+                    );
+
+                    tbody.append(row);
+                });
+
+                updateSelectedCount();
+            },
+
+            error: function (xhr) {
+
+                console.log(xhr.responseText);
+
+                tbody.empty().append(
+                    $('<tr>').append(
+                        $('<td>', {
+                            colspan: 7,
+                            class: 'text-center text-danger py-4',
+                            text: messages.loadError
+                        })
+                    )
+                );
+
+                updateSelectedCount();
+            }
+        });
+    }
+
+    // Individual checkbox selection
+    $('#bulkStudentBody')
+        .off('change', '.bulk-student-check')
+        .on('change', '.bulk-student-check', function () {
+
+            const studentId = String(this.value);
+
+            const hasTransportAssigned =
+                $(this).attr('data-has-transport') === 'true';
+
+            if (this.checked) {
+
+                selectedBulkStudents[studentId] = true;
+
+                // Cancel removal if student is checked again
+                delete removedBulkStudents[studentId];
+
+            }
+            else {
+
+                delete selectedBulkStudents[studentId];
+
+                // Only existing assigned students go to removal list
+                if (hasTransportAssigned) {
+                    removedBulkStudents[studentId] = true;
+                }
+                else {
+                    delete removedBulkStudents[studentId];
+                }
+            }
+
+            updateSelectedCount();
+        });
+
+    // Select All
+    $('#selectAllBulkStudents')
+        .off('change')
+        .on('change', function () {
+
+            const checked = this.checked;
+
+            $('#bulkStudentBody .bulk-student-check').each(function () {
+
+                const studentId = String(this.value);
+
+                const hasTransportAssigned =
+                    $(this).attr('data-has-transport') === 'true';
+
+                $(this).prop('checked', checked);
+
+                if (checked) {
+
+                    selectedBulkStudents[studentId] = true;
+                    delete removedBulkStudents[studentId];
+
+                }
+                else {
+
+                    delete selectedBulkStudents[studentId];
+
+                    if (hasTransportAssigned) {
+                        removedBulkStudents[studentId] = true;
+                    }
+                    else {
+                        delete removedBulkStudents[studentId];
+                    }
+                }
+            });
+
+            updateSelectedCount();
+        });
+
+    // Update selected count
+    function updateSelectedCount() {
+
+        const selectedCount = Object.keys(selectedBulkStudents).length;
+        const removedCount = Object.keys(removedBulkStudents).length;
+
+        const totalCount = selectedCount + removedCount;
+
+        $('#bulkSelectedCount').text(
+            totalCount + ' ' + messages.selected
+        );
+
+        const checkboxes = $('#bulkStudentBody .bulk-student-check');
+
+        const total = checkboxes.length;
+        const checked = checkboxes.filter(':checked').length;
+
+        $('#selectAllBulkStudents').prop(
+            'checked',
+            total > 0 && total === checked
+        );
+    }
+
+    // DRAFT - Submit selected and removed students
+    $('#btnDraftStudents').on('click', function () {
+
+        const selectedIds = Object.keys(selectedBulkStudents);
+        const removedIds = Object.keys(removedBulkStudents);
+
+        // Allow removal-only operation also
+        if (selectedIds.length === 0 && removedIds.length === 0) {
+            ShowError(messages.selectStudents);
+            return;
+        }
+
+        const container = $('#selectedStudentInputs');
+
+        container.empty();
+
+        // Selected students
+        $.each(selectedIds, function (i, studentId) {
+
+            container.append(
+                $('<input>', {
+                    type: 'hidden',
+                    name: 'SelectedStudentIds',
+                    value: studentId
+                })
+            );
+        });
+
+        // Students whose transport facility must be removed
+        $.each(removedIds, function (i, studentId) {
+
+            container.append(
+                $('<input>', {
+                    type: 'hidden',
+                    name: 'UnselectedStudentIds',
+                    value: studentId
+                })
+            );
+        });
+
+        $('#draftStudentSummary').text(
+            selectedIds.length + ' ' + messages.selected +
+            ' | Removed: ' + removedIds.length
+        );
+
+        // Clear single student selection
+        $('#StudentId').val(null).trigger('change');
+
+        // Close modal
+        bootstrap.Modal.getOrCreateInstance(
+            document.getElementById('bulkStudentModal')
+        ).hide();
+    });
+
+});
+
+    </script>
+}

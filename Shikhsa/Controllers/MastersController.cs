@@ -11,6 +11,7 @@ using Shikhsa.Enums;
 using Shikhsa.Helpers;
 using Shikhsa.Models;
 using Shikhsa.Models.Payment;
+using Shikhsa.Repository;
 using Shikhsa.Services;
 using Shikhsa.ViewModels;
 
@@ -27,11 +28,12 @@ namespace Shikhsa.Controllers
         private readonly LookupService _lookup;
         private readonly IDataProtector _emailProtector;
         private readonly IDataProtector _pgProtector;
+        private readonly FeeHeadingRepository _feeHeadingRepository;
         public MastersController(
      ApplicationDbContext context,
      RoleManager<ApplicationRole> roleManager,
      UserManager<ApplicationUser> userManager,
-     PermissionService permissionService, IWebHostEnvironment env, EmailService email, LookupService lookup, IDataProtectionProvider dataProtectionProvider
+     PermissionService permissionService, IWebHostEnvironment env, EmailService email, LookupService lookup, IDataProtectionProvider dataProtectionProvider,FeeHeadingRepository feeHeadingRepository
  ) :
             base(userManager, permissionService, context, email, lookup)
         {
@@ -42,6 +44,7 @@ namespace Shikhsa.Controllers
             _emailProtector = dataProtectionProvider.CreateProtector("SchoolEmailSetting.Password");
             _pgProtector = dataProtectionProvider.CreateProtector("PaymentGatewaySettingValue");
             _userManager = userManager;
+            _feeHeadingRepository = feeHeadingRepository;
         }
         #region Menu
 
@@ -2635,6 +2638,71 @@ namespace Shikhsa.Controllers
             SuccessMessage("Deleted Successfully");
 
             return RedirectToAction(nameof(ClassBatchSubjectMapping));
+        }
+        #endregion
+        #region Vehicle Master
+        public async Task<IActionResult> VehicleMaster(int? id)
+        {
+            var model = new TransportVehicleViewModel
+            {
+                Vehicles = await _feeHeadingRepository.GetAllAsync()
+            };
+
+            if (id.HasValue)
+            {
+                var vehicle = await _feeHeadingRepository.GetByIdAsync(id.Value);
+
+                if (vehicle != null)
+                    model.Form = vehicle;
+            }
+
+            return View(model);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveVehicleMaster([Bind(Prefix = "Form")] TransportVehicle vehicle)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    throw new Exception("Please enter valid vehicle details.");
+
+                if (await _feeHeadingRepository.ExistsVehicleNumberAsync(
+                    vehicle.VehicleNumber, vehicle.VehicleId))
+                {
+                    throw new Exception("Vehicle number already exists.");
+                }
+
+                bool isNew = vehicle.VehicleId == 0;
+
+                await _feeHeadingRepository.SaveAsync(vehicle);
+
+                TempData["Success"] = isNew
+                    ? "Vehicle added successfully."
+                    : "Vehicle updated successfully.";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+
+            return RedirectToAction(nameof(VehicleMaster));
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteVehicleMaster(int id)
+        {
+            try
+            {
+                await _feeHeadingRepository.DeactivateAsync(id);
+                TempData["Success"] = "Vehicle deactivated successfully.";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+
+            return RedirectToAction(nameof(VehicleMaster));
         }
         #endregion
 

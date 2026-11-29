@@ -1,4 +1,5 @@
-﻿using Shikhsa.Models.Notification;
+﻿using Shikhsa.Models;
+using Shikhsa.Models.Notification;
 using System.ComponentModel.DataAnnotations;
 
 namespace Shikhsa.ViewModels
@@ -36,5 +37,11 @@ namespace Shikhsa.ViewModels
         public List<NotificationPlaceholder> Placeholders { get; set; } = new();
 
         public List<NotificationCategory> Categories { get; set; } = new();
+    }
+    public class TransportVehicleViewModel
+    {
+        public TransportVehicle Form { get; set; } = new();
+
+        public List<TransportVehicle> Vehicles { get; set; } = new();
     }
 }

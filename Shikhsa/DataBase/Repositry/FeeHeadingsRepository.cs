@@ -1772,6 +1772,82 @@ namespace Shikhsa.Repository
             return rows;
         }
         #endregion
+        #region VehicleMaster
+        public async Task<List<TransportVehicle>> GetAllAsync()
+        {
+            return await _context.TransportVehicles.Where(x=>x.IsActive==true)
+                .AsNoTracking()
+                .OrderBy(x => x.VehicleNumber)
+                .ToListAsync();
+        }
+
+        public async Task<TransportVehicle?> GetByIdAsync(int id)
+        {
+            return await _context.TransportVehicles
+                .FirstOrDefaultAsync(x => x.VehicleId == id);
+        }
+        public async Task<bool> ExistsVehicleNumberAsync(
+         string vehicleNumber, int excludeId = 0)
+        {
+            return await _context.TransportVehicles.AnyAsync(x =>
+                x.VehicleNumber == vehicleNumber &&
+                x.VehicleId != excludeId);
+        }
+
+        public async Task SaveAsync(TransportVehicle model)
+        {
+            if (model.VehicleId == 0)
+            {
+                model.AddedDate = DateTime.Now;
+                model.IsActive = true;
+
+                _context.TransportVehicles.Add(model);
+            }
+            else
+            {
+                var entity = await GetByIdAsync(model.VehicleId);
+
+                if (entity == null)
+                    throw new Exception("Vehicle not found.");
+
+                entity.VehicleNumber = model.VehicleNumber;
+                entity.VehicleName = model.VehicleName;
+                entity.VehicleType = model.VehicleType;
+                entity.Make = model.Make;
+                entity.Model = model.Model;
+                entity.RegistrationNumber = model.RegistrationNumber;
+                entity.SeatingCapacity = model.SeatingCapacity;
+                entity.ManufacturingYear = model.ManufacturingYear;
+                entity.InsuranceNumber = model.InsuranceNumber;
+                entity.InsuranceExpiryDate = model.InsuranceExpiryDate;
+                entity.Remarks = model.Remarks;
+                entity.IsActive = model.IsActive;
+                entity.UpdatedDate = DateTime.Now;
+            }
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeactivateAsync(int id)
+        {
+            var entity = await GetByIdAsync(id);
+
+            if (entity == null)
+                throw new Exception("Vehicle not found.");
+
+            bool isAssigned = await _context.StudentTransportAssignments
+                .AnyAsync(x => x.VehicleId == id && x.IsActive);
+
+            if (isAssigned)
+                throw new Exception(
+                    "This vehicle has active student assignments. Please update those assignments first.");
+
+            entity.IsActive = false;
+            entity.UpdatedDate = DateTime.Now;
+
+            await _context.SaveChangesAsync();
+        }
+        #endregion
     }
 
 
