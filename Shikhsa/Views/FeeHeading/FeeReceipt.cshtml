@@ -177,10 +177,10 @@
 
         <div class="fee-header">
 
-            <h5>Student Fees</h5>
+            <h5>@Localizer.Get("Student Fee")</h5>
 
             <small>
-                Generate Student Fee Receipt
+                @Localizer.Get("Generate Student Fee Receipt")
             </small>
 
         </div>
@@ -202,7 +202,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Class:
+                        @Localizer.Get("Class"):
                     </label>
 
                     <select asp-for="SelectedClassId"
@@ -210,7 +210,7 @@
                             class="form-select">
 
                         <option value="">
-                            Select Class
+                            @Localizer.Get("Select Class")
                         </option>
 
                         @foreach (var item in Model.Classes)
@@ -233,7 +233,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Select Student:
+                        @Localizer.Get("Select Student"):
                     </label>
 
                     <div class="student-wrapper">
@@ -249,7 +249,7 @@
                                 }
                                 else
                                 {
-                                    @:Select Student
+                                    @Localizer.Get("Select Student")
                                 }
 
                             </span>
@@ -268,7 +268,7 @@
 
                                 <input type="text"
                                        id="studentSearch"
-                                       placeholder="🔎 Search by name, roll no, father's name..." />
+                                       placeholder="🔎 @Localizer.Get("Search by name, roll no, father's name...")" />
 
                             </div>
 
@@ -296,17 +296,17 @@
 
                                             <div class="student-info">
 
-                                                Roll No:
+                                                @Localizer.Get("Roll No"):
                                                 @student.RollNo
 
                                                 &nbsp; |
 
-                                                Father:
+                                                @Localizer.Get("Father"):
                                                 @student.FatherName
 
                                                 &nbsp; |
 
-                                                Class:
+                                                @Localizer.Get("Class"):
                                                 @student.ClassName
 
                                                 @if (!string.IsNullOrWhiteSpace(student.SectionName))
@@ -314,33 +314,33 @@
                                                     <text>-@student.SectionName</text>
                                                 }
 
-                                    </div>
+                                            </div>
 
-                                    <div class="student-contact">
+                                            <div class="student-contact">
 
-                                        Contact:
-                                        @(string.IsNullOrWhiteSpace(student.ContactNo)
-                                                                                ? "Not available"
-                                                                                : student.ContactNo)
+                                                @Localizer.Get("Contact"):
+                                                @(string.IsNullOrWhiteSpace(student.ContactNo)
+                                                                                        ? Localizer.Get("Not available")
+                                                                                        : student.ContactNo)
 
-                                    </div>
+                                            </div>
 
                                             <div class="student-balance">
 
-                                                Due Balance:
+                                                @Localizer.Get("Due Balance"):
                                                 ₹@student.DueBalance.ToString("N2")
 
                                             </div>
 
                                         </div>
-                                                                }
+                                    }
                                 }
                                 else
                                 {
                                     <div class="p-3 text-center"
                                          style="font-size:10px;color:#777;">
 
-                                        No students found.
+                                        @Localizer.Get("No students found.")
 
                                     </div>
                                 }
@@ -350,11 +350,11 @@
 
                             <div class="student-count">
 
-                                Showing
+                                @Localizer.Get("Showing")
                                 <span id="studentCount">
                                     @(Model.Students?.Count ?? 0)
                                 </span>
-                                students
+                                @Localizer.Get("students")
 
                             </div>
 
@@ -370,7 +370,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Father's Name:
+                        @Localizer.Get("Father's Name"):
                     </label>
 
                     <input type="text"
@@ -387,7 +387,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Batch:
+                        @Localizer.Get("Batch"):
                     </label>
 
                     <select asp-for="SelectedBatchId"
@@ -395,7 +395,7 @@
                             class="form-select">
 
                         <option value="">
-                            Select Batch
+                            @Localizer.Get("Select Batch")
                         </option>
 
                         @foreach (var item in Model.Batches)
@@ -418,7 +418,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Student Name:
+                        @Localizer.Get("Student Name"):
                     </label>
 
                     <input type="text"
@@ -435,7 +435,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Contact No:
+                        @Localizer.Get("Contact No"):
                     </label>
 
                     <input type="text"
@@ -452,7 +452,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Due Fee Batch:
+                        @Localizer.Get("Due Fee Batch"):
                     </label>
 
                     <input type="number"
@@ -468,7 +468,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Roll No:
+                        @Localizer.Get("Roll No"):
                     </label>
 
                     <input type="text"
@@ -485,7 +485,7 @@
                 <div class="col-md-4">
 
                     <label class="form-label">
-                        Due Balance:
+                        @Localizer.Get("Due Balance"):
                     </label>
 
                     <input type="text"
@@ -509,7 +509,7 @@
                         class="generate-btn"
                         id="checkGenerate">
 
-                    ✔ Check & Generate
+                    ✔ @Localizer.Get("Check & Generate")
 
                 </button>
 
@@ -528,7 +528,7 @@
                                         data-bs-target="#tuitionTab"
                                         type="button">
 
-                                    Tuition Fee
+                                    @Localizer.Get("Tuition Fee")
                                     (@Model.FeeReceipt.TuitionFees.Count)
                                 </button>
                             </li>
@@ -539,7 +539,7 @@
                                         data-bs-target="#transportTab"
                                         type="button">
 
-                                    Transport Fee
+                                    @Localizer.Get("Transport Fee")
                                     (@Model.FeeReceipt.TransportFees.Count)
                                 </button>
                             </li>
@@ -550,7 +550,7 @@
                                         data-bs-target="#hostelTab"
                                         type="button">
 
-                                    Hostel Fee
+                                    @Localizer.Get("Hostel Fee")
                                     (@Model.FeeReceipt.HostelFees.Count)
                                 </button>
                             </li>
@@ -569,146 +569,146 @@
                             <!-- ===================================== -->
 
 
-<div class="tab-pane fade show active"
-     id="tuitionTab">
+                            <div class="tab-pane fade show active"
+                                 id="tuitionTab">
 
-    <div class="d-flex justify-content-between
-                align-items-center p-2">
+                                <div class="d-flex justify-content-between
+                                    align-items-center p-2">
 
-        <strong>
-            Tuition Fee Details
-        </strong> 
+                                    <strong>
+                                        @Localizer.Get("Tuition Fee Details")
+                                    </strong>
 
-        @if (Model.FeeReceipt.TuitionFees.Any())
-        {
-            <label class="small">
-                <input type="checkbox"
-                       id="selectAllTuition" />
+                                    @if (Model.FeeReceipt.TuitionFees.Any())
+                                    {
+                                        <label class="small">
+                                            <input type="checkbox"
+                                                   id="selectAllTuition" />
 
-                Select All
-            </label>
-        }
+                                            @Localizer.Get("Select All")
+                                        </label>
+                                    }
 
-    </div>
+                                </div>
 
 
-    @if (!Model.FeeReceipt.TuitionFees.Any())
-    {
-        <div class="p-3 text-muted">
-            No unpaid tuition fee.
-        </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+                                @if (!Model.FeeReceipt.TuitionFees.Any())
+                                {
+                                    <div class="p-3 text-muted">
+                                        @Localizer.Get("No unpaid tuition fee.")
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="table-responsive">
 
-            <table class="table table-bordered table-sm mb-0">
+                                        <table class="table table-bordered table-sm mb-0">
 
-                <thead>
-                    <tr>
-                        <th width="40">#</th>
+                                            <thead>
+                                                <tr>
+                                                    <th width="40">#</th>
 
-                        <th>
-                            Fee Description
-                        </th>
+                                                    <th>
+                                                        @Localizer.Get("Fee Description")
+                                                    </th>
 
-                        <th width="120">
-                            Amount (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Amount") (₹)
+                                                    </th>
 
-                        <th width="120">
-                            Paid (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Paid") (₹)
+                                                    </th>
 
-                        <th width="120">
-                            Balance (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Balance") (₹)
+                                                    </th>
 
-                        <th width="80">
-                            Select
-                        </th>
+                                                    <th width="80">
+                                                        @Localizer.Get("Select")
+                                                    </th>
 
-                        <th width="130">
-                            Collect Amount
-                        </th>
-                    </tr>
-                </thead>
+                                                    <th width="130">
+                                                        @Localizer.Get("Collect Amount")
+                                                    </th>
+                                                </tr>
+                                            </thead>
 
-                <tbody>
+                                            <tbody>
 
-                    @for (int i = 0;
-                          i < Model.FeeReceipt.TuitionFees.Count;
-                          i++)
-                    {
-                        var fee =
-                            Model.FeeReceipt.TuitionFees[i];
+                                                @for (int i = 0;
+                                                      i < Model.FeeReceipt.TuitionFees.Count;
+                                                      i++)
+                                                {
+                                                    var fee =
+                                                        Model.FeeReceipt.TuitionFees[i];
 
-                        <tr>
+                                                    <tr>
 
-                            <td>
-                                @(i + 1)
-                            </td>
+                                                        <td>
+                                                            @(i + 1)
+                                                        </td>
 
-                            <td>
-                                @fee.FeeDescription
-                            </td>
+                                                        <td>
+                                                            @fee.FeeDescription
+                                                        </td>
 
-                            <td>
-                                @fee.Amount.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.Amount.ToString("N2")
+                                                        </td>
 
-                            <td>
-                                @fee.PaidAmount.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.PaidAmount.ToString("N2")
+                                                        </td>
 
-                            <td>
-                                @fee.Balance.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.Balance.ToString("N2")
+                                                        </td>
 
-                            <td class="text-center">
+                                                        <td class="text-center">
 
-                                <input type="checkbox"
-                                       class="fee-select tuition-select"
-                                       name="FeeReceipt.TuitionFees[@i].IsSelected"
-                                       value="true"
-                                       data-index="@i" />
+                                                            <input type="checkbox"
+                                                                   class="fee-select tuition-select"
+                                                                   name="FeeReceipt.TuitionFees[@i].IsSelected"
+                                                                   value="true"
+                                                                   data-index="@i" />
 
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeeId" value="@fee.FeeId" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeePlanId" value="@fee.FeePlanId" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeeType" value="@fee.FeeType" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeeDescription" value="@fee.FeeDescription" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].Month" value="@fee.Month" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].Year" value="@fee.Year" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].Amount" value="@fee.Amount" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].PaidAmount" value="@fee.PaidAmount" />
-                                <input type="hidden" name="FeeReceipt.TuitionFees[@i].Balance" value="@fee.Balance" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeeId" value="@fee.FeeId" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeePlanId" value="@fee.FeePlanId" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeeType" value="@fee.FeeType" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].FeeDescription" value="@fee.FeeDescription" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].Month" value="@fee.Month" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].Year" value="@fee.Year" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].Amount" value="@fee.Amount" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].PaidAmount" value="@fee.PaidAmount" />
+                                                            <input type="hidden" name="FeeReceipt.TuitionFees[@i].Balance" value="@fee.Balance" />
 
-                            </td>
+                                                        </td>
 
-                            <td>
+                                                        <td>
 
-                                <input type="text"
-                                       class="form-control form-control-sm collect-amount decimal"
-                                       name="FeeReceipt.TuitionFees[@i].CollectAmount"
-                                       value="0"
-                                       min="0"
-                                       max="@fee.Balance"
+                                                            <input type="text"
+                                                                   class="form-control form-control-sm collect-amount decimal"
+                                                                   name="FeeReceipt.TuitionFees[@i].CollectAmount"
+                                                                   value="0"
+                                                                   min="0"
+                                                                   max="@fee.Balance"
                                                                    data-amount="@fee.Amount"
-                                       data-index="@i" />
+                                                                   data-index="@i" />
 
-                            </td>
+                                                        </td>
 
-                        </tr>
-                    }
+                                                    </tr>
+                                                }
 
-                </tbody>
+                                            </tbody>
 
-            </table>
+                                        </table>
 
-        </div>
-    }
+                                    </div>
+                                }
 
-</div>
+                            </div>
 
 
                             <!-- ===================================== -->
@@ -716,151 +716,151 @@
                             <!-- ===================================== -->
 
 
-<div class="tab-pane fade"
-     id="transportTab">
+                            <div class="tab-pane fade"
+                                 id="transportTab">
 
-    <div class="d-flex justify-content-between
-                align-items-center p-2">
+                                <div class="d-flex justify-content-between
+                                    align-items-center p-2">
 
-        <strong>
-            Transport Fee Details
-        </strong>
+                                    <strong>
+                                        @Localizer.Get("Transport Fee Details")
+                                    </strong>
 
-        @if (Model.FeeReceipt.TransportFees.Any())
-        {
-            <label class="small">
-                <input type="checkbox"
-                       id="selectAllTransport" />
+                                    @if (Model.FeeReceipt.TransportFees.Any())
+                                    {
+                                        <label class="small">
+                                            <input type="checkbox"
+                                                   id="selectAllTransport" />
 
-                Select All
-            </label>
-        }
+                                            @Localizer.Get("Select All")
+                                        </label>
+                                    }
 
-    </div>
+                                </div>
 
 
-    @if (!Model.FeeReceipt.TransportFees.Any())
-    {
-        <div class="p-3 text-muted">
-            No unpaid transport fee.
-        </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+                                @if (!Model.FeeReceipt.TransportFees.Any())
+                                {
+                                    <div class="p-3 text-muted">
+                                        @Localizer.Get("No unpaid transport fee.")
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="table-responsive">
 
-            <table class="table table-bordered table-sm mb-0">
+                                        <table class="table table-bordered table-sm mb-0">
 
-                <thead>
-                    <tr>
+                                            <thead>
+                                                <tr>
 
-                        <th width="40">
-                            #
-                        </th>
+                                                    <th width="40">
+                                                        #
+                                                    </th>
 
-                        <th>
-                            Fee Description
-                        </th>
+                                                    <th>
+                                                        @Localizer.Get("Fee Description")
+                                                    </th>
 
-                        <th width="120">
-                            Amount (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Amount") (₹)
+                                                    </th>
 
-                        <th width="120">
-                            Paid (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Paid") (₹)
+                                                    </th>
 
-                        <th width="120">
-                            Balance (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Balance") (₹)
+                                                    </th>
 
-                        <th width="80">
-                            Select
-                        </th>
+                                                    <th width="80">
+                                                        @Localizer.Get("Select")
+                                                    </th>
 
-                        <th width="130">
-                            Collect Amount
-                        </th>
+                                                    <th width="130">
+                                                        @Localizer.Get("Collect Amount")
+                                                    </th>
 
-                    </tr>
-                </thead>
+                                                </tr>
+                                            </thead>
 
-                <tbody>
+                                            <tbody>
 
-                    @for (int i = 0;
-                          i < Model.FeeReceipt.TransportFees.Count;
-                          i++)
-                    {
-                        var fee =
-                            Model.FeeReceipt.TransportFees[i];
+                                                @for (int i = 0;
+                                                      i < Model.FeeReceipt.TransportFees.Count;
+                                                      i++)
+                                                {
+                                                    var fee =
+                                                        Model.FeeReceipt.TransportFees[i];
 
-                        <tr>
+                                                    <tr>
 
-                            <td>
-                                @(i + 1)
-                            </td>
+                                                        <td>
+                                                            @(i + 1)
+                                                        </td>
 
-                            <td>
-                                @fee.FeeDescription
-                            </td>
+                                                        <td>
+                                                            @fee.FeeDescription
+                                                        </td>
 
-                            <td>
-                                @fee.Amount.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.Amount.ToString("N2")
+                                                        </td>
 
-                            <td>
-                                @fee.PaidAmount.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.PaidAmount.ToString("N2")
+                                                        </td>
 
-                            <td>
-                                @fee.Balance.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.Balance.ToString("N2")
+                                                        </td>
 
-                            <td class="text-center">
+                                                        <td class="text-center">
 
-                                <input type="checkbox"
-                                       class="fee-select transport-select"
-                                       name="FeeReceipt.TransportFees[@i].IsSelected"
-                                       value="true"
-                                       data-index="@i" />
+                                                            <input type="checkbox"
+                                                                   class="fee-select transport-select"
+                                                                   name="FeeReceipt.TransportFees[@i].IsSelected"
+                                                                   value="true"
+                                                                   data-index="@i" />
 
-                               <input type="hidden" name="FeeReceipt.TransportFees[@i].FeeId" value="@fee.FeeId" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].FeePlanId" value="@fee.FeePlanId" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].FeeType" value="@fee.FeeType" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].FeeDescription" value="@fee.FeeDescription" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].Month" value="@fee.Month" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].Year" value="@fee.Year" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].Amount" value="@fee.Amount" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].PaidAmount" value="@fee.PaidAmount" />
-                                <input type="hidden" name="FeeReceipt.TransportFees[@i].Balance" value="@fee.Balance" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].FeeId" value="@fee.FeeId" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].FeePlanId" value="@fee.FeePlanId" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].FeeType" value="@fee.FeeType" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].FeeDescription" value="@fee.FeeDescription" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].Month" value="@fee.Month" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].Year" value="@fee.Year" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].Amount" value="@fee.Amount" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].PaidAmount" value="@fee.PaidAmount" />
+                                                            <input type="hidden" name="FeeReceipt.TransportFees[@i].Balance" value="@fee.Balance" />
 
-                            </td>
+                                                        </td>
 
-                            <td>
+                                                        <td>
 
-                                <input type="text"
-                                       class="form-control form-control-sm collect-amount decimal"
-                                       name="FeeReceipt.TransportFees[@i].CollectAmount"
-                                       value="0"
-                                       min="0"
-                                       max="@fee.Balance"
-                                       data-amount="@fee.Amount"
-                                       data-index="@i" />
+                                                            <input type="text"
+                                                                   class="form-control form-control-sm collect-amount decimal"
+                                                                   name="FeeReceipt.TransportFees[@i].CollectAmount"
+                                                                   value="0"
+                                                                   min="0"
+                                                                   max="@fee.Balance"
+                                                                   data-amount="@fee.Amount"
+                                                                   data-index="@i" />
                                 
 
-                            </td>
+                                                        </td>
 
-                        </tr>
-                    }
+                                                    </tr>
+                                                }
 
-                </tbody>
+                                            </tbody>
 
-            </table>
+                                        </table>
 
-        </div>
-    }
+                                    </div>
+                                }
 
-</div>
+                            </div>
 
 
                             <!-- ===================================== -->
@@ -868,150 +868,150 @@
                             <!-- ===================================== -->
 
 
-<div class="tab-pane fade"
-     id="hostelTab">
+                            <div class="tab-pane fade"
+                                 id="hostelTab">
 
-    <div class="d-flex justify-content-between
-                align-items-center p-2">
+                                <div class="d-flex justify-content-between
+                                    align-items-center p-2">
 
-        <strong>
-            Hostel Fee Details
-        </strong>
+                                    <strong>
+                                        @Localizer.Get("Hostel Fee Details")
+                                    </strong>
 
-        @if (Model.FeeReceipt.HostelFees.Any())
-        {
-            <label class="small">
-                <input type="checkbox"
-                       id="selectAllHostel" />
+                                    @if (Model.FeeReceipt.HostelFees.Any())
+                                    {
+                                        <label class="small">
+                                            <input type="checkbox"
+                                                   id="selectAllHostel" />
 
-                Select All
-            </label>
-        }
+                                            @Localizer.Get("Select All")
+                                        </label>
+                                    }
 
-    </div>
+                                </div>
 
 
-    @if (!Model.FeeReceipt.HostelFees.Any())
-    {
-        <div class="p-3 text-muted">
-            No unpaid hostel fee.
-        </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+                                @if (!Model.FeeReceipt.HostelFees.Any())
+                                {
+                                    <div class="p-3 text-muted">
+                                        @Localizer.Get("No unpaid hostel fee.")
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="table-responsive">
 
-            <table class="table table-bordered table-sm mb-0">
+                                        <table class="table table-bordered table-sm mb-0">
 
-                <thead>
-                    <tr>
+                                            <thead>
+                                                <tr>
 
-                        <th width="40">
-                            #
-                        </th>
+                                                    <th width="40">
+                                                        #
+                                                    </th>
 
-                        <th>
-                            Fee Description
-                        </th>
+                                                    <th>
+                                                        @Localizer.Get("Fee Description")
+                                                    </th>
 
-                        <th width="120">
-                            Amount (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Amount") (₹)
+                                                    </th>
 
-                        <th width="120">
-                            Paid (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Paid") (₹)
+                                                    </th>
 
-                        <th width="120">
-                            Balance (₹)
-                        </th>
+                                                    <th width="120">
+                                                        @Localizer.Get("Balance") (₹)
+                                                    </th>
 
-                        <th width="80">
-                            Select
-                        </th>
+                                                    <th width="80">
+                                                        @Localizer.Get("Select")
+                                                    </th>
 
-                        <th width="130">
-                            Collect Amount
-                        </th>
+                                                    <th width="130">
+                                                        @Localizer.Get("Collect Amount")
+                                                    </th>
 
-                    </tr>
-                </thead>
+                                                </tr>
+                                            </thead>
 
-                <tbody>
+                                            <tbody>
 
-                    @for (int i = 0;
-                          i < Model.FeeReceipt.HostelFees.Count;
-                          i++)
-                    {
-                        var fee =
-                            Model.FeeReceipt.HostelFees[i];
+                                                @for (int i = 0;
+                                                      i < Model.FeeReceipt.HostelFees.Count;
+                                                      i++)
+                                                {
+                                                    var fee =
+                                                        Model.FeeReceipt.HostelFees[i];
 
-                        <tr>
+                                                    <tr>
 
-                            <td>
-                                @(i + 1)
-                            </td>
+                                                        <td>
+                                                            @(i + 1)
+                                                        </td>
 
-                            <td>
-                                @fee.FeeDescription
-                            </td>
+                                                        <td>
+                                                            @fee.FeeDescription
+                                                        </td>
 
-                            <td>
-                                @fee.Amount.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.Amount.ToString("N2")
+                                                        </td>
 
-                            <td>
-                                @fee.PaidAmount.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.PaidAmount.ToString("N2")
+                                                        </td>
 
-                            <td>
-                                @fee.Balance.ToString("N2")
-                            </td>
+                                                        <td>
+                                                            @fee.Balance.ToString("N2")
+                                                        </td>
 
-                            <td class="text-center">
+                                                        <td class="text-center">
 
-                                <input type="checkbox"
-                                       class="fee-select hostel-select"
-                                       name="FeeReceipt.HostelFees[@i].IsSelected"
-                                       value="true"
-                                       data-index="@i" />
+                                                            <input type="checkbox"
+                                                                   class="fee-select hostel-select"
+                                                                   name="FeeReceipt.HostelFees[@i].IsSelected"
+                                                                   value="true"
+                                                                   data-index="@i" />
 
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].FeeId" value="@fee.FeeId" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].FeePlanId" value="@fee.FeePlanId" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].FeeType" value="@fee.FeeType" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].FeeDescription" value="@fee.FeeDescription" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].Month" value="@fee.Month" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].Year" value="@fee.Year" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].Amount" value="@fee.Amount" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].PaidAmount" value="@fee.PaidAmount" />
-                                <input type="hidden" name="FeeReceipt.HostelFees[@i].Balance" value="@fee.Balance" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].FeeId" value="@fee.FeeId" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].FeePlanId" value="@fee.FeePlanId" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].FeeType" value="@fee.FeeType" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].FeeDescription" value="@fee.FeeDescription" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].Month" value="@fee.Month" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].Year" value="@fee.Year" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].Amount" value="@fee.Amount" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].PaidAmount" value="@fee.PaidAmount" />
+                                                            <input type="hidden" name="FeeReceipt.HostelFees[@i].Balance" value="@fee.Balance" />
 
-                            </td>
+                                                        </td>
 
-                            <td>
+                                                        <td>
 
-                                <input type="text"
-                                       class="form-control form-control-sm collect-amount decimal"
-                                       name="FeeReceipt.HostelFees[@i].CollectAmount"
-                                       value="0"
-                                       min="0"
-                                       max="@fee.Balance"
-                                      data-amount="@fee.Amount"
-                                       data-index="@i" />
+                                                            <input type="text"
+                                                                   class="form-control form-control-sm collect-amount decimal"
+                                                                   name="FeeReceipt.HostelFees[@i].CollectAmount"
+                                                                   value="0"
+                                                                   min="0"
+                                                                   max="@fee.Balance"
+                                                                   data-amount="@fee.Amount"
+                                                                   data-index="@i" />
 
-                            </td>
+                                                        </td>
 
-                        </tr>
-                    }
+                                                    </tr>
+                                                }
 
-                </tbody>
+                                            </tbody>
 
-            </table>
+                                        </table>
 
-        </div>
-    }
+                                    </div>
+                                }
 
-</div>
+                            </div>
 
                         </div>
 
@@ -1032,7 +1032,7 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Total Amount:
+                                        @Localizer.Get("Total Amount"):
                                     </label>
 
                                     <div class="col-6">
@@ -1049,7 +1049,7 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Total Fees:
+                                        @Localizer.Get("Total Fees"):
                                     </label>
 
                                     <div class="col-6">
@@ -1065,7 +1065,7 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Receipt Amount:
+                                        @Localizer.Get("Receipt Amount"):
                                     </label>
 
                                     <div class="col-6">
@@ -1074,14 +1074,14 @@
                                                id="receiptAmount"
                                                class="form-control form-control-sm text-end decimal"
                                                name="FeeReceipt.ReceiptAmount"
-                                               min="0"/>
+                                               min="0" />
                                     </div>
                                 </div>
 
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Balance Amount:
+                                        @Localizer.Get("Balance Amount"):
                                     </label>
 
                                     <div class="col-6">
@@ -1102,7 +1102,7 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Late Fee:
+                                        @Localizer.Get("Late Fee"):
                                     </label>
 
                                     <div class="col-6">
@@ -1111,14 +1111,14 @@
                                                id="lateFee"
                                                class="form-control form-control-sm text-end decimal"
                                                name="FeeReceipt.LateFee"
-                                               min="0"/>
+                                               min="0" />
                                     </div>
                                 </div>
 
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Concession:
+                                        @Localizer.Get("Concession"):
                                     </label>
 
                                     <div class="col-6">
@@ -1126,14 +1126,14 @@
                                                asp-for="FeeReceipt.Concession"
                                                id="concession"
                                                class="form-control form-control-sm text-end"
-                                               name="FeeReceipt.Concession"                           />
+                                               name="FeeReceipt.Concession" />
                                     </div>
                                 </div>
 
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Concession Amount:
+                                        @Localizer.Get("Concession Amount"):
                                     </label>
 
                                     <div class="col-6">
@@ -1149,7 +1149,7 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Net Fee:
+                                        @Localizer.Get("Net Fee"):
                                     </label>
 
                                     <div class="col-6">
@@ -1170,26 +1170,26 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Payment Mode:
+                                        @Localizer.Get("Payment Mode"):
                                     </label>
 
                                     <div class="col-6">
 
                                         <select asp-for="FeeReceipt.PaymentModeId" name="FeeReceipt.PaymentModeId"
-                                                class="form-select form-select-sm">
+                                                class="form-control form-control-sm select2 required">
 
                                             <option value="">
-                                                Select Payment Mode
+                                                @Localizer.Get("Select Payment Mode")
                                             </option>
 
                                             @foreach (var item in Model.PaymentMode)
-                                                {
-                                                    <option value="@item.DataListItemId">
+                                            {
+                                                <option value="@item.DataListItemId">
 
-                                                        @item.DataListItemText
+                                                    @item.DataListItemText
 
-                                                    </option>
-                                                }
+                                                </option>
+                                            }
 
                                         </select>
 
@@ -1199,13 +1199,13 @@
 
                                 <div class="row mb-2 align-items-center">
                                     <label class="col-6 col-form-label col-form-label-sm">
-                                        Remark:
+                                        @Localizer.Get("Remark"):
                                     </label>
 
                                     <div class="col-6">
                                         <input asp-for="FeeReceipt.Remark"
                                                class="form-control form-control-sm"
-                                               placeholder="Remark" name="FeeReceipt.Remark" />
+                                               placeholder="@Localizer.Get("Remark")" name="FeeReceipt.Remark" />
                                     </div>
                                 </div>
 
@@ -1225,7 +1225,7 @@
                                 <div class="d-flex align-items-center gap-2">
 
                                     <label class="small mb-0">
-                                        Date &amp; Time:
+                                        @Localizer.Get("Date & Time"):
                                     </label>
 
                                     <input asp-for="FeeReceipt.ReceiptDate"
@@ -1242,7 +1242,7 @@
 
                                 <button type="submit" class="btn btn-success btn-sm px-4" id="saveReceiptBtn">
 
-                                    💾 Save Receipt
+                                    💾 @Localizer.Get("Save Receipt")
 
                                 </button>
 
@@ -1488,86 +1488,71 @@
         // CALCULATE RECEIPT (backend logic se match)
         // =========================================================
 
+        // =========================================================
+        // SAME ROW KA CHECKBOX / INPUT
+        // =========================================================
+
+        function getCollectInput(checkbox) {
+            return checkbox.closest("tr").querySelector(".collect-amount");
+        }
+
+        function getCheckbox(input) {
+            return input.closest("tr").querySelector(".fee-select");
+        }
+
+        function setRow(checkbox, checked) {
+            checkbox.checked = checked;
+
+            const input = getCollectInput(checkbox);
+            input.value = checked
+                ? (parseFloat(input.getAttribute("max")) || 0).toFixed(2)
+                : "0";
+        }
+
+
+        // =========================================================
+        // CALCULATE RECEIPT
+        // =========================================================
+
+        function getNumber(name) {
+            const input = getInput(name);
+            return input ? (parseFloat(input.value) || 0) : 0;
+        }
+
+        function round2(value) {
+            return Math.round(value * 100) / 100;
+        }
+
+        function setValue(id, value) {
+            const input = document.getElementById(id);
+            if (input) input.value = value;
+        }
+
         function calculateReceipt() {
 
-            let totalFeesSum = 0;   // Selected fees ka ACTUAL amount sum
-            let collectSum = 0;     // Selected fees me ENTER kiya gaya amount sum
+            let collectSum = 0;
 
-            document.querySelectorAll(".fee-select").forEach(function(checkbox) {
-
-                if (!checkbox.checked) return;
-
-                const index = checkbox.dataset.index;
-
-                const actualAmount = parseFloat(checkbox.dataset.amount) || 0;
-                totalFeesSum += actualAmount;
-
-                const collectInput =
-                    document.querySelector(`.collect-amount[data-index="${index}"]`);
-
-                if (collectInput) {
-                    collectSum += parseFloat(collectInput.value) || 0;
-                }
-
+            // Teeno tabs ke selected fees
+            document.querySelectorAll(".fee-select:checked").forEach(function (checkbox) {
+                collectSum += parseFloat(getCollectInput(checkbox).value) || 0;
             });
 
-            totalFeesSum = Math.round(totalFeesSum * 100) / 100;
-            collectSum = Math.round(collectSum * 100) / 100;
+            collectSum = round2(collectSum);
 
+            const lateFee = getNumber("FeeReceipt.LateFee");
+            const concession = getNumber("FeeReceipt.ConcessionAmount");
 
-            const lateFeeInput = getInput("FeeReceipt.LateFee");
-            const lateFee = lateFeeInput ? (parseFloat(lateFeeInput.value) || 0) : 0;
+            const totalDue =
+                parseFloat(document.getElementById("totalDueAmount")?.value) || 0;
 
-            const concessionInput = getInput("FeeReceipt.ConcessionAmount");
-            const concession = concessionInput ? (parseFloat(concessionInput.value) || 0) : 0;
+            const receiptAmount = Math.max(0, round2(collectSum + lateFee - concession));
+            const balanceAmount = Math.max(0, round2(totalDue - collectSum - concession));
 
-
-            // ============================================
-            // RECEIPT AMOUNT — jo CASH actually collect hoga
-            // (Late Fee ADD, Concession MINUS)
-            // ============================================
-
-            let receiptAmount = collectSum + lateFee - concession;
-            receiptAmount = Math.round(receiptAmount * 100) / 100;
-            if (receiptAmount < 0) receiptAmount = 0;
-
-
-            // ============================================
-            // TOTAL DUE (overall student due, is payment se pehle)
-            // ============================================
-
-            const totalDueInput = document.getElementById("totalDueAmount");
-            const totalDue = totalDueInput ? (parseFloat(totalDueInput.value) || 0) : 0;
-
-
-            // ============================================
-            // BALANCE AMOUNT (naya due) — backend formula:
-            // TotalDue - CollectSum(sirf fee) - Concession
-            // Late Fee due se kabhi minus nahi hota
-            // ============================================
-
-            let balanceAmount = totalDue - collectSum - concession;
-            balanceAmount = Math.round(balanceAmount * 100) / 100;
-            if (balanceAmount < 0) balanceAmount = 0;
-
-
-            // ================= UPDATE UI FIELDS =================
-
-            const totalAmountInput = document.getElementById("totalAmount");
-            if (totalAmountInput) totalAmountInput.value = formatCurrency(totalDue);
-
-            const totalFeesInput = document.getElementById("totalFees");
-            if (totalFeesInput) totalFeesInput.value = formatCurrency(collectSum);
-
-            const receiptAmountInput = getInput("FeeReceipt.ReceiptAmount");
-            if (receiptAmountInput) receiptAmountInput.value = receiptAmount.toFixed(2);
-
-            const balanceAmountInput = document.getElementById("balanceAmount");
-            if (balanceAmountInput) balanceAmountInput.value = balanceAmount.toFixed(2);
-
-            const netFeeInput = document.getElementById("netFee");
-            if (netFeeInput) netFeeInput.value = receiptAmount.toFixed(2);
-
+            setValue("totalAmount", formatCurrency(totalDue));
+            setValue("totalFees", formatCurrency(collectSum));
+            setValue("receiptAmount", receiptAmount.toFixed(2));
+            setValue("balanceAmount", balanceAmount.toFixed(2));
+            setValue("netFee", receiptAmount.toFixed(2));
         }
 
 
@@ -1575,313 +1560,113 @@
         // FEE CHECKBOX SELECT / UNSELECT
         // =========================================================
 
-        document.addEventListener("change", function(e) {
+        document.addEventListener("change", function (e) {
 
             if (!e.target.classList.contains("fee-select")) return;
 
-            const checkbox = e.target;
-            const index = checkbox.dataset.index;
-
-            const collectInput =
-                document.querySelector(`.collect-amount[data-index="${index}"]`);
-
-            if (!collectInput) return;
-
-            if (checkbox.checked) {
-
-                const balance = parseFloat(collectInput.max) || 0;
-                collectInput.value = balance.toFixed(2);
-
-            } else {
-
-                collectInput.value = "0";
-
-            }
-
+            setRow(e.target, e.target.checked);
             calculateReceipt();
 
         });
 
 
         // =========================================================
-        // INPUT EVENTS: Collect Amount / Late Fee / Concession
+        // COLLECT AMOUNT / LATE FEE / CONCESSION
         // =========================================================
 
-      document.addEventListener("input", function (e) {
+        document.addEventListener("input", function (e) {
 
-    if (e.target.classList.contains("collect-amount")) {
+            const input = e.target;
 
-        const input = e.target;
-        const max = parseFloat(input.max) || 0;
+            if (input.classList.contains("collect-amount")) {
 
-        // ============================================
-        // Raw string ko clean karo — sirf ek dot aur digits allow karo
-        // ============================================
+                // Sirf digits aur ek dot
+                let raw = input.value.replace(/[^0-9.]/g, '');
+                const parts = raw.split('.');
+                if (parts.length > 2) {
+                    raw = parts[0] + '.' + parts.slice(1).join('');
+                }
+                input.value = raw;
 
-        let rawValue = input.value;
+                const max = parseFloat(input.getAttribute("max")) || 0;
+                if ((parseFloat(raw) || 0) > max) {
+                    input.value = max;
+                }
 
-        // Multiple dots allow na karo (sirf pehla dot valid rahega)
-        rawValue = rawValue.replace(/[^0-9.]/g, '');
+                getCheckbox(input).checked = (parseFloat(input.value) || 0) > 0;
 
-        const dotCount = (rawValue.match(/\./g) || []).length;
-        if (dotCount > 1) {
-            rawValue = rawValue.substring(0, rawValue.lastIndexOf('.'));
-        }
-
-        input.value = rawValue;
-
-
-        // ============================================
-        // Agar value abhi INCOMPLETE hai (jaise "300." ya khali),
-        // to clamp/reformat SKIP karo — user ko type karne do
-        // ============================================
-
-        if (rawValue === '' || rawValue.endsWith('.')) {
-
-            const checkbox = document.querySelector(
-                `.fee-select[data-index="${input.dataset.index}"]`
-            );
-            if (checkbox) {
-                checkbox.checked = (parseFloat(rawValue) || 0) > 0;
+                calculateReceipt();
+                return;
             }
 
-            calculateReceipt();
-            return;   // 👈 yahin ruk jao, max clamp mat karo
-        }
+            if (input.name === "FeeReceipt.LateFee" ||
+                input.name === "FeeReceipt.ConcessionAmount") {
+                calculateReceipt();
+            }
+
+        });
 
 
-        // ============================================
-        // Ab value COMPLETE hai — tabhi min/max clamp karo
-        // ============================================
+        // =========================================================
+        // SELECT ALL (Tuition / Transport / Hostel)
+        // =========================================================
 
-        let value = parseFloat(rawValue) || 0;
+        [
+            ["selectAllTuition", ".tuition-select"],
+            ["selectAllTransport", ".transport-select"],
+            ["selectAllHostel", ".hostel-select"]
+        ].forEach(function ([id, selector]) {
 
-        if (value < 0) value = 0;
+            document.getElementById(id)?.addEventListener("change", function () {
 
-        if (value > max) {
-            value = max;
-            input.value = value;   // sirf tabhi overwrite karo jab actually clamp hua ho
-        }
+                const checked = this.checked;
+
+                document.querySelectorAll(selector).forEach(function (checkbox) {
+                    setRow(checkbox, checked);
+                });
+
+                calculateReceipt();
+
+            });
+
+        });
 
 
-        const index = input.dataset.index;
-        const checkbox = document.querySelector(`.fee-select[data-index="${index}"]`);
+        // =========================================================
+        // SAVE RECEIPT
+        // =========================================================
 
-        if (checkbox) {
-            checkbox.checked = value > 0;
-        }
+        document.getElementById("saveReceiptBtn")?.addEventListener("click", function (e) {
+
+            e.preventDefault();   // validation fail hone par form submit na ho
+
+            const concession = getNumber("FeeReceipt.ConcessionAmount");
+            const reason = document.getElementById("concession");
+
+            if (concession > 0 && reason.value.trim() === "") {
+                alert("Please Enter Concession Reason or Message!");
+                reason.focus();
+                return;
+            }
+
+            // ₹ aur comma hatao, taaki decimal binding sahi ho
+            ["totalAmount", "totalFees", "balanceAmount", "netFee"].forEach(function (id) {
+                const field = document.getElementById(id);
+                field.value = field.value.replace(/[^0-9.]/g, '');
+            });
+
+            const form = document.getElementById("feeSearchForm");
+            form.action = '@Url.Action("SaveFeeReceipt", "FeeHeading")';
+            form.method = "post";
+            form.submit();
+
+        });
+
+
+        // =========================================================
+        // INITIAL CALCULATION
+        // =========================================================
 
         calculateReceipt();
-
-    }
-
-    
-            // -----------------------------------------------------
-            // Late Fee
-            // -----------------------------------------------------
-
-            if (e.target.name === "FeeReceipt.LateFee") {
-                calculateReceipt();
-            }
-
-
-            // -----------------------------------------------------
-            // Concession Amount → calculation + required message toggle
-            // -----------------------------------------------------
-
-            if (e.target.name === "FeeReceipt.ConcessionAmount") {
-
-                calculateReceipt();
-
-                const concessionValue = parseFloat(e.target.value) || 0;
-                const messageInput = document.getElementById("concessionMessage");
-                const requiredMark = document.getElementById("concessionMsgRequiredMark");
-
-                if (messageInput) {
-
-                    if (concessionValue > 0) {
-                        messageInput.setAttribute("required", "required");
-                        if (requiredMark) requiredMark.style.display = "inline";
-                    } else {
-                        messageInput.removeAttribute("required");
-                        if (requiredMark) requiredMark.style.display = "none";
-                    }
-
-                }
-
-            }
-
-});
-
-
-        // =========================================================
-        // SELECT ALL TUITION
-        // =========================================================
-
-        const selectAllTuition = document.getElementById("selectAllTuition");
-
-        if (selectAllTuition) {
-
-            selectAllTuition.addEventListener("change", function() {
-
-                const checked = selectAllTuition.checked;
-
-                document.querySelectorAll(".tuition-select").forEach(function(checkbox) {
-
-                    checkbox.checked = checked;
-
-                    const index = checkbox.dataset.index;
-                    const collectInput =
-                        document.querySelector(`.collect-amount[data-index="${index}"]`);
-
-                    if (!collectInput) return;
-
-                    if (checked) {
-                        const balance = parseFloat(collectInput.max) || 0;
-                        collectInput.value = balance.toFixed(2);
-                    } else {
-                        collectInput.value = "0";
-                    }
-
-                });
-
-                calculateReceipt();
-
-            });
-
-        }
-
-
-        // =========================================================
-        // SELECT ALL TRANSPORT
-        // =========================================================
-
-        const selectAllTransport = document.getElementById("selectAllTransport");
-
-        if (selectAllTransport) {
-
-            selectAllTransport.addEventListener("change", function() {
-
-                const checked = selectAllTransport.checked;
-
-                document.querySelectorAll(".transport-select").forEach(function(checkbox) {
-
-                    checkbox.checked = checked;
-
-                    const index = checkbox.dataset.index;
-                    const collectInput =
-                        document.querySelector(`.collect-amount[data-index="${index}"]`);
-
-                    if (!collectInput) return;
-
-                    if (checked) {
-                        const balance = parseFloat(collectInput.max) || 0;
-                        collectInput.value = balance.toFixed(2);
-                    } else {
-                        collectInput.value = "0";
-                    }
-
-                });
-
-                calculateReceipt();
-
-            });
-
-        }
-
-
-        // =========================================================
-        // SELECT ALL HOSTEL
-        // =========================================================
-
-        const selectAllHostel = document.getElementById("selectAllHostel");
-
-        if (selectAllHostel) {
-
-            selectAllHostel.addEventListener("change", function() {
-
-                const checked = selectAllHostel.checked;
-
-                document.querySelectorAll(".hostel-select").forEach(function(checkbox) {
-
-                    checkbox.checked = checked;
-
-                    const index = checkbox.dataset.index;
-                    const collectInput =
-                        document.querySelector(`.collect-amount[data-index="${index}"]`);
-
-                    if (!collectInput) return;
-
-                    if (checked) {
-                        const balance = parseFloat(collectInput.max) || 0;
-                        collectInput.value = balance.toFixed(2);
-                    } else {
-                        collectInput.value = "0";
-                    }
-
-                });
-
-                calculateReceipt();
-
-            });
-
-        }
-
-
-        // =========================================================
-        // SAVE RECEIPT — Concession validation + submit
-        // =========================================================
-
-        const saveReceiptBtn = document.getElementById("saveReceiptBtn");
-
-        if (saveReceiptBtn) {
-
-            saveReceiptBtn.addEventListener("click", function() {
-
-                const concessionInput = document.getElementById("concessionAmount");
-                const messageInput = document.getElementById("concession");
-
-                const concessionValue = parseFloat(concessionInput?.value) || 0;
-                const messageValue = messageInput?.value.trim() || "";
-
-                if (concessionValue > 0 && messageValue === "") {
-
-                    alert("Please Enter Concession Reason or Message!");
-
-                    messageInput.focus();
-
-                    return;
-
-                }
-
-                const form = document.getElementById("feeSearchForm");
-
-                form.action = '@Url.Action("SaveFeeReceipt", "FeeHeading")';
-                form.method = "post";
-
-                form.submit();
-
-            });
-
-        }
-
-
-        // =========================================================
-        // INITIAL CALCULATION (page load / postback)
-        // =========================================================
-
-        document.addEventListener("DOMContentLoaded", function() {
-
-            calculateReceipt();
-
-            // Postback/edit case me agar concession pehle se filled ho
-            const concessionInput = document.getElementById("concessionAmount");
-
-            if (concessionInput) {
-                concessionInput.dispatchEvent(new Event("input"));
-            }
-
-        });
-
     </script>
 }

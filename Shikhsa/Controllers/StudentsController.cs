@@ -1,10 +1,12 @@
 ﻿using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.InkML;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Net.Http.Headers;
 using Shikhsa.Attributes;
 using Shikhsa.Data;
 using Shikhsa.DataBase.Repositry;
@@ -13,7 +15,6 @@ using Shikhsa.Models;
 using Shikhsa.Services;
 using Shikhsa.ViewModels;
 using Shikhsa.ViewModels.DataFilter;
-using Microsoft.Net.Http.Headers;
 
 namespace Shikhsa.Controllers
 {
@@ -1744,6 +1745,56 @@ namespace Shikhsa.Controllers
             ViewBag.SectionList = GetDataListItems("Section");
             ViewBag.BatchList = _context.Batches.Where(x => (x.ActiveForAdmission || x.ActiveForRegistration) && x.IsActive == true).ToList();
             return View(pageVm);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        //[Authorize(Roles = "Admin")]   // apne role ka naam likhein
+        public async Task<IActionResult> ExportStudentsCredentials(StudentReportPageVM model)
+        {
+            // _reportService ki jagah apni service ka naam likhein
+            var students = await _repo.GetStudentUserNamePasswordAsync(
+                model.Filter ?? new StudentListFilterVM());
+
+            using var workbook = new XLWorkbook();
+            var sheet = workbook.Worksheets.Add("Student Credentials");
+
+            string[] headers =
+            {
+        "Sr No", "Student Name", "Class", "Section", "Father Name",
+        "Mother Name", "Email", "User Name", "Password"
+    };
+
+            for (int i = 0; i < headers.Length; i++)
+                sheet.Cell(1, i + 1).Value = headers[i];
+
+            int row = 2;
+            foreach (var s in students)
+            {
+                sheet.Cell(row, 1).Value = row - 1;
+                sheet.Cell(row, 2).Value = s.StudentName;
+                sheet.Cell(row, 3).Value = s.ClassName;
+                sheet.Cell(row, 4).Value = s.SectionName;
+                sheet.Cell(row, 5).Value = s.FatherName;
+                sheet.Cell(row, 6).Value = s.MotherName;
+                sheet.Cell(row, 7).Value = s.Email;
+                sheet.Cell(row, 8).Value = s.UserName;
+                sheet.Cell(row, 9).Value = s.Password;
+                row++;
+            }
+
+            var header = sheet.Range(1, 1, 1, headers.Length);
+            header.Style.Font.Bold = true;
+            header.Style.Fill.BackgroundColor = XLColor.LightBlue;
+            sheet.SheetView.FreezeRows(1);
+            sheet.Columns().AdjustToContents();
+
+            using var stream = new MemoryStream();
+            workbook.SaveAs(stream);
+
+            return File(
+                stream.ToArray(),
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                $"StudentCredentials_{DateTime.Now:yyyyMMdd_HHmm}.xlsx");
         }
         #endregion
     }

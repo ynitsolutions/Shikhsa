@@ -69,7 +69,7 @@
 
                 <!-- PERMISSION TABLE (responsive wrapper) -->
                 <div class="table-responsive mt-4">
-                    <table class="table table-bordered table-hover align-middle datatable">
+                    <table id="permissionTable" class="table table-bordered table-hover align-middle datatable">
                         <thead class="table-light">
                             <tr>
                                 <th style="min-width:150px;">@Localizer.Get("Name")</th>
@@ -156,6 +156,11 @@
 
 @section Scripts {
     <script>
+        $(window).on('load', function () {
+            if ($.fn.DataTable.isDataTable('#permissionTable')) {
+                $('#permissionTable').DataTable().destroy();
+            }
+        });
         // (All existing JavaScript remains unchanged)
         const excludedRoles = ["Admin", "Developer", "YN IT Solutions"];
 
@@ -268,7 +273,7 @@
             });
         });
 
-        function deleteChild(id) {
+       @* function deleteChild(id) {
             if (!confirm("Delete ?")) return;
             $.post('@Url.Action("DeleteChildMenu")', { id: id }, function(res) {
                 if (!res.success) {
@@ -278,8 +283,26 @@
                 if ($("#TabId").val()) loadPermission($("#TabId").val());
                 else if ($("#SubMenuId").val()) loadPermission($("#SubMenuId").val());
             });
-        }
+        }*@
+        function deleteChild(id) {
+            if (!confirm("Delete ?")) return;
 
+            $.post('@Url.Action("DeleteChildMenu")', { id: id }, function (res) {
+                if (!res.success) {
+                    alert(res.message);
+                    return;
+                }
+
+                const tabId = $("#TabId").val();
+                const subMenuId = $("#SubMenuId").val();
+
+                if (tabId) loadPermission(tabId);
+                else if (subMenuId) loadChildren(subMenuId, "#TabId", "Select Tab");
+                else loadChildren($("#MenuId").val(), "#SubMenuId", "Select Sub Menu");
+            }).fail(function (xhr) {
+                alert("Delete failed: " + xhr.status);
+            });
+        }
         function resetAll() {
             $("#permissionBody").html("");
             $("#UserId").html('<option value="">@Localizer.Get("Role Level") (@Localizer.Get("All Staff"))</option>');

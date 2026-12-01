@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "types": ["jquery"],
+    "allowJs": true,
+    "noEmit": true
+  },
+  "include": ["wwwroot/js/**/*"]
+}
