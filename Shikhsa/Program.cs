@@ -107,6 +107,7 @@ builder.Services.AddScoped<GeneratedCertificateRepository>();
 builder.Services.AddScoped<CertificateTypeRepository>();
 builder.Services.AddScoped<LeaveService>();
 builder.Services.AddScoped<StudentTransportAssignmentRepository>();
+builder.Services.AddSingleton<TranslationCache>();
 //builder.Services.Configure<ZohoOptions>(
 //    builder.Configuration.GetSection(ZohoOptions.SectionName));
 

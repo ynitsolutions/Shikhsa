@@ -3,7 +3,7 @@
 @using System.Globalization
 
 @{
-    ViewData["Title"] = "Online Fee Payment";
+    ViewData["Title"] = Localizer.Get("Online Fee Payment");
 
     var amount = Model.Amount.ToString(
         "0.00",
@@ -24,45 +24,45 @@
         </div>
 
         <div class="card-body">
-            <h6 class="text-center text-uppercase text-muted mb-3">Online Fee Payment</h6>
+            <h6 class="text-center text-uppercase text-muted mb-3">@Localizer.Get("Online Fee Payment")</h6>
 
             <!-- STUDENT & TRANSACTION DETAILS -->
             <div class="bg-light rounded p-3 mb-3 small">
                 <div class="d-flex justify-content-between mb-1">
-                    <span class="text-muted">Student Name:</span>
+                    <span class="text-muted">@Localizer.Get("Student Name"):</span>
                     <span class="fw-semibold text-dark">@Model.StudentName</span>
                 </div>
                 <div class="d-flex justify-content-between mb-1">
-                    <span class="text-muted">Application / Adm No:</span>
+                    <span class="text-muted">@Localizer.Get("Application / Adm No"):</span>
                     <span class="fw-semibold text-dark">@Model.ApplicationNo</span>
                 </div>
                 <div class="d-flex justify-content-between mb-1">
-                    <span class="text-muted">Class:</span>
+                    <span class="text-muted">@Localizer.Get("Class"):</span>
                     <span class="fw-semibold text-dark">@Model.ClassName</span>
                 </div>
                 @if (!string.IsNullOrWhiteSpace(Model.FatherName))
                 {
                     <div class="d-flex justify-content-between mb-1">
-                        <span class="text-muted">Father's Name:</span>
+                        <span class="text-muted">@Localizer.Get("Father's Name"):</span>
                         <span class="fw-semibold text-dark">@Model.FatherName</span>
                     </div>
                 }
                 @if (!string.IsNullOrWhiteSpace(Model.CustomerMobile))
                 {
                     <div class="d-flex justify-content-between mb-1">
-                        <span class="text-muted">Mobile No:</span>
+                        <span class="text-muted">@Localizer.Get("Mobile No"):</span>
                         <span class="fw-semibold text-dark">@Model.CustomerMobile</span>
                     </div>
                 }
                 <div class="d-flex justify-content-between border-top pt-1 mt-1">
-                    <span class="text-muted">Transaction ID:</span>
+                    <span class="text-muted">@Localizer.Get("Transaction ID"):</span>
                     <span class="text-dark">@Model.MerchantTransactionId</span>
                 </div>
             </div>
 
             <!-- PAYABLE AMOUNT -->
             <div class="text-center border rounded py-2 mb-4 bg-white">
-                <div class="small text-muted">Total Payable Amount</div>
+                <div class="small text-muted">@Localizer.Get("Total Payable Amount")</div>
                 <div class="fs-3 fw-bold text-success">
                     ₹@Model.Amount.ToString("N2")
                 </div>
@@ -74,14 +74,14 @@
                 <button type="button"
                         class="btn btn-primary px-4"
                         id="payNowAtom">
-                    Pay with Atom (NTT Data)
+                    @Localizer.Get("Pay with Atom (NTT Data)")
                 </button>
 
                 <!-- ZOHO PAYMENT -->
                 <button type="button"
                         class="btn btn-outline-dark px-4"
                         id="payNowZoho">
-                    Pay with Zoho Payments
+                    @Localizer.Get("Pay with Zoho Payments")
                 </button>
             </div>
 
@@ -161,7 +161,7 @@
 
                 if (typeof AtomConstructor !== "function") {
                     showMessage(
-                        "Atom Payment gateway could not be loaded. Please try again.",
+                            @Html.Raw(Json.Serialize(Localizer.Get("Atom Payment gateway could not be loaded. Please try again."))),
                         true
                     );
                     return;
@@ -177,7 +177,7 @@
                     console.error("Atom payment error:", error);
 
                     showMessage(
-                        "Unable to open Atom payment gateway.",
+                            @Html.Raw(Json.Serialize(Localizer.Get("Unable to open Atom payment gateway."))),
                         true
                     );
                 }
@@ -205,9 +205,9 @@
                 debugger
                 try {
 
-                    showMessage("Opening Zoho payment gateway...", false);
+                    showMessage(@Html.Raw(Json.Serialize(Localizer.Get("Opening Zoho payment gateway..."))), false);
 
-                    button.textContent = "Opening payment...";
+                    button.textContent = @Html.Raw(Json.Serialize(Localizer.Get("Opening payment...")));
 
                     // ---------------------------------
                     // Validate payment session
@@ -218,8 +218,8 @@
 
                     if (!paymentSessionId) {
                         throw new Error(
-                            "Zoho payment session is missing. Please try again."
-                        );
+                                @Html.Raw(Json.Serialize(Localizer.Get("Zoho payment session is missing. Please try again.")))
+                            );
                     }
 
                     // ---------------------------------
@@ -233,8 +233,8 @@
 
                     if (typeof ZPayments !== "function") {
                         throw new Error(
-                            "Zoho Checkout SDK could not be loaded."
-                        );
+                                @Html.Raw(Json.Serialize(Localizer.Get("Zoho Checkout SDK could not be loaded.")))
+                            );
                     }
 
                     // ---------------------------------
@@ -251,8 +251,8 @@
 
                             otherOptions: {
                                 api_key: '@Model.ZohoApiKey',
-                                 is_test_mode: @(Model.ZohoIsTestMode ? "true" : "false")
-                            }
+                                is_test_mode: @(Model.ZohoIsTestMode ? "true" : "false")
+                                }
 
                         });
 
@@ -262,7 +262,7 @@
                     // Open Zoho Widget
                     // ---------------------------------
 
-                    button.textContent = "Complete payment...";
+                    button.textContent = @Html.Raw(Json.Serialize(Localizer.Get("Complete payment...")));
 
                     const response =
                         await zohoPaymentsInstance.requestPaymentMethod({
@@ -295,18 +295,18 @@
 
                     if (!response || !response.payment_id) {
                         throw new Error(
-                            "Payment ID was not received from Zoho."
-                        );
+                                @Html.Raw(Json.Serialize(Localizer.Get("Payment ID was not received from Zoho.")))
+                            );
                     }
                     console.log("Zoho Widget Response:", response);
                     // ---------------------------------
                     // Server-side verification
                     // ---------------------------------
 
-                    button.textContent = "Verifying payment...";
+                    button.textContent = @Html.Raw(Json.Serialize(Localizer.Get("Verifying payment...")));
 
                     showMessage(
-                        "Payment response received. Verifying with Zoho...",
+                            @Html.Raw(Json.Serialize(Localizer.Get("Payment response received. Verifying with Zoho..."))),
                         false
                     );
 
@@ -320,8 +320,8 @@
 
                     if (!token) {
                         throw new Error(
-                            "Security token missing. Please refresh the page."
-                        );
+                                @Html.Raw(Json.Serialize(Localizer.Get("Security token missing. Please refresh the page.")))
+                            );
                     }
 
                     const verifyResponse = await fetch(
@@ -349,8 +349,8 @@
                     if (!verifyResponse.ok || !result.success) {
                         throw new Error(
                             result.message ||
-                            "Payment verification failed."
-                        );
+                                @Html.Raw(Json.Serialize(Localizer.Get("Payment verification failed.")))
+                            );
                     }
 
                     // ---------------------------------
@@ -358,7 +358,7 @@
                     // ---------------------------------
 
                     showMessage(
-                        "Payment verified successfully. Redirecting...",
+                            @Html.Raw(Json.Serialize(Localizer.Get("Payment verified successfully. Redirecting..."))),
                         false
                     );
 
@@ -368,8 +368,8 @@
                     }
 
                     throw new Error(
-                        "Payment verified but result URL was not received."
-                    );
+                            @Html.Raw(Json.Serialize(Localizer.Get("Payment verified but result URL was not received.")))
+                        );
 
                 }
                 // catch (error) {
@@ -400,20 +400,20 @@
                 
                 catch (error) {
 
-                    console.error("Zoho payment error:", error);
+                  
 
                     // Zoho SDK returns widget_closed as error.code
                     const errorCode = error?.code || "";
-                    const errorMessage = error?.message || "Unable to process payment.";
+                    const errorMessage = error?.message || @Html.Raw(Json.Serialize(Localizer.Get("Unable to process payment.")));
 
                     if (errorCode === "widget_closed") {
 
                         showMessage(
-                            "Payment cancelled. You closed the payment window. No successful payment was confirmed.",
+                                @Html.Raw(Json.Serialize(Localizer.Get("Payment cancelled. You closed the payment window. No successful payment was confirmed."))),
                             true
                         );
 
-                        console.info("Zoho payment cancelled by customer.");
+                     
 
                     }
                     else {
@@ -423,9 +423,9 @@
                             true
                         );
 
-                        console.error("Zoho error code:", errorCode);
+                      
 
-                        alert(errorMessage);
+                        ShowError(errorMessage);
                     }
                 }
 
@@ -442,10 +442,7 @@
                             await zohoPaymentsInstance.close();
                         }
                         catch (closeError) {
-                            console.warn(
-                                "Zoho widget close error:",
-                                closeError
-                            );
+                          
                         }
 
                         zohoPaymentsInstance = null;
@@ -453,7 +450,7 @@
 
                     button.disabled = false;
 
-                    button.textContent = "Pay with Zoho Payments";
+                    button.textContent = @Html.Raw(Json.Serialize(Localizer.Get("Pay with Zoho Payments")));
 
                 }
 

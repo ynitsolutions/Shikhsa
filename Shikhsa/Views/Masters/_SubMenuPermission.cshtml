@@ -6,7 +6,7 @@
     <tr>
         <!-- MENU -->
         <td>
-            @Model[i].MenuName
+            @Localizer.Get(Model[i].MenuName)
             <input type="hidden" name="SubMenus[@i].MenuId" value="@Model[i].MenuId" />
             <input type="hidden" name="SubMenus[@i].MenuName" value="@Model[i].MenuName" />
             @* <button type="button"
@@ -43,7 +43,7 @@
         <td class="text-center">
             <button type="button"
                     class="btn btn-sm btn-link text-danger p-0 ms-2"
-                    title="Remove this permission item"
+                    title="@Localizer.Get("Remove this permission item")"
                     onclick="deleteChild(@Model[i].MenuId)">
                 <i class="ti ti-trash"></i>
             </button>

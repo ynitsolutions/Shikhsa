@@ -1,0 +1,41 @@
+﻿@* Views/Shared/_TopbarControls.cshtml *@
+@using Shikhsa.Data
+@inject ApplicationDbContext Db
+@{
+    var languages = Db.Languages
+        .Where(x => x.IsActive)
+        .OrderBy(x => x.LanguageName)
+        .ToList();
+
+    var currentLang = Context.Session.GetString("LANGUAGE")
+        ?? languages.FirstOrDefault(x => x.IsDefault)?.LanguageCode
+        ?? "en";
+}
+
+<!-- Theme toggle -->
+<button type="button" id="themeToggle" class="topbar-icon-btn"
+        title="Dark / Light" aria-label="Toggle dark theme" aria-pressed="false">
+    <i class="ti ti-moon" aria-hidden="true"></i>
+</button>
+
+<!-- Language switcher -->
+<div class="dropdown">
+    <button type="button" id="langDropdownBtn" class="topbar-icon-btn lang-btn"
+            data-bs-toggle="dropdown" aria-expanded="false" title="Language / भाषा">
+        <i class="ti ti-language" aria-hidden="true"></i>
+        <span>@currentLang.ToUpperInvariant()</span>
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+        @foreach (var language in languages)
+        {
+            var isSelected = string.Equals(language.LanguageCode, currentLang, StringComparison.OrdinalIgnoreCase);
+            <li>
+                <a class="dropdown-item @(isSelected ? "active" : "")"
+                   asp-controller="Localization"
+                   asp-action="ChangeLanguage"
+                   asp-route-lang="@language.LanguageCode">@language.LanguageName</a>
+            </li>
+        }
+    </ul>
+</div>

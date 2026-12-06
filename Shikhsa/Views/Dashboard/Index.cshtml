@@ -1,8 +1,8 @@
 ﻿@* Views/Dashboard/Index.cshtml *@
 @model Shikhsa.ViewModels.DashboardViewModel
 @{
-    ViewData["Title"] = "Dashboard";
-    ViewData["Subtitle"] = "Welcome back, " + Model.UserFullName;
+    ViewData["Title"] = @Localizer.Get("Dashboard");
+    ViewData["Subtitle"] = Localizer.Get("Welcome back,")+ Model.UserFullName;
 }
 
 @section Styles {
@@ -189,15 +189,14 @@
         }
     </style>
 }
-
 <!-- Welcome Banner -->
 <div class="welcome-banner">
     <div class="welcome-text">
         <div class="welcome-title">
-            Good @GetGreeting(), @Model.UserFullName.Split(' ')[0]! 👋
+            @Localizer.Get(GetGreeting()), @Model.UserFullName.Split(' ')[0]! 👋
         </div>
         <div class="welcome-sub">
-            Here's what's happening in your system today.
+            @Localizer.Get("Here's what's happening in your system today.")
         </div>
     </div>
     <div class="welcome-badge">
@@ -214,7 +213,7 @@
         </div>
         <div>
             <div class="stat-value" data-count="@Model.TotalUsers">0</div>
-            <div class="stat-label">Total Users</div>
+            <div class="stat-label">@Localizer.Get("Total Users")</div>
         </div>
     </div>
 
@@ -224,7 +223,7 @@
         </div>
         <div>
             <div class="stat-value" data-count="@Model.ActiveUsers">0</div>
-            <div class="stat-label">Active Users</div>
+            <div class="stat-label">@Localizer.Get("Active Users")</div>
         </div>
     </div>
 
@@ -234,7 +233,7 @@
         </div>
         <div>
             <div class="stat-value" data-count="@Model.TotalRoles">0</div>
-            <div class="stat-label">Total Roles</div>
+            <div class="stat-label">@Localizer.Get("Total Roles")</div>
         </div>
     </div>
 
@@ -244,7 +243,7 @@
         </div>
         <div>
             <div class="stat-value" data-count="@Model.TotalMenus">0</div>
-            <div class="stat-label">Menu Items</div>
+            <div class="stat-label">@Localizer.Get("Menu Items")</div>
         </div>
     </div>
 </div>
@@ -257,10 +256,10 @@
         <div class="section-header">
             <div class="section-title">
                 <i class="ti ti-clock" aria-hidden="true"></i>
-                Recently Added Users
+                @Localizer.Get("Recently Added Users")
             </div>
             <a href="/Users" class="btn btn-sm btn-outline">
-                View all <i class="ti ti-arrow-right" aria-hidden="true"></i>
+                @Localizer.Get("View all") <i class="ti ti-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
 
@@ -268,7 +267,7 @@
         {
             <div style="text-align:center; padding:2rem; color:var(--text-muted);">
                 <i class="ti ti-users-off" style="font-size:2rem;"></i>
-                <p style="margin-top:8px; font-size:0.85rem;">No users yet.</p>
+                <p style="margin-top:8px; font-size:0.85rem;">@Localizer.Get("No users yet.")</p>
             </div>
         }
         else
@@ -278,10 +277,10 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Full Name</th>
-                            <th>Email</th>
-                            <th>Status</th>
-                            <th>Joined</th>
+                            <th>@Localizer.Get("Full Name")</th>
+                            <th>@Localizer.Get("Email")</th>
+                            <th>@Localizer.Get("Status")</th>
+                            <th>@Localizer.Get("Joined")</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -306,18 +305,18 @@
                                 <td>
                                     @if (u.IsActive)
                                     {
-                                        <span class="badge badge-success">Active</span>
+                                        <span class="badge badge-success">@Localizer.Get("Active")</span>
                                     }
                                     else
                                     {
-                                        <span class="badge badge-danger">Inactive</span>
+                                        <span class="badge badge-danger">@Localizer.Get("Inactive")</span>
                                     }
                                 </td>
                                 <td style="color:var(--text-muted); font-size:0.82rem;">
                                     @u.CreatedAt.ToString("MMM dd, yyyy")
                                 </td>
                             </tr>
-                            i = i++;
+                            i++;
                         }
                     </tbody>
                 </table>
@@ -331,10 +330,10 @@
     <script>
         // ── Count-up animation for stat numbers ─────────────
         document.querySelectorAll('[data-count]').forEach(el => {
-            const target   = parseInt(el.dataset.count);
+            const target = parseInt(el.dataset.count);
             const duration = 900;
-            const step     = Math.ceil(duration / target) || 1;
-            let   current  = 0;
+            const step = Math.ceil(duration / target) || 1;
+            let current = 0;
 
             if (target === 0) { el.textContent = '0'; return; }
 
@@ -355,6 +354,6 @@
     string GetGreeting()
     {
         var h = DateTime.Now.Hour;
-        return h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+        return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
     }
 }

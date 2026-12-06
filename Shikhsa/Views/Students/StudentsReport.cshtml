@@ -3,7 +3,7 @@
 @model StudentReportPageVM
 
 @{
-    ViewData["Title"] = "Students Report";
+    ViewData["Title"] = @Localizer.Get("Students Report");
     var cols = Model.Filter.SelectedColumns ?? new List<string>();
 }
 
@@ -513,7 +513,7 @@
                     icon: 'warning',
                     title: '@Localizer.Get("Select student first")',
                     text: '@Localizer.Get("Please select at least one student to update status.")',
-                    confirmButtonText: 'OK'
+                    confirmButtonText: '@Localizer.Get("OK")'
                 });
                 return;
             }

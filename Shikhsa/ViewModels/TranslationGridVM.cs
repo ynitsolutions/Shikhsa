@@ -15,4 +15,10 @@
         public Dictionary<string, string> Translations
         { get; set; } = new();
     }
+    public class TranslationUpdateVM
+    {
+        public string? OldKeyName { get; set; }
+        public string KeyName { get; set; } = "";
+        public Dictionary<string, string> Translations { get; set; } = new();
+    }
 }

@@ -1,48 +1,36 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Shikhsa.Data;
-
+﻿// Services/LocalizationService.cs
 namespace Shikhsa.Services
 {
     public class LocalizationService
     {
-        private readonly ApplicationDbContext _context;
-
-        private readonly IHttpContextAccessor
-            _httpContextAccessor;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly TranslationCache _cache;
 
         public LocalizationService(
-            ApplicationDbContext context,
-            IHttpContextAccessor httpContextAccessor)
+            IHttpContextAccessor httpContextAccessor,
+            TranslationCache cache)
         {
-            _context = context;
-
-            _httpContextAccessor =
-                httpContextAccessor;
+            _httpContextAccessor = httpContextAccessor;
+            _cache = cache;
         }
+
+        private string Lang() =>
+            _httpContextAccessor.HttpContext?.Session.GetString("LANGUAGE") ?? "en";
 
         public string Get(string key)
         {
-            try
-            {
-                string langCode =
-                    _httpContextAccessor
-                    .HttpContext?
-                    .Session
-                    .GetString("LANGUAGE")
-                    ?? "en";
-
-                var value = _context.Translations
-                    .Include(x => x.Language)
-                    .FirstOrDefault(x =>
-                        x.KeyName == key &&
-                        x.Language.LanguageCode == langCode);
-
-                return value?.TranslatedText ?? key;
-            }
-            catch
-            {
+            if (string.IsNullOrWhiteSpace(key))
                 return key;
-            }
+
+            var text = _cache.Get(Lang(), key.Trim());
+
+            return string.IsNullOrWhiteSpace(text) ? key : text;
         }
+
+        public string Month(int month, bool shortName = false) =>
+            _cache.Get(Lang(), (shortName ? "monthshort:" : "month:") + month) ?? "";
+
+        public string Day(DayOfWeek day, bool shortName = false) =>
+            _cache.Get(Lang(), (shortName ? "dayshort:" : "day:") + (int)day) ?? "";
     }
 }

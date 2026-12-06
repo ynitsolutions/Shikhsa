@@ -22,27 +22,25 @@
 
 <h1>Good Samaritan School</h1>
 <p class="school-sub">Near Sector-8, Jasola, New Delhi-25</p>
-<p class="school-sub">(Recognized by Directorate of Education) School ID No. 1925346</p>
-<p class="school-sub">(Affiliated to C.B.S.E. New Delhi) Affiliation No. 2730569</p>
-
-<div class="cert-title">CHARACTER CERTIFICATE</div>
+<p class="school-sub">@Localizer.Get("(Recognized by Directorate of Education) School ID No.") 1925346</p>
+<p class="school-sub">@Localizer.Get("(Affiliated to C.B.S.E. New Delhi) Affiliation No.") 2730569</p>
+<div class="cert-title">@Localizer.Get("Character Certificate").ToUpper()</div>
 
 <p style="font-size:14px; line-height:2; text-align:justify; margin-top:26px;">
-    This is to certify that <strong>@Html.Raw(Slot("student_name", Model?.StudentName))</strong>,
-    Son/Daughter of <strong>@Html.Raw(Slot("father_name", Model?.FatherName))</strong>,
-    was a bonafide student of this school in Class <strong>@Html.Raw(Slot("last_class_words", Model?.LastClassWords))</strong>
-    from <strong>@Html.Raw(Slot("first_admission_date", DateVal(Model?.FirstAdmissionDate)))</strong>
-    to <strong>@Html.Raw(Slot("issue_date", DateVal(Model?.IssueDate)))</strong>.
+    @Html.Raw(string.Format(Localizer.Get("CC_Para_Certify"),
+        Slot("student_name", Model?.StudentName),
+        Slot("father_name", Model?.FatherName),
+        Slot("last_class_words", Model?.LastClassWords),
+        Slot("first_admission_date", DateVal(Model?.FirstAdmissionDate)),
+        Slot("issue_date", DateVal(Model?.IssueDate))))
 </p>
 
 <p style="font-size:14px; line-height:2; text-align:justify;">
-    During this period, his/her general conduct and moral character were found to be
-    <strong>@Html.Raw(Slot("general_conduct", Model?.GeneralConduct))</strong>.
+    @Html.Raw(string.Format(Localizer.Get("CC_Para_Conduct"), Slot("general_conduct", Model?.GeneralConduct)))
 </p>
 
 <p style="font-size:14px; line-height:2; text-align:justify;">
-    This certificate is issued on request for the purpose of
-    <strong>@Html.Raw(Slot("purpose_of_issue", Model?.PurposeOfIssue))</strong>.
+    @Html.Raw(string.Format(Localizer.Get("CC_Para_Purpose"), Slot("purpose_of_issue", Model?.PurposeOfIssue)))
 </p>
 
 @if (preview)
@@ -55,11 +53,11 @@ else if (!string.IsNullOrWhiteSpace(Model?.CharacterRemarks))
 }
 
 <div class="reg-row" style="margin-top:20px;">
-    <span>Date of Issue: @Html.Raw(Slot("issue_date", DateVal(Model?.IssueDate)))</span>
+    <span>@Localizer.Get("Date of Issue"): @Html.Raw(Slot("issue_date", DateVal(Model?.IssueDate)))</span>
 </div>
 
 <div class="sign-row">
-    <div>Class Teacher</div>
+    <div>@Localizer.Get("Class Teacher")</div>
     <div>&nbsp;</div>
-    <div>Principal<br />SEAL</div>
+    <div>@Localizer.Get("Principal")<br />@Localizer.Get("SEAL")</div>
 </div>

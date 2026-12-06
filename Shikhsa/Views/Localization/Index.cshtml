@@ -2,38 +2,29 @@
 @model List<TranslationGridVM>
 
 @{
-    ViewData["Title"] = "Language Management";
+    ViewData["Title"] = @Localizer.Get("Language Management");
 
     var languages =
-        ViewBag.Languages as List<Language>;
+        ViewBag.Languages as List<Language> ?? new List<Language>();
 }
 
 <div class="card">
 
-    <div class="card-header
-                d-flex
-                justify-content-between
-                align-items-center">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3>@Localizer.Get("Language Management")</h3>
 
-        <h3>
-            @Localizer.Get("Language Management")
-        </h3>
-
-        <button type="button"
-                class="btn btn-primary"
-                onclick="addRow()">
-
+        <button type="button" class="btn btn-primary" onclick="addRow()">
             <i class="ti ti-plus"></i>
-
             @Localizer.Get("Add Row")
-
         </button>
-
+        <form asp-action="RefreshCache" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-secondary">
+                <i class="ti ti-refresh"></i> @Localizer.Get("Refresh Cache")
+            </button>
+        </form>
     </div>
 
-
     <div class="card-body">
-
 
         <form asp-action="SaveIndex" method="post">
 
@@ -42,98 +33,68 @@
                 <table class="table table-bordered datatable" id="translationTable">
 
                     <thead>
-
                         <tr>
+                            <th style="min-width:200px;">@Localizer.Get("Word Key")</th>
 
-                            <!-- WORD KEY -->
-
-                            <th style="min-width:200px;">
-
-                                @Localizer.Get("Word Key")
-
-                            </th>
-
-
-                            <!-- DYNAMIC LANGUAGES -->
-                            @if(languages!=null)
-                            {
-                                @foreach (var lang in languages)
+                            @foreach (var lang in languages)
                             {
                                 <th style="min-width:220px;">
-
-                                    @lang.LanguageName
-                                    (@lang.LanguageCode)
-
+                                    @lang.LanguageName (@lang.LanguageCode)
                                 </th>
                             }
-                            }
-                        </tr>
 
+                            <th style="width:110px;">@Localizer.Get("Action")</th>
+                        </tr>
                     </thead>
 
                     <tbody>
-
                         @for (int i = 0; i < Model.Count; i++)
                         {
                             <tr>
-
-                                <!-- KEY -->
-
                                 <td>
-
                                     <input type="text"
                                            name="[@i].KeyName"
                                            value="@Model[i].KeyName"
-                                           class="form-control" />
-
+                                           data-old-key="@Model[i].KeyName"
+                                           class="form-control key-input" />
                                 </td>
 
-
-                                <!-- TRANSLATIONS -->
                                 @foreach (var lang in languages)
                                 {
                                     string value = "";
 
-                                    if (Model[i].Translations
-                                    .ContainsKey(
-                                    lang.LanguageCode))
+                                    if (Model[i].Translations.ContainsKey(lang.LanguageCode))
                                     {
-                                        value =
-                                        Model[i]
-                                        .Translations[
-                                        lang.LanguageCode];
+                                        value = Model[i].Translations[lang.LanguageCode];
                                     }
 
                                     <td>
-
                                         <input type="text"
                                                name="[@i].Translations[@lang.LanguageCode]"
                                                value="@value"
-                                               class="form-control" />
-
+                                               data-lang="@lang.LanguageCode"
+                                               class="form-control lang-input" />
                                     </td>
                                 }
 
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-warning btn-update-row">
+                                        <i class="ti ti-refresh"></i> @Localizer.Get("Update")
+                                    </button>
+                                </td>
                             </tr>
                         }
-
                     </tbody>
 
                 </table>
 
             </div>
 
-
             <div class="mt-3">
-
                 <button type="submit" class="btn btn-success">
-
                     <i class="ti ti-device-floppy"></i>
-
                     @Localizer.Get("Save All")
-
                 </button>
-
             </div>
 
         </form>
@@ -142,80 +103,111 @@
 
 </div>
 
-
-
 @section Scripts
 {
     <script>
 
-        // ============================================
-        // DYNAMIC LANGUAGES
-        // ============================================
-
         const languages = [
-
-            @foreach (var lang in languages)
+                    @foreach (var lang in languages)
             {
-                    <text>
-                        "@lang.LanguageCode",
-                    </text>
+                <text>"@lang.LanguageCode", </text>
+                    }
+                ];
+
+        let nextIndex = @Model.Count;
+
+        // ============================================
+        // UPDATE SINGLE ROW (AJAX)
+        // ============================================
+
+        $(document).on('click', '.btn-update-row', function () {
+            const btn = $(this);
+            const row = btn.closest('tr');
+            const keyInput = row.find('.key-input');
+
+            const payload = {
+                oldKeyName: keyInput.attr('data-old-key') || '',
+                keyName: (keyInput.val() || '').trim(),
+                translations: {}
+            };
+
+            if (!payload.keyName) {
+                ShowError('Word Key is required');
+                return;
             }
 
-        ];
+            row.find('.lang-input').each(function () {
+                payload.translations[$(this).data('lang')] = $(this).val();
+            });
 
+            btn.prop('disabled', true);
+
+            $.ajax({
+                url: '@Url.Action("UpdateIndex", "Localization")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                headers: {
+                    'RequestVerificationToken':
+                        $('input[name="__RequestVerificationToken"]').first().val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        keyInput.attr('data-old-key', payload.keyName);
+                        ShowSuccess(res.message);
+                    }
+                    else {
+                        ShowError(res.message);
+                    }
+                },
+                error: function () {
+                    ShowError('Something went wrong');
+                },
+                complete: function () {
+                    btn.prop('disabled', false);
+                }
+            });
+        });
 
         // ============================================
         // ADD NEW ROW
         // ============================================
 
-        function addRow()
-        {
-            let tbody =
-                document.querySelector(
-                    "#translationTable tbody");
-
-            let rowIndex =
-                tbody.rows.length;
+        function addRow() {
+            const i = nextIndex++;
 
             let rowHtml = `
-                <tr>
+                        <tr>
+                            <td>
+                                <input type="text" name="[${i}].KeyName"
+                                       data-old-key="" class="form-control key-input" />
+                            </td>`;
 
-                    <td>
-
-                        <input type="text"
-                               name="[${rowIndex}].KeyName"
-                               class="form-control" />
-
-                    </td>
-            `;
-
-
-            // ========================================
-            // ADD LANGUAGE COLUMNS
-            // ========================================
-
-            languages.forEach(lang =>
-            {
+            languages.forEach(lang => {
                 rowHtml += `
-
-                    <td>
-
-                        <input type="text"
-                               name="[${rowIndex}].Translations[${lang}]"
-                               class="form-control" />
-
-                    </td>
-
-                `;
+                            <td>
+                                <input type="text" name="[${i}].Translations[${lang}]"
+                                       data-lang="${lang}" class="form-control lang-input" />
+                            </td>`;
             });
 
+            rowHtml += `
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-warning btn-update-row">
+                                    <i class="ti ti-refresh"></i> @Localizer.Get("Update")
+                                </button>
+                            </td>
+                        </tr>`;
 
-            rowHtml += `</tr>`;
-
-
-            tbody.insertAdjacentHTML(
-                "beforeend",
-                rowHtml);
+            if ($.fn.DataTable && $.fn.DataTable.isDataTable('#translationTable')) {
+                const dt = $('#translationTable').DataTable();
+                dt.row.add($(rowHtml)).draw(false);
+                dt.page('last').draw('page');
+            }
+            else {
+                document.querySelector('#translationTable tbody')
+                    .insertAdjacentHTML('beforeend', rowHtml);
+            }
         }
 
     </script>

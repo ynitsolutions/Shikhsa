@@ -1,0 +1,156 @@
+﻿/* wwwroot/css/theme.css */
+
+/* ---------- Topbar buttons ---------- */
+.topbar-icon-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+    .topbar-icon-btn:hover {
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+.lang-btn span {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ---------- Dark theme ---------- */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-card: #1e293b;
+    --border: #334155;
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+}
+
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] .main-content,
+    html[data-theme="dark"] .page-content {
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .sidebar,
+    html[data-theme="dark"] .sidebar-brand,
+    html[data-theme="dark"] .topbar,
+    html[data-theme="dark"] .card,
+    html[data-theme="dark"] .card-header,
+    html[data-theme="dark"] .card-footer,
+    html[data-theme="dark"] .modal-content,
+    html[data-theme="dark"] .dropdown-menu {
+        background-color: #1e293b;
+        border-color: #334155;
+        color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4, html[data-theme="dark"] h5, html[data-theme="dark"] h6,
+    html[data-theme="dark"] label,
+    html[data-theme="dark"] .brand-name {
+        color: #f1f5f9;
+    }
+
+    html[data-theme="dark"] .nav-link {
+        color: #cbd5e1;
+    }
+
+        html[data-theme="dark"] .nav-link:hover,
+        html[data-theme="dark"] .nav-link.active {
+            background: #334155;
+            color: #fff;
+        }
+
+    html[data-theme="dark"] .dropdown-item {
+        color: #e2e8f0;
+    }
+
+        html[data-theme="dark"] .dropdown-item:hover {
+            background: #334155;
+        }
+
+        html[data-theme="dark"] .dropdown-item.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+    /* Tables */
+    html[data-theme="dark"] .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: #e2e8f0;
+        --bs-table-striped-color: #e2e8f0;
+        --bs-table-hover-color: #fff;
+        color: #e2e8f0;
+        border-color: #334155;
+    }
+
+        html[data-theme="dark"] .table thead th {
+            background: #273449;
+            color: #f1f5f9;
+        }
+
+        html[data-theme="dark"] .table td,
+        html[data-theme="dark"] .table th {
+            border-color: #334155;
+        }
+
+    /* Forms, Select2, Flatpickr */
+    html[data-theme="dark"] .form-control,
+    html[data-theme="dark"] .form-select,
+    html[data-theme="dark"] .input-group-text,
+    html[data-theme="dark"] .select2-container .select2-selection,
+    html[data-theme="dark"] .select2-dropdown,
+    html[data-theme="dark"] .select2-search__field,
+    html[data-theme="dark"] .page-link {
+        background-color: #0f172a;
+        border-color: #334155;
+        color: #e2e8f0;
+    }
+
+        html[data-theme="dark"] .form-control::placeholder {
+            color: #64748b;
+        }
+
+    html[data-theme="dark"] .select2-selection__rendered {
+        color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .flatpickr-calendar {
+        filter: invert(0.9) hue-rotate(180deg);
+    }
+
+    /* SweetAlert */
+    html[data-theme="dark"] .swal2-popup {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .swal2-title,
+    html[data-theme="dark"] .swal2-html-container {
+        color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .bg-white,
+    html[data-theme="dark"] .bg-light {
+        background-color: #1e293b !important;
+    }
+
+    html[data-theme="dark"] .text-dark {
+        color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .text-muted {
+        color: #94a3b8 !important;
+    }

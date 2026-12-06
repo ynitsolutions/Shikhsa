@@ -16,12 +16,18 @@ function LoadGrid() {
             }
         },
         error: function () {
-            alert("Unable to load data.");
+            ShowError("Unable to load data.");
         }
     });
 }
+// Script ke shuru mein ek baar
+
+
+function esc(s) {
+    return $('<div>').text(s ?? '').html();
+}
+
 function RenderGrid(data) {
-    console.log(data);
 
     if ($.fn.DataTable.isDataTable("#tblStaffUser")) {
         $("#tblStaffUser").DataTable().destroy();
@@ -35,72 +41,80 @@ function RenderGrid(data) {
             tbody.append(`
                 <tr>
                     <td>${i + 1}</td>
-                    <td>${item.staffName}</td>
-                    <td>${item.userName}</td>
-                    <td>${item.password}</td>
-                    <td>${item.roleName ?? '-'}</td>
+                    <td>${esc(item.staffName)}</td>
+                    <td>${esc(item.userName)}</td>
+                    <td>${esc(item.password)}</td>
+                    <td>${esc(item.roleName ?? '-')}</td>
                     <td>
-                        ${item.isActive
-                    ? '<span class="badge bg-success">Active</span>'
-                    : '<span class="badge bg-danger">Inactive</span>'}
+                       ${item.isActive
+                    ? `<span class="badge bg-success">${TXT.active}</span>`
+                    : `<span class="badge bg-danger">${TXT.inactive}</span>`}
                     </td>
                     <td>
-                        <button class="btn btn-sm btn-primary btnEdit" data-id="${item.userId}">
+                        <button class="btn btn-sm btn-primary btnEdit" title="${TXT.edit}" data-id="${item.userId}">
                             <i class="ti ti-pencil"></i>
                         </button>
-                         <button class="btn btn-sm btn-primary btnPassword" data-id="${item.userId}">
+                        <button class="btn btn-sm btn-primary btnPassword" title="${TXT.changePassword}" data-id="${item.userId}">
                             <i class="ti ti-key"></i>
                         </button>
                     </td>
                 </tr>
             `);
         });
-    } else {
-        tbody.append(`
-            <tr>
-                <td colspan="6" class="text-center text-muted">No records found.</td>
-            </tr>
-        `);
     }
 
-    $("#tblStaffUser").DataTable();
+    // Khali data par DataTables khud T_EMPTY dikhayega (colspan wali row ki zaroorat nahi)
+    $("#tblStaffUser").DataTable({
+        autoWidth: false,
+        language: Object.assign({}, window.DT_LANG, { emptyTable: TXT.noRecords })
+    });
 }
-//function LoadGrid() {
+// // // function RenderGrid(data) {
+// // //     console.log(data);
 
-//    $("#UserListDiv").load("/Staff/GetStaffUserList", function () {
+// // //     if ($.fn.DataTable.isDataTable("#tblStaffUser")) {
+// // //         $("#tblStaffUser").DataTable().destroy();
+// // //     }
 
-//        if ($.fn.DataTable.isDataTable('#tblStaffUser')) {
+// // //     var tbody = $("#tblStaffUser tbody");
+// // //     tbody.empty();
 
-//            $('#tblStaffUser').DataTable().destroy();
+// // //     if (data != null && data.length > 0) {
+// // //         $.each(data, function (i, item) {
+// // //             tbody.append(`
+// // //                 <tr>
+// // //                     <td>${i + 1}</td>
+// // //                     <td>${item.staffName}</td>
+// // //                     <td>${item.userName}</td>
+// // //                     <td>${item.password}</td>
+// // //                     <td>${item.roleName ?? '-'}</td>
+// // //                     <td>
+// // //                         ${item.isActive
+// // //                 ? '<span class="badge bg-success">@Localizer.Get("Active")</span>'
+// // //                 : '<span class="badge bg-danger">@Localizer.Get("Inactive")</span>'}
+// // //                     </td>
+// // //                     <td>
+// // //                         <button class="btn btn-sm btn-primary btnEdit" data-id="${item.userId}">
+// // //                             <i class="ti ti-pencil"></i>
+// // //                         </button>
+// // //                          <button class="btn btn-sm btn-primary btnPassword" data-id="${item.userId}">
+// // //                             <i class="ti ti-key"></i>
+// // //                         </button>
+// // //                     </td>
+// // //                 </tr>
+// // //             `);
+// // //         });
+// // //     } else {
+// // //         tbody.append(`
+// // //             <tr>
+// // //                 <td colspan="6" class="text-center text-muted">@Localizer.Get("No records found.")</td>
+// // //             </tr>
+// // //         `);
+// // //     }
 
-//        }
+// // //     $("#tblStaffUser").DataTable();
+// // // }
 
-//        $('#tblStaffUser').DataTable({
-
-//            destroy: true,
-
-//            responsive: true,
-
-//            pageLength: 25,
-
-//            ordering: true,
-
-//            searching: true
-
-//        });
-
-//    });
-
-//}
-//function LoadGrid() {
-
-//    $("#UserListDiv").load("/StaffUser/GetStaffUserList", function () {
-
-//        $("#tblStaffUser").DataTable();
-
-//    });
-
-//}
 $(document).on("click", "#btnSave", function (e) {
     e.preventDefault();
     Save();
@@ -113,8 +127,8 @@ function Save() {
     var staffId = $("#StaffId").val();
     var roleId = $("#RoleId").val();
 
-    if (!staffId) { alert("Please select staff."); return; }
-    if (!roleId) { alert("Please select role."); return; }
+    if (!staffId) { ShowWarning("Please select staff."); return; }
+    if (!roleId) { ShowWarning("Please select role."); return; }
 
     if (userId) {
         // UPDATE — UserId hai matlab edit mode hai
@@ -139,11 +153,11 @@ function CreateUser(staffId, roleId, userId) {
     };
     $.post("/Staff/SaveStaffLogins", { model: model,}, function (res) {
         if (res.status === 1) {
-           alert(res.message);
+            ShowSuccess(res.message);
             ClearForm();
             LoadGrid();
         } else {
-            alert(res.message);
+            ShowError(res.message);
         }
     });
 }
@@ -162,7 +176,7 @@ function Edit(userId) {
             $("#btnSave")
                 .removeClass("btn-success")
                 .addClass("btn-primary")
-                .text("Update");
+                .text(TXT.update);
 
             ReloadStaffDropdown(res.staffId, function () {
                 $("#StaffId").prop("disabled", true);
@@ -176,11 +190,11 @@ function UpdateUserRole(userId, newRoleId) {
         { userId: userId, oldRoleId: oldRoleId, newRoleId: newRoleId },
         function (res) {
             if (res.status === 1) {
-               alert(res.message);
+                ShowSuccess(res.message);
                 ClearForm();
                 LoadGrid();
             } else {
-                alert(res.message);
+                ShowError(res.message);
             }
         });
 }
@@ -215,7 +229,7 @@ function ClearForm() {
     $("#btnSave")
         .removeClass("btn-primary")
         .addClass("btn-success")
-        .text("Save");
+        .text(TXT.save);
 
 }
 //$(document).on("click", ".btnPassword", function () {
@@ -272,7 +286,7 @@ function ChangePassword() {
 
             if (res.status == 1) {
 
-                alert(res.message)
+                ShowWarning(res.message)
 
                 $("#passwordModal").modal("hide");
 
@@ -280,7 +294,7 @@ function ChangePassword() {
 
             else {
 
-                alert(res.message)
+                ShowError(res.message)
 
             }
 
@@ -344,7 +358,7 @@ function ReloadStaffDropdown(selectedValue, callback) {
         if (typeof callback === "function") callback();
 
     }).fail(function () {
-        alert("Failed to load staff list.");
+        ShowError("Failed to load staff list.");
     });
 }
 function ValidatePasswordFields() {
@@ -358,24 +372,24 @@ function ValidatePasswordFields() {
     // CONDITION: Agar target user aur logged-in user SAME hain (matlab apna khud ka badal raha hai)
     if (currentLoggedInUser === targetUserId) {
         if (!oldPassword || oldPassword.trim() === "") {
-            alert("Kripya apna purana password dalein.");
+            ShowError("Please enter your old password.");
             return false;
         }
     }
 
     // Common validations
     if (!newPassword || newPassword.trim() === "") {
-        alert("Naya password bharna zaroori hai.");
+        ShowError("Please enter a new password");
         return false;
     }
 
     if (newPassword.length < 6) {
-        alert("Naya password kam se kam 6 characters ka hona chahiye.");
+        ShowError("Entering a new password is required.");
         return false;
     }
 
     if (newPassword !== confirmPassword) {
-        alert("Naya password aur confirm password match nahi kar rahe hain!");
+        ShowError("The new password and confirm password do not match!");
         return false;
     }
 
@@ -397,16 +411,16 @@ function ChangePassword() {
         },
         success: function (res) {
             if (res.status == 1) {
-                alert(res.message);
+                ShowSuccess(res.message);
                 $("#passwordModal").modal("hide");
                 $("#OldPassword, #NewPassword, #ConfirmPassword").val("");
             }
             else {
-                alert(res.message);
+                ShowError(res.message);
             }
         },
         error: function () {
-            alert("Server error! Kripya dobara koshish karein.");
+            ShowError("Server error! Please try again.");
         }
     });
 }

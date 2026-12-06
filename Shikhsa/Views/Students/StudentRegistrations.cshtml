@@ -4,7 +4,7 @@
 @model StudentReportPageVM
 
 @{
-    ViewData["Title"] = "Student Registration List";
+    ViewData["Title"] = @Localizer.Get("Student Registration List");
 }
 
 <div class="card">
@@ -115,7 +115,7 @@
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="Filter.SelectedColumns" value="StudentName"
                                    checked="@(Model.Filter.SelectedColumns?.Contains("StudentName") == true)" id="colStudent" />
-                            <label class="form-check-label small" for="colStudent">@Localizer.Get("Student") @Localizer.Get("Name")</label>
+                            <label class="form-check-label small" for="colStudent">@Localizer.Get("Student Name")</label>
                         </div>
                     </div>
 
@@ -123,7 +123,7 @@
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="Filter.SelectedColumns" value="FatherName"
                                    checked="@(Model.Filter.SelectedColumns?.Contains("FatherName") == true)" id="colFather" />
-                            <label class="form-check-label small" for="colFather">@Localizer.Get("Father") @Localizer.Get("Name")</label>
+                            <label class="form-check-label small" for="colFather">@Localizer.Get("Father Name")</label>
                         </div>
                     </div>
 
@@ -131,7 +131,7 @@
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="Filter.SelectedColumns" value="MotherName"
                                    checked="@(Model.Filter.SelectedColumns?.Contains("MotherName") == true)" id="colMother" />
-                            <label class="form-check-label small" for="colMother">@Localizer.Get("Mother") @Localizer.Get("Name")</label>
+                            <label class="form-check-label small" for="colMother">@Localizer.Get("Mother Name")</label>
                         </div>
                     </div>
 
@@ -139,7 +139,7 @@
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="Filter.SelectedColumns" value="GuardianName"
                                    checked="@(Model.Filter.SelectedColumns?.Contains("GuardianName") == true)" id="colGuardian" />
-                            <label class="form-check-label small" for="colGuardian">@Localizer.Get("Guardian") @Localizer.Get("Name")</label>
+                            <label class="form-check-label small" for="colGuardian">@Localizer.Get("Guardian Name")</label>
                         </div>
                     </div>
 
@@ -147,7 +147,7 @@
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="Filter.SelectedColumns" value="LocalAddress"
                                    checked="@(Model.Filter.SelectedColumns?.Contains("LocalAddress") == true)" id="colLocal" />
-                            <label class="form-check-label small" for="colLocal">@Localizer.Get("Local") @Localizer.Get("Address")</label>
+                            <label class="form-check-label small" for="colLocal">@Localizer.Get("Local Address")</label>
                         </div>
                     </div>
 
@@ -155,7 +155,7 @@
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="Filter.SelectedColumns" value="PermanentAddress"
                                    checked="@(Model.Filter.SelectedColumns?.Contains("PermanentAddress") == true)" id="colPermanent" />
-                            <label class="form-check-label small" for="colPermanent">@Localizer.Get("Permanent") @Localizer.Get("Address")</label>
+                            <label class="form-check-label small" for="colPermanent">@Localizer.Get("Permanent Address")</label>
                         </div>
                     </div>
 

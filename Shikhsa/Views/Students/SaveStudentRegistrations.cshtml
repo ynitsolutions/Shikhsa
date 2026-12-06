@@ -23,7 +23,7 @@
                 <a asp-controller="Students"
                    asp-action="StudentRegistrations"
                    class="btn btn-secondary">
-                    Back
+                    @Localizer.Get("Back")
                 </a>
             </permission>
         </div>
@@ -31,7 +31,7 @@
         <div class="card-body">
             <ul class="nav nav-tabs">
                 <li class="nav-item">
-                    <a class="nav-link active" data-bs-toggle="tab" href="#tabStudent">Student Details</a>
+                    <a class="nav-link active" data-bs-toggle="tab" href="#tabStudent">@Localizer.Get("Student Details")</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="tab" href="#tabParent">
@@ -80,7 +80,7 @@
                         <div class="col-md-4 mt-2">
                             <label>@Localizer.Get("Gender")</label>
                             <select asp-for="GenderId" class="form-control select2 required">
-                                <option value="">Select</option>
+                                <option value="">@Localizer.Get("Select")</option>
                                 @foreach (var item in ViewBag.GenderList)
                                 {
                                     <option value="@item.DataListItemId">@item.DataListItemText</option>
@@ -235,12 +235,12 @@
                         
                         <div class="col-12 col-md-6 col-lg-4">
                             <label asp-for="DistanceFromSchool" class="form-label">@Localizer.Get("Distance From School")</label>
-                            <input asp-for="DistanceFromSchool" class="form-control required decimal" placeholder="Identification Mark" />
+                            <input asp-for="DistanceFromSchool" class="form-control required decimal" placeholder="@Localizer.Get("Distance From School")" />
                             <span asp-validation-for="DistanceFromSchool" class="text-danger"></span>
                         </div>
                         <div class="col-12 col-md-6 col-lg-4">
                             <label asp-for="IdentificationMark" class="form-label">@Localizer.Get("Identification Mark")</label>
-                            <input asp-for="IdentificationMark" class="form-control required" maxlength="100" placeholder="Identification Mark" />
+                            <input asp-for="IdentificationMark" class="form-control required" maxlength="100" placeholder="@Localizer.Get("Identification Mark")" />
                             <span asp-validation-for="IdentificationMark" class="text-danger"></span>
                         </div>
                     </div>
@@ -251,7 +251,7 @@
                     <div class="row mb-3">
                         <div class="col-md-4">
                             <label class="form-label">@Localizer.Get("Search Existing Parent") (@Localizer.Get("Mobile No"))</label>
-                            <input type="text" id="txtParentSearch" maxlength="13" class="form-control indianmobile" placeholder="Enter Mobile No" />
+                            <input type="text" id="txtParentSearch" maxlength="13" class="form-control indianmobile" placeholder="@Localizer.Get("Enter Mobile No")" />
                         </div>
                         <div class="col-md-2">
                             <label>&nbsp;</label>
@@ -266,54 +266,54 @@
                             <div class="col-12"><h5 class="text-primary">@Localizer.Get("Father Details")</h5></div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Father First Name")</label>
-                                <input asp-for="Parent.FatherFirstName" class="form-control text-only required" maxlength="100" placeholder="FatherFirstName" />
+                                <input asp-for="Parent.FatherFirstName" class="form-control text-only required" maxlength="100" placeholder="@Localizer.Get("Father First Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Father Middle Name")</label>
-                                <input asp-for="Parent.FatherMiddleName" class="form-control text-only" maxlength="100" placeholder="Father Middel Name" />
+                                <input asp-for="Parent.FatherMiddleName" class="form-control text-only" maxlength="100" placeholder="@Localizer.Get("Father Middel Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Father Last Name")</label>
-                                <input asp-for="Parent.FatherLastName" class="form-control text-only required" maxlength="100" placeholder="Father Last Name" />
+                                <input asp-for="Parent.FatherLastName" class="form-control text-only required" maxlength="100" placeholder="@Localizer.Get("Father Last Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Father Mobile")</label>
-                                <input asp-for="Parent.FatherContactNo" class="form-control indianmobile required" maxlength="13" placeholder="Father Contact No" />
+                                <input asp-for="Parent.FatherContactNo" class="form-control indianmobile required" maxlength="13" placeholder="@Localizer.Get("Father Contact No")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Father Email")</label>
-                                <input asp-for="Parent.FatherEmail" class="form-control" maxlength="100" placeholder="Father Email" />
+                                <input asp-for="Parent.FatherEmail" class="form-control" maxlength="100" placeholder="@Localizer.Get("Father Email")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Father Address")</label>
-                                <textarea asp-for="Parent.FatherAddress" class="form-control required" placeholder="Father Address"></textarea>
+                                <textarea asp-for="Parent.FatherAddress" class="form-control required" placeholder="@Localizer.Get("Father Address")"></textarea>
                             </div>
 
                             <!-- Mother -->
                             <div class="col-12 mt-3"><h5 class="text-success">@Localizer.Get("Mother Details")</h5></div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Mother First Name")</label>
-                                <input asp-for="Parent.MotherFirstName" class="form-control text-only required" maxlength="100" placeholder="Mother First Name" />
+                                <input asp-for="Parent.MotherFirstName" class="form-control text-only required" maxlength="100" placeholder="@Localizer.Get("Mother First Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Mother Middle Name")</label>
-                                <input asp-for="Parent.MotherMiddleName" class="form-control text-only" maxlength="100" placeholder="Mother Middle Name" />
+                                <input asp-for="Parent.MotherMiddleName" class="form-control text-only" maxlength="100" placeholder="@Localizer.Get("Mother Middle Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Mother Last Name")</label>
-                                <input asp-for="Parent.MotherLastName" class="form-control text-only required" maxlength="100" placeholder="Father Last Name" />
+                                <input asp-for="Parent.MotherLastName" class="form-control text-only required" maxlength="100" placeholder="@Localizer.Get("Father Last Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Mother Mobile")</label>
-                                <input asp-for="Parent.MotherContactNo" class="form-control required" placeholder="Mother Contact No" />
+                                <input asp-for="Parent.MotherContactNo" class="form-control required" placeholder="@Localizer.Get("Mother Contact No")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Mother Email")</label>
-                                <input asp-for="Parent.MotherEmail" class="form-control" type="email" placeholder="Mother Email" />
+                                <input asp-for="Parent.MotherEmail" class="form-control" type="email" placeholder="@Localizer.Get("Mother Email")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Mother Address")</label>
-                                <textarea asp-for="Parent.MotherAddress" class="form-control required" placeholder="Mother Address"></textarea>
+                                <textarea asp -for= "Parent.MotherAddress" class= "form-control required" placeholder ="@Localizer.Get("Mother Address")"></textarea>
                             </div>
 
                             <!-- Guardian -->
@@ -330,27 +330,27 @@
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Guardian First Name")</label>
-                                <input asp-for="Parent.GuardianFirstName" class="form-control text-only required" placeholder="Guardian First Name" />
+                                <input asp-for="Parent.GuardianFirstName" class="form-control text-only required" placeholder="@Localizer.Get("Guardian First Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Guardian Middle Name")</label>
-                                <input asp-for="Parent.GuardianMiddleName" class="form-control text-only" placeholder="Guardian Middle Name" />
+                                <input asp-for="Parent.GuardianMiddleName" class="form-control text-only" placeholder="@Localizer.Get("Guardian Middle Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Guardian Last Name")</label>
-                                <input asp-for="Parent.GuardianLastName" class="form-control text-only required" placeholder="Guardian Last Name" />
+                                <input asp-for="Parent.GuardianLastName" class="form-control text-only required" placeholder="@Localizer.Get("Guardian Last Name")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Guardian Mobile")</label>
-                                <input asp-for="Parent.GuardianContactNo" class="form-control indianmobile required" placeholder="Guardian Contact No" />
+                                <input asp-for="Parent.GuardianContactNo" class="form-control indianmobile required" placeholder="@Localizer.Get("Guardian Contact No")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Guardian Email")</label>
-                                <input asp-for="Parent.GuardianEmail" class="form-control" placeholder="Guardian Email" />
+                                <input asp-for="Parent.GuardianEmail" class="form-control" placeholder="@Localizer.Get("Guardian Email")" />
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">@Localizer.Get("Guardian Address")</label>
-                                <textarea asp-for="Parent.GuardianAddress" class="form-control required" placeholder="Guardian Address"></textarea>
+                                <textarea asp-for="Parent.GuardianAddress" class="form-control required" placeholder="@Localizer.Get("Guardian Address")"></textarea>
                             </div>
                         </div>
                     </div>
@@ -362,19 +362,19 @@
                         <input type="hidden" id="PreviousSchoolRecordId" name="PreviousSchoolRecordId" />
                         <div class="col-md-4 mb-3">
                             <label class="form-label">@Localizer.Get("Last School Class")</label>
-                            <input asp-for="PreviousSchoolRecord.LastSchoolClass" class="form-control" maxlength="50" placeholder="Last School Class" />
+                            <input asp-for="PreviousSchoolRecord.LastSchoolClass" class="form-control" maxlength="50" placeholder="@Localizer.Get("Last School Class")" />
                         </div>
                         <div class="col-md-8 mb-3">
                             <label class="form-label">@Localizer.Get("Last School Name")</label>
-                            <input asp-for="PreviousSchoolRecord.LastSchoolName" class="form-control" maxlength="200" placeholder="Last School Name" />
+                            <input asp-for="PreviousSchoolRecord.LastSchoolName" class="form-control" maxlength="200" placeholder="@Localizer.Get("Last School Name")" />
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">@Localizer.Get("Last School Address")</label>
-                            <textarea asp-for="PreviousSchoolRecord.LastSchoolAddress" class="form-control" rows="5" maxlength="500" placeholder="Last School Address"></textarea>
+                            <textarea asp-for="PreviousSchoolRecord.LastSchoolAddress" class="form-control" rows="5" maxlength="500" placeholder="@Localizer.Get("Last School Address")"></textarea>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">@Localizer.Get("School Code")</label>
-                            <input asp-for="PreviousSchoolRecord.LastSchoolCode" class="form-control" maxlength="50" placeholder="Last School code" />
+                            <input asp-for="PreviousSchoolRecord.LastSchoolCode" class="form-control" maxlength="50" placeholder="@Localizer.Get("Last School code")" />
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">@Localizer.Get("School Board")</label>
@@ -388,11 +388,11 @@
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">@Localizer.Get("UDISE Code")</label>
-                            <input asp-for="PreviousSchoolRecord.LastSchoolUDISECode" class="form-control" maxlength="200" placeholder="Last School UDISE Code" />
+                            <input asp-for="PreviousSchoolRecord.LastSchoolUDISECode" class="form-control" maxlength="200" placeholder="@Localizer.Get("Last School UDISE Code")" />
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">@Localizer.Get("Reason For Change")</label>
-                            <textarea asp-for="PreviousSchoolRecord.ReasonForChange" class="form-control" maxlength="500" rows="5" placeholder="Reason for Changing School"></textarea>
+                            <textarea asp-for="PreviousSchoolRecord.ReasonForChange" class="form-control" maxlength="500" rows="5" placeholder="@Localizer.Get("Reason for Changing School")"></textarea>
                         </div>
                     </div>
                 </div>

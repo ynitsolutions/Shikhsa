@@ -1,6 +1,6 @@
 ﻿@model Shikhsa.ViewModels.CertificateBuilderViewModel
 @{
-    ViewData["Title"] = (Model.Type == "tc" ? "Transfer Certificate" : "Character Certificate") + " Builder";
+    ViewData["Title"] = Localizer.Get(Model.Type == "tc" ? "Transfer Certificate" : "Character Certificate") + " " + Localizer.Get("Builder");
     bool isTc = Model.Type == "tc";
 }
 
@@ -11,66 +11,66 @@
         @* ============ LEFT PANEL : FORM ============ *@
         <div class="cert-panel cert-panel--form">
             <div class="cert-panel__header">
-                <h2>@(isTc ? "Transfer Certificate" : "Character Certificate") Builder</h2>
+                <h2>@Localizer.Get(isTc ? "Transfer Certificate" : "Character Certificate") @Localizer.Get("Builder")</h2>
                 <div class="cert-tabs">
-                    <a asp-action="Create" asp-route-type="tc" class="@(isTc ? "active" : "")">Transfer Certificate</a>
-                    <a asp-action="Create" asp-route-type="cc" class="@(!isTc ? "active" : "")">Character Certificate</a>
+                    <a asp-action="Create" asp-route-type="tc" class="@(isTc ? "active" : "")">@Localizer.Get("Transfer Certificate")</a>
+                    <a asp-action="Create" asp-route-type="cc" class="@(!isTc ? "active" : "")">@Localizer.Get("Character Certificate")</a>
                 </div>
             </div>
 
             <div asp-validation-summary="All" class="text-danger"></div>
 
             <div class="cert-field-group">
-                <h4>Register Details</h4>
+                <h4>@Localizer.Get("Register Details")</h4>
                 <div class="cert-row cert-row--3">
                     <label>
-                        Book No.
+                        @Localizer.Get("Book No.")
                         <input type="text" name="BookNo" data-preview="book_no" />
                     </label>
                     <label>
-                        Sl. No.
+                        @Localizer.Get("Sl. No.")
                         <input type="text" name="SerialNo" data-preview="serial_no" />
                     </label>
                     <label>
-                        Admission No.
+                        @Localizer.Get("Admission No.")
                         <input type="text" name="AdmissionNo" data-preview="admission_no" />
                     </label>
                 </div>
             </div>
 
             <div class="cert-field-group">
-                <h4>Student Details</h4>
+                <h4>@Localizer.Get("Student Details")</h4>
                 <label>
-                    Name of Pupil
+                    @Localizer.Get("Name of Pupil")
                     <input type="text" name="StudentName" required data-preview="student_name" />
                 </label>
                 <div class="cert-row">
                     <label>
-                        Father's / Guardian's Name
+                        @Localizer.Get("Father's / Guardian's Name")
                         <input type="text" name="FatherName" data-preview="father_name" />
                     </label>
                     <label>
-                        Mother's Name
+                        @Localizer.Get("Mother's Name")
                         <input type="text" name="MotherName" data-preview="mother_name" />
                     </label>
                 </div>
                 <div class="cert-row">
                     <label>
-                        Nationality
+                        @Localizer.Get("Nationality")
                         <input type="text" name="Nationality" value="Indian" data-preview="nationality" />
                     </label>
                     <label>
-                        Category (SC/ST/OBC/General)
+                        @Localizer.Get("Category (SC/ST/OBC/General)")
                         <input type="text" name="Category" data-preview="category" />
                     </label>
                 </div>
                 <div class="cert-row">
                     <label>
-                        Date of Birth
+                        @Localizer.Get("Date of Birth")
                         <input type="date" name="Dob" data-preview="dob" data-format="date" />
                     </label>
                     <label>
-                        Date of Birth (in words)
+                        @Localizer.Get("Date of Birth (in words)")
                         <input type="text" name="DobInWords" data-preview="dob_in_words" />
                     </label>
                 </div>
@@ -79,100 +79,100 @@
             @if (isTc)
             {
                 <div class="cert-field-group">
-                    <h4>Academic Record</h4>
+                    <h4>@Localizer.Get("Academic Record")</h4>
                     <div class="cert-row">
                         <label>
-                            Date of First Admission
+                            @Localizer.Get("Date of First Admission")
                             <input type="date" name="FirstAdmissionDate" data-preview="first_admission_date" data-format="date" />
                         </label>
                         <label>
-                            Class at First Admission
+                            @Localizer.Get("Class at First Admission")
                             <input type="text" name="FirstAdmissionClass" data-preview="first_admission_class" />
                         </label>
                     </div>
                     <div class="cert-row">
                         <label>
-                            Class Last Studied (figures)
+                            @Localizer.Get("Class Last Studied (figures)")
                             <input type="text" name="LastClassFigures" data-preview="last_class_figures" />
                         </label>
                         <label>
-                            Class Last Studied (words)
+                            @Localizer.Get("Class Last Studied (words)")
                             <input type="text" name="LastClassWords" data-preview="last_class_words" />
                         </label>
                     </div>
                     <label>
-                        Last School/Board Exam & Result
+                        @Localizer.Get("Last School/Board Exam & Result")
                         <input type="text" name="LastExamResult" data-preview="last_exam_result" />
                     </label>
                     <label>
-                        Failed (if any, once/twice, in which class)
+                        @Localizer.Get("Failed (if any, once/twice, in which class)")
                         <input type="text" name="FailedDetails" data-preview="failed_details" />
                     </label>
                     <label>
-                        Subjects Studied (comma separated)
+                        @Localizer.Get("Subjects Studied (comma separated)")
                         <input type="text" name="SubjectsStudied" id="subjectsInput"
                                placeholder="English, Hindi, Maths, Science, Social Science, Computer"
                                data-preview="subjects_studied" />
                     </label>
                     <div class="cert-row">
                         <label>
-                            Qualified for Promotion?
+                            @Localizer.Get("Qualified for Promotion?")
                             <select name="QualifiedForPromotion" data-preview="qualified_for_promotion">
-                                <option value="">--Select--</option>
-                                <option value="Yes">Yes</option>
-                                <option value="No">No</option>
+                                <option value="">@Localizer.Get("--Select--")</option>
+                                <option value="Yes">@Localizer.Get("Yes")</option>
+                                <option value="No">@Localizer.Get("No")</option>
                             </select>
                         </label>
                         <label>
-                            Promoted To Class
+                            @Localizer.Get("Promoted To Class")
                             <input type="text" name="PromotedClass" data-preview="promoted_class" />
                         </label>
                     </div>
                 </div>
 
                 <div class="cert-field-group">
-                    <h4>Fees</h4>
+                    <h4>@Localizer.Get("Fees")</h4>
                     <div class="cert-row">
                         <label>
-                            Dues Paid Upto (month)
+                            @Localizer.Get("Dues Paid Upto (month)")
                             <input type="text" name="FeePaidUpto" data-preview="fee_paid_upto" />
                         </label>
                         <label>
-                            Fee Concession Availed
+                            @Localizer.Get("Fee Concession Availed")
                             <input type="text" name="FeeConcession" data-preview="fee_concession" />
                         </label>
                     </div>
                 </div>
 
                 <div class="cert-field-group">
-                    <h4>Attendance</h4>
+                    <h4>@Localizer.Get("Attendance")</h4>
                     <div class="cert-row">
                         <label>
-                            Total Working Days
+                            @Localizer.Get("Total Working Days")
                             <input type="number" min="0" name="TotalWorkingDays" id="totalDays" data-preview="total_working_days" />
                         </label>
                         <label>
-                            Total Days Present
+                            @Localizer.Get("Total Days Present")
                             <input type="number" min="0" name="TotalPresentDays" id="presentDays" data-preview="total_present_days" />
                         </label>
                     </div>
-                    <p class="cert-hint">Attendance %: <span id="attendancePercent">--</span></p>
+                    <p class="cert-hint">@Localizer.Get("Attendance %"): <span id="attendancePercent">--</span></p>
                 </div>
 
                 <div class="cert-field-group">
-                    <h4>Activities & Conduct</h4>
+                    <h4>@Localizer.Get("Activities & Conduct")</h4>
                     <label>
-                        NCC Cadet / Boy Scout / Girl Guide
+                        @Localizer.Get("NCC Cadet / Boy Scout / Girl Guide")
                         <input type="text" name="NccScoutGuide" data-preview="ncc_scout_guide" />
                     </label>
                     <label>
-                        Games / Extra-Curricular Activities
+                        @Localizer.Get("Games / Extra-Curricular Activities")
                         <textarea name="ExtraCurricular" rows="2" data-preview="extra_curricular"></textarea>
                     </label>
                     <label>
-                        General Conduct
+                        @Localizer.Get("General Conduct")
                         <select name="GeneralConduct" data-preview="general_conduct">
-                            <option value="">--Select--</option>
+                            <option value="">@Localizer.Get("--Select--")</option>
                             @foreach (var opt in Model.Conducts)
                             {
                                 <option value="@opt.Value">@opt.Text</option>
@@ -182,9 +182,9 @@
                 </div>
 
                 <div class="cert-field-group">
-                    <h4>Leaving Details</h4>
+                    <h4>@Localizer.Get("Leaving Details")</h4>
                     <label>
-                        Reason for Leaving
+                        @Localizer.Get("Reason for Leaving")
                         <select name="ReasonForLeaving" required data-preview="reason_for_leaving">
                             @foreach (var opt in Model.Reasons)
                             {
@@ -194,16 +194,16 @@
                     </label>
                     <div class="cert-row">
                         <label>
-                            Date of Application
+                            @Localizer.Get("Date of Application")
                             <input type="date" name="ApplicationDate" data-preview="application_date" data-format="date" />
                         </label>
                         <label>
-                            Date of Issue
+                            @Localizer.Get("Date of Issue")
                             <input type="date" name="IssueDate" data-preview="issue_date" data-format="date" />
                         </label>
                     </div>
                     <label>
-                        Any Other Remarks
+                        @Localizer.Get("Any Other Remarks")
                         <textarea name="Remarks" rows="2" data-preview="remarks"></textarea>
                     </label>
                 </div>
@@ -211,16 +211,16 @@
             else
             {
                 <div class="cert-field-group">
-                    <h4>Character Certificate Details</h4>
+                    <h4>@Localizer.Get("Character Certificate Details")</h4>
                     <div class="cert-row">
                         <label>
-                            Class
+                            @Localizer.Get("Class")
                             <input type="text" name="LastClassWords" data-preview="last_class_words" />
                         </label>
                         <label>
-                            General Conduct
+                            @Localizer.Get("General Conduct")
                             <select name="GeneralConduct" data-preview="general_conduct">
-                                <option value="">--Select--</option>
+                                <option value="">@Localizer.Get("--Select--")</option>
                                 @foreach (var opt in Model.Conducts)
                                 {
                                     <option value="@opt.Value">@opt.Text</option>
@@ -230,33 +230,33 @@
                     </div>
                     <div class="cert-row">
                         <label>
-                            Studied From
+                            @Localizer.Get("Studied From")
                             <input type="date" name="FirstAdmissionDate" data-preview="first_admission_date" data-format="date" />
                         </label>
                         <label>
-                            Studied Till
+                            @Localizer.Get("Studied Till")
                             <input type="date" name="IssueDate" data-preview="issue_date" data-format="date" />
                         </label>
                     </div>
                     <label>
-                        Purpose of Issue
-                        <input type="text" name="PurposeOfIssue" placeholder="e.g. Admission in another school" data-preview="purpose_of_issue" />
+                        @Localizer.Get("Purpose of Issue")
+                        <input type="text" name="PurposeOfIssue" placeholder="@Localizer.Get("e.g. Admission in another school")" data-preview="purpose_of_issue" />
                     </label>
                     <label>
-                        Additional Remarks
+                        @Localizer.Get("Additional Remarks")
                         <textarea name="CharacterRemarks" rows="3" data-preview="character_remarks"></textarea>
                     </label>
                 </div>
             }
 
             <div class="cert-actions">
-                <button type="submit" class="btn btn--primary">Save & Preview / Print</button>
+                <button type="submit" class="btn btn--primary">@Localizer.Get("Save & Preview / Print")</button>
             </div>
         </div>
 
         @* ============ RIGHT PANEL : LIVE PREVIEW ============ *@
         <div class="cert-panel cert-panel--preview">
-            <div class="cert-preview-toolbar">Live Preview</div>
+            <div class="cert-preview-toolbar">@Localizer.Get("Live Preview")</div>
 
             <div class="certificate-sheet" id="previewSheet">
                 @{

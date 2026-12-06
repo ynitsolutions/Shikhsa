@@ -4,7 +4,7 @@
 @model StudentReportPageVM
 
 @{
-    ViewData["Title"] = "Students Report";
+    ViewData["Title"] = @Localizer.Get("Students Report");
     var cols = Model.Filter.SelectedColumns ?? new List<string>();
  var certificateTemplates =
         ViewBag.StudentCertificateTemplates as List<CertificateTemplate>
@@ -27,22 +27,22 @@
                 </div>
 
                 <div class="col-6 col-md-4 col-lg-3 col-xl-2">
-                    <label>@Localizer.Get("Student") @Localizer.Get("Name")</label>
+                    <label>@Localizer.Get("Student Name")</label>
                     <input asp-for="Filter.StudentName" class="form-control form-control-sm" />
                 </div>
 
                 <div class="col-6 col-md-4 col-lg-3 col-xl-2">
-                    <label>@Localizer.Get("Father") @Localizer.Get("Name")</label>
+                    <label>@Localizer.Get("Father Name")</label>
                     <input asp-for="Filter.FatherName" class="form-control form-control-sm" />
                 </div>
 
                 <div class="col-6 col-md-4 col-lg-3 col-xl-2">
-                    <label>@Localizer.Get("Mother") @Localizer.Get("Name")</label>
+                    <label>@Localizer.Get("Mother Name")</label>
                     <input asp-for="Filter.MotherName" class="form-control form-control-sm" />
                 </div>
 
                 <div class="col-6 col-md-4 col-lg-3 col-xl-2">
-                    <label>@Localizer.Get("Guardian") @Localizer.Get("Name")</label>
+                    <label>@Localizer.Get("Guardian Name")</label>
                     <input asp-for="Filter.GuardianName" class="form-control form-control-sm" />
                 </div>
 
@@ -410,7 +410,7 @@
                     icon: 'warning',
                     title: '@Localizer.Get("Select student first")',
                     text: '@Localizer.Get("Please select at least one student to update status.")',
-                    confirmButtonText: 'OK'
+                    confirmButtonText: '@Localizer.Get("OK")'
                 });
                 return;
             }
@@ -451,7 +451,7 @@
                             icon: 'error',
                             title: '@Localizer.Get("Error")',
                             text: res.message || '@Localizer.Get("Something went wrong.")',
-                            confirmButtonText: 'OK'
+                            confirmButtonText: '@Localizer.Get("OK")'
                         });
                     }
                 },
@@ -461,7 +461,7 @@
                         icon: 'error',
                         title: '@Localizer.Get("Error")',
                         text: '@Localizer.Get("An error occurred while saving.")',
-                        confirmButtonText: 'OK'
+                        confirmButtonText: '@Localizer.Get("OK")'
                     });
                 }
             });

@@ -3,7 +3,7 @@
 @model LeavePageViewModel
 
 @{
-    ViewData["Title"] = "Leave";
+    ViewData["Title"] = @Localizer.Get("Leave");
 
     string StatusBadge(LeaveStatus s) => s switch
     {
@@ -14,16 +14,25 @@
 }
 
 <style>
-    .leave-body { white-space: pre-wrap; word-break: break-word; }
-    .row-priority { background: #fff8e1; }
-    .table th { white-space: nowrap; }
+    .leave-body {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .row-priority {
+        background: #fff8e1;
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
 </style>
 
 <div class="container-fluid">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Leave</h4>
-        <span class="badge  fs-6">Session: @Model.CurrentBatchName</span>
+        <h4 class="mb-0">@Localizer.Get("Leave")</h4>
+        <span class="badge  fs-6">@Localizer.Get("Session"): @Model.CurrentBatchName</span>
     </div>
 
     <div class="row">
@@ -31,7 +40,7 @@
         @* ========================= APPLY FORM ========================= *@
         <div class="col-lg-5 mb-3">
             <div class="card shadow-sm">
-                <div class="card-header fw-bold">Apply for Leave</div>
+                <div class="card-header fw-bold">@Localizer.Get("Apply for Leave")</div>
                 <div class="card-body">
 
                     <form asp-action="SaveLeaves" asp-controller="Attendance" method="post" id="leaveForm">
@@ -43,7 +52,7 @@
                         @if (Model.IsStudent)
                         {
                             <div class="mb-3">
-                                <label asp-for="LeaveSubject" class="form-label">Leave Subject</label>
+                                <label asp-for="LeaveSubject" class="form-label">@Localizer.Get("Leave Subject")</label>
                                 <input asp-for="LeaveSubject" class="form-control" maxlength="200" />
                                 <span asp-validation-for="LeaveSubject" class="text-danger"></span>
                             </div>
@@ -51,45 +60,45 @@
                         else
                         {
                             <div class="mb-3">
-                                <label asp-for="LeaveTypeCode" class="form-label">Leave Type</label>
+                                <label asp-for="LeaveTypeCode" class="form-label">@Localizer.Get("Leave Type")</label>
                                 <select asp-for="LeaveTypeCode" asp-items="Model.LeaveTypeDropdown" class="form-select">
-                                    <option value="">-- Select Leave Type --</option>
+                                    <option value="">-- @Localizer.Get("Select Leave Type") --</option>
                                 </select>
                                 <span asp-validation-for="LeaveTypeCode" class="text-danger"></span>
                             </div>
 
                             <div class="form-check mb-3">
                                 <input asp-for="IsPaidLeave" class="form-check-input" />
-                                <label asp-for="IsPaidLeave" class="form-check-label">Paid Leave (uncheck = Un-Paid)</label>
+                                <label asp-for="IsPaidLeave" class="form-check-label">@Localizer.Get("Paid Leave (uncheck = Un-Paid)")</label>
                             </div>
                         }
 
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label asp-for="FromDate" class="form-label">From</label>
+                                <label asp-for="FromDate" class="form-label">@Localizer.Get("From")</label>
                                 <input asp-for="FromDate" type="date" class="form-control" />
                                 <span asp-validation-for="FromDate" class="text-danger"></span>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label asp-for="ToDate" class="form-label">To</label>
+                                <label asp-for="ToDate" class="form-label">@Localizer.Get("To")</label>
                                 <input asp-for="ToDate" type="date" class="form-control" />
                                 <span asp-validation-for="ToDate" class="text-danger"></span>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label asp-for="NoOfDays" class="form-label">No. of Days</label>
+                                <label asp-for="NoOfDays" class="form-label">@Localizer.Get("No. of Days")</label>
                                 <input asp-for="NoOfDays" type="number" step="0.5" min="0.5" class="form-control" />
                                 <span asp-validation-for="NoOfDays" class="text-danger"></span>
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="ApplicationBody" class="form-label">Application</label>
+                            <label asp-for="ApplicationBody" class="form-label">@Localizer.Get("Application")</label>
                             <textarea asp-for="ApplicationBody" rows="8" class="form-control"
                                       placeholder="Respected Sir/Madam,&#10;&#10;I request you to grant me leave ...&#10;&#10;Thank you."></textarea>
                             <span asp-validation-for="ApplicationBody" class="text-danger"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                        <button type="submit" class="btn btn-primary">@Localizer.Get("Submit Application")</button>
                     </form>
 
                 </div>
@@ -99,26 +108,26 @@
         @* ========================= MY HISTORY ========================= *@
         <div class="col-lg-7 mb-3">
             <div class="card shadow-sm">
-                <div class="card-header fw-bold">My Leave History (@Model.CurrentBatchName)</div>
+                <div class="card-header fw-bold">@Localizer.Get("My Leave History") (@Model.CurrentBatchName)</div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-sm table-bordered table-hover mb-0 align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Applied</th>
-                                    <th>@(Model.IsStudent ? "Subject" : "Type")</th>
-                                    <th>From</th>
-                                    <th>To</th>
-                                    <th>Days</th>
-                                    <th>Status</th>
-                                    <th>Remarks</th>
+                                    <th>@Localizer.Get("Applied")</th>
+                                    <th>@Localizer.Get(Model.IsStudent ? "Subject" : "Type")</th>
+                                    <th>@Localizer.Get("From")</th>
+                                    <th>@Localizer.Get("To")</th>
+                                    <th>@Localizer.Get("Days")</th>
+                                    <th>@Localizer.Get("Status")</th>
+                                    <th>@Localizer.Get("Remarks")</th>
                                     <th></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @if (!Model.MyLeaveHistory.Any())
                                 {
-                                    <tr><td colspan="8" class="text-center text-muted py-3">No leave applications yet.</td></tr>
+                                    <tr><td colspan="8" class="text-center text-muted py-3">@Localizer.Get("No leave applications yet.")</td></tr>
                                 }
                                 @foreach (var l in Model.MyLeaveHistory)
                                 {
@@ -132,19 +141,19 @@
                                             else
                                             {
                                                 @l.LeaveTypeName
-                                                <small class="text-muted">(@(l.IsPaidLeave ? "Paid" : "Un-Paid"))</small>
+                                                <small class="text-muted">(@Localizer.Get(l.IsPaidLeave ? "Paid Leave" : "Un-Paid Leave"))</small>
                                             }
                                         </td>
                                         <td>@l.FromDate.ToString("dd-MMM-yyyy")</td>
                                         <td>@l.ToDate.ToString("dd-MMM-yyyy")</td>
                                         <td>@l.NoOfDays.ToString("0.#")</td>
-                                        <td><span class="badge @StatusBadge(l.Status)">@l.Status</span></td>
+                                        <td><span class="badge @StatusBadge(l.Status)">@Localizer.Get(l.Status.ToString())</span></td>
                                         <td>@l.ApproverRemarks</td>
                                         <td>
                                             <button type="button" class="btn btn-sm btn-outline-secondary btn-view"
                                                     data-title="@(Model.IsStudent ? l.LeaveSubject : l.LeaveTypeName)"
                                                     data-body="@l.ApplicationBody">
-                                                View
+                                                @Localizer.Get("View")
                                             </button>
                                         </td>
                                     </tr>
@@ -162,36 +171,36 @@
     {
         <div class="card shadow-sm mb-4">
             <div class="card-header fw-bold">
-                Leave Requests @(Model.IsAdmin ? "(Students & Staff)" : "(My Class Students)")
-                <small class="text-muted ms-2">Pending / today's applications are shown first</small>
+                @Localizer.Get("Leave Requests") (@Localizer.Get(Model.IsAdmin ? "Students & Staff" : "My Class Students"))
+                <small class="text-muted ms-2">@Localizer.Get("Pending / today's applications are shown first")</small>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-sm table-bordered table-hover mb-0 align-middle">
                         <thead class="table-light">
                             <tr>
-                                <th>Applied</th>
-                                <th>Applicant</th>
-                                <th>Type</th>
-                                <th>Subject / Leave Type</th>
-                                <th>From</th>
-                                <th>To</th>
-                                <th>Days</th>
-                                <th>Status</th>
-                                <th style="width:150px">Action</th>
+                                <th>@Localizer.Get("Applied")</th>
+                                <th>@Localizer.Get("Applicant")</th>
+                                <th>@Localizer.Get("Type")</th>
+                                <th>@Localizer.Get("Subject / Leave Type")</th>
+                                <th>@Localizer.Get("From")</th>
+                                <th>@Localizer.Get("To")</th>
+                                <th>@Localizer.Get("Days")</th>
+                                <th>@Localizer.Get("Status")</th>
+                                <th style="width:150px">@Localizer.Get("Action")</th>
                             </tr>
                         </thead>
                         <tbody>
                             @if (!Model.PendingApprovals.Any())
                             {
-                                <tr><td colspan="9" class="text-center text-muted py-3">No leave requests.</td></tr>
+                                <tr><td colspan="9" class="text-center text-muted py-3">@Localizer.Get("No leave requests.")</td></tr>
                             }
                             @foreach (var a in Model.PendingApprovals)
                             {
                                 <tr class="@(a.IsTodayOrPending ? "row-priority" : "")">
                                     <td>@a.AppliedDate.ToString("dd-MMM-yyyy hh:mm tt")</td>
                                     <td>@a.ApplicantName</td>
-                                    <td>@a.ApplicantType</td>
+                                    <td>@Localizer.Get(a.ApplicantType)</td>
                                     <td>
                                         @if (a.ApplicantType.Equals("Student", StringComparison.OrdinalIgnoreCase))
                                         {
@@ -200,18 +209,18 @@
                                         else
                                         {
                                             @a.LeaveTypeName
-                                            <small class="text-muted">(@(a.IsPaidLeave ? "Paid" : "Un-Paid"))</small>
+                                            <small class="text-muted">(@Localizer.Get(a.IsPaidLeave ? "Paid Leave" : "Un-Paid Leave"))</small>
                                         }
                                     </td>
                                     <td>@a.FromDate.ToString("dd-MMM-yyyy")</td>
                                     <td>@a.ToDate.ToString("dd-MMM-yyyy")</td>
                                     <td>@a.NoOfDays.ToString("0.#")</td>
-                                    <td><span class="badge @StatusBadge(a.Status)">@a.Status</span></td>
+                                    <td><span class="badge @StatusBadge(a.Status)">@Localizer.Get(a.Status.ToString())</span></td>
                                     <td>
                                         <button type="button" class="btn btn-sm btn-outline-secondary btn-view"
                                                 data-title="@a.ApplicantName - @(a.LeaveSubject ?? a.LeaveTypeName)"
                                                 data-body="@a.ApplicationBody">
-                                            View
+                                            @Localizer.Get("View")
                                         </button>
                                         @if (a.Status == LeaveStatus.Pending)
                                         {
@@ -219,7 +228,7 @@
                                                     data-id="@a.LeaveId"
                                                     data-title="@a.ApplicantName - @(a.LeaveSubject ?? a.LeaveTypeName)"
                                                     data-body="@a.ApplicationBody">
-                                                Action
+                                                @Localizer.Get("Action")
                                             </button>
                                         }
                                     </td>
@@ -258,13 +267,13 @@
             </div>
             <div class="modal-body">
                 <div id="actionBody" class="leave-body border rounded p-2 mb-3 bg-light"></div>
-                <label class="form-label">Remarks <small class="text-muted">(required for reject)</small></label>
+                <label class="form-label">@Localizer.Get("Remarks") <small class="text-muted">(@Localizer.Get("required for reject"))</small></label>
                 <textarea name="remarks" id="actionRemarks" rows="3" class="form-control" maxlength="500"></textarea>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" name="isApproved" value="false" class="btn btn-danger" id="btnReject">Reject</button>
-                <button type="submit" name="isApproved" value="true" class="btn btn-success">Approve</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer.Get("Close")</button>
+                <button type="submit" name="isApproved" value="false" class="btn btn-danger" id="btnReject">@Localizer.Get("Reject")</button>
+                <button type="submit" name="isApproved" value="true" class="btn btn-success">@Localizer.Get("Approve")</button>
             </div>
         </form>
     </div>
@@ -306,7 +315,7 @@
             $('#btnReject').on('click', function (e) {
                 if (!$('#actionRemarks').val().trim()) {
                     e.preventDefault();
-                    ShowWarning('Please enter remarks for rejecting the leave.');
+                    ShowWarning('@Localizer.Get("Please enter remarks for rejecting the leave.")');
                 }
             });
         });

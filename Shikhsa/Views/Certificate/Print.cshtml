@@ -1,13 +1,13 @@
 ﻿@model Shikhsa.Models.Certificates
 @{
-    ViewData["Title"] = "Print Certificate";
+    ViewData["Title"] = Localizer.Get("Print Certificate");
     string type = ViewBag.Type as string ?? "tc";
     ViewData["Preview"] = false;
 }
 
 <div class="print-toolbar no-print">
-    <a asp-action="Create" asp-route-type="@type">&larr; Back to Builder</a>
-    <button onclick="window.print()">🖨️ Print Certificate</button>
+    <a asp-action="Create" asp-route-type="@type">&larr; @Localizer.Get("Back to Builder")</a>
+    <button onclick="window.print()">🖨️ @Localizer.Get("Print Certificate")</button>
 </div>
 
 <div class="certificate-sheet" id="printSheet">

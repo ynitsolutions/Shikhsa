@@ -1,12 +1,12 @@
 ﻿@{
     var template = ViewBag.Template as Shikhsa.Models.Certificate.CertificateTemplate;
     var manualFields = ViewBag.ManualFields as List<Shikhsa.Models.Notification.NotificationPlaceholder> ?? new();
-    ViewData["Title"] = "Generate Certificate";
+    ViewData["Title"] = Localizer.Get("Generate Certificate");
 }
 
 <div class="de-page">
     <div class="de-header">
-        Generate: @template?.TemplateName
+        @Localizer.Get("Generate"): @template?.TemplateName
         <span class="de-badge">@template?.CertificateType?.TypeName</span>
     </div>
 
@@ -15,20 +15,18 @@
         <input type="hidden" name="templateId" value="@template?.CertificateTemplateId" />
 
         <div class="de-field">
-            <label>Student</label>
+            <label>@Localizer.Get("Student")</label>
             @* TODO: replace this number input with a real Student picker/dropdown
                (e.g. searchable select bound to your Students table) once wired up. *@
-            <input type="number" name="subjectId" placeholder="Student ID" value="@ViewBag.StudentId" />
+            <input type="number" name="subjectId" placeholder="@Localizer.Get("Student ID")" value="@ViewBag.StudentId" />
         </div>
 
-        <h4 class="de-section-title">Fill in the details for this certificate</h4>
+        <h4 class="de-section-title">@Localizer.Get("Fill in the details for this certificate")</h4>
 
         @if (!manualFields.Any())
         {
             <p style="color:#6b7280;font-size:13px;">
-                No manual-entry fields found in this template. of "Certificate" category
-placeholders (Total Working Days, Total Present Days, Reason for Leaving, etc.)
-Use it in the template body so that you can add input here.
+                @Localizer.Get("NoManualFieldsMsg")
             </p>
         }
 
@@ -37,7 +35,7 @@ Use it in the template body so that you can add input here.
             {
                 string token = $"{field.NotificationCategory.CategoryName}.{field.PlaceholderCode}";
                 <div class="de-field">
-                    <label>@field.DisplayName</label>
+                    <label>@Localizer.Get(field.DisplayName)</label>
 
                     @if (field.PlaceholderCode.Contains("Day", StringComparison.OrdinalIgnoreCase))
                     {
@@ -47,25 +45,25 @@ Use it in the template body so that you can add input here.
                              && field.PlaceholderCode.Contains("Leav", StringComparison.OrdinalIgnoreCase))
                     {
                         <select name="manualValues[@token]">
-                            <option value="">--Select Reason--</option>
-                            <option value="Transfer of Parent/Guardian">Transfer of Parent/Guardian</option>
-                            <option value="Completion of Course">Completion of Course</option>
-                            <option value="Shifting to another City">Shifting to another City</option>
-                            <option value="Ward's / Parent's Request">Ward's / Parent's Request</option>
-                            <option value="Discontinuation of Studies">Discontinuation of Studies</option>
-                            <option value="Admission to Another School">Admission to Another School</option>
-                            <option value="Personal Reason">Personal Reason</option>
-                            <option value="Other">Other</option>
+                            <option value="">@Localizer.Get("--Select Reason--")</option>
+                            <option value="Transfer of Parent/Guardian">@Localizer.Get("Transfer of Parent/Guardian")</option>
+                            <option value="Completion of Course">@Localizer.Get("Completion of Course")</option>
+                            <option value="Shifting to another City">@Localizer.Get("Shifting to another City")</option>
+                            <option value="Ward's / Parent's Request">@Localizer.Get("Ward's / Parent's Request")</option>
+                            <option value="Discontinuation of Studies">@Localizer.Get("Discontinuation of Studies")</option>
+                            <option value="Admission to Another School">@Localizer.Get("Admission to Another School")</option>
+                            <option value="Personal Reason">@Localizer.Get("Personal Reason")</option>
+                            <option value="Other">@Localizer.Get("Other")</option>
                         </select>
                     }
                     else if (field.PlaceholderCode.Contains("Conduct", StringComparison.OrdinalIgnoreCase))
                     {
                         <select name="manualValues[@token]">
-                            <option value="">--Select--</option>
-                            <option value="Excellent">Excellent</option>
-                            <option value="Very Good">Very Good</option>
-                            <option value="Good">Good</option>
-                            <option value="Satisfactory">Satisfactory</option>
+                            <option value="">@Localizer.Get("Select")</option>
+                            <option value="Excellent">@Localizer.Get("Excellent")</option>
+                            <option value="Very Good">@Localizer.Get("Very Good")</option>
+                            <option value="Good">@Localizer.Get("Good")</option>
+                            <option value="Satisfactory">@Localizer.Get("Satisfactory")</option>
                         </select>
                     }
                     else if (field.PlaceholderCode.Contains("Remark", StringComparison.OrdinalIgnoreCase))
@@ -81,7 +79,7 @@ Use it in the template body so that you can add input here.
         </div>
 
         <div class="de-actions">
-            <button type="submit" class="btn btn--primary">Generate &amp; Print</button>
+            <button type="submit" class="btn btn--primary">@Localizer.Get("Generate & Print")</button>
         </div>
     </form>
 </div>

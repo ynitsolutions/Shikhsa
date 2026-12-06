@@ -2,7 +2,7 @@
 @model StudentReportPageVM
 
 @{
-    ViewData["Title"] = "Student Promotion List";
+    ViewData["Title"] = @Localizer.Get("Student Promotion")+ @Localizer.Get("List");
 }
 
 <div class="container-fluid">
@@ -173,7 +173,7 @@
                 ids.push($(this).val());
             });
             if (ids.length == 0) {
-                alert("@Localizer.Get("Select student first")");
+                ShowWarning("Select student first");
                 return;
             }
             $("#StudentIds").val(ids.join(','));

@@ -1,11 +1,11 @@
 ﻿@model Shikhsa.Models.Certificate.GeneratedCertificate
 @{
-    ViewData["Title"] = "Print Certificate";
+    ViewData["Title"] = Localizer.Get("Print Certificate");
 }
 
 <div class="print-toolbar no-print">
-    <a asp-controller="CertificateTemplate" asp-action="CertificateTemplate">&larr; Back to Templates</a>
-    <button onclick="window.print()">🖨️ Print Certificate</button>
+    <a asp-controller="CertificateTemplate" asp-action="CertificateTemplate">&larr; @Localizer.Get("Back to Templates")</a>
+    <button onclick="window.print()">🖨️ @Localizer.Get("Print Certificate")</button>
 </div>
 
 <div class="certificate-sheet">
