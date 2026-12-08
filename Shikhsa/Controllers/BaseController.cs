@@ -47,55 +47,7 @@ namespace Shikhsa.Controllers
         {
             TempData["Info"] = message;
         }
-        //  public override async Task OnActionExecutionAsync(
-        //ActionExecutingContext context,
-        //ActionExecutionDelegate next)
-        //  {
-        //      var skipPermission =
-        // context.ActionDescriptor.EndpointMetadata
-        // .OfType<SkipPermissionAttribute>()
-        // .Any();
-
-        //      if (skipPermission)
-        //      {
-        //          await next();
-        //          return;
-        //      }
-        //      if (User.Identity == null ||
-        //          !User.Identity.IsAuthenticated)
-        //      {
-        //          await next();
-        //          return;
-        //      }
-
-        //      var userId = _userManager.GetUserId(User);
-
-        //      var controller =
-        //          context.RouteData.Values["controller"]?.ToString();
-
-        //      var action =
-        //          context.RouteData.Values["action"]?.ToString();
-
-
-        //      bool hasPermission =
-        //          await _permissionService.HasPermission(
-        //              userId!,
-        //              controller!,
-        //              action!);
-
-        //      if (!hasPermission)
-        //      {
-        //          context.Result =
-        //              new RedirectToActionResult(
-        //                  "AccessDenied",
-        //                  "Account",
-        //                  null);
-
-        //          return;
-        //      }
-
-        //      await next();
-        //  }
+       
         public override async Task OnActionExecutionAsync(ActionExecutingContext context,ActionExecutionDelegate next)
         {
             if (!User.Identity?.IsAuthenticated ?? true)
@@ -246,22 +198,7 @@ namespace Shikhsa.Controllers
             
             return HttpContext?.Session?.GetCurrentUser();
         }
-        //[HttpGet]
-        //public async Task<IActionResult> GetTeacherFilter(
-        //   int batchId = 0,
-        //   long staffId = 0,
-        //   int classId = 0,
-        //   int sectionId = 0)
-        //{
-        //    var result = await _lookup.GetTeacherFilterAsync(
-        //        User,
-        //        batchId,
-        //        staffId,
-        //        classId,
-        //        sectionId);
-
-        //    return Json(result);
-        //}
+       
     }
 
 

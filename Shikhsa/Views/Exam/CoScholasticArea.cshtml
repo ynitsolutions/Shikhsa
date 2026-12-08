@@ -25,7 +25,7 @@
                 <div class="row g-3 align-items-end">
 
                     <div class="col-12 col-md-5">
-                        <label asp-for="CoScholasticArea.CoScholasticId" class="form-label"></label>
+                        <label class="form-label"> @Localizer.Get("CoScholastic")</label>
                         <select asp-for="CoScholasticArea.CoScholasticId"
                                 asp-items="Model.CoScholasticList"
                                 class="form-control form-control-sm select2 required">
@@ -47,10 +47,24 @@
                     </div>
 
                     <div class="col-12 col-md-2">
-                        <button type="submit" class="btn btn-success w-100 btn-sm d-flex align-items-center justify-content-center gap-1">
-                            <i class="fa fa-save"></i>
-                            @(Model.CoScholasticArea.CoScholasticAreaId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
-                        </button>
+                        @if (Model.CoScholasticArea.CoScholasticAreaId == 0)
+                        {
+                            <permission controller="Exam" action="CoScholasticArea" type="create">
+                            <button type="submit" class="btn btn-success w-100 btn-sm d-flex align-items-center justify-content-center gap-1">
+                                <i class="fa fa-save"></i>
+                                @(Model.CoScholasticArea.CoScholasticAreaId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                            </button>
+                            </permission>
+                        }
+                        else
+                        {
+                            <permission controller="Exam" action="CoScholasticArea" type="edit">
+                            <button type="submit" class="btn btn-success w-100 btn-sm d-flex align-items-center justify-content-center gap-1">
+                                <i class="fa fa-save"></i>
+                                @(Model.CoScholasticArea.CoScholasticAreaId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                            </button>
+                            </permission>
+                        }
                     </div>
 
                 </div>
@@ -70,7 +84,7 @@
 
         <div class="card-body">
 
-            <form method="get">
+            <form method="get" asp-action="CoScholasticArea" asp-route-id="">
 
                 <div class="row g-3 align-items-end">
 
@@ -140,7 +154,7 @@
                                     </td>
                                     <td>
                                         <div class="d-flex flex-wrap gap-1">
-                                             <permission controller="Exam" action="CoScholasticArea" type="delete">
+                                             <permission controller="Exam" action="CoScholasticArea" type="edit">
                                                 <a asp-action="CoScholasticArea"
                                                    asp-route-id="@item.CoScholasticAreaId"
                                                    asp-route-searchClassId="@Model.SearchClassId"
@@ -167,12 +181,7 @@
                                 sr++;
                             }
                         }
-                        else
-                        {
-                            <tr>
-                                <td colspan="5" class="text-center">@Localizer.Get("No Record Found")</td>
-                            </tr>
-                        }
+                        
                     </tbody>
                 </table>
             </div>

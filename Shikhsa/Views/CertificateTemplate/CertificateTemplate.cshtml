@@ -31,18 +31,22 @@
             <div class="d-flex flex-wrap gap-2 mb-3">
                 @foreach (var t in types)
                 {
-                    <a asp-action="SaveCertificateTemplate" asp-route-typeId="@t.CertificateTypeId"
-                       class="btn btn-outline-primary btn-sm">
-                        + @t.TypeName
-                    </a>
+                    <permission controller="CertificateTemplate" action="CertificateTemplate" type="create">
+                        <a asp-action="SaveCertificateTemplate" asp-route-typeId="@t.CertificateTypeId"
+                           class="btn btn-outline-primary btn-sm">
+                            + @t.TypeName
+                        </a>
+                    </permission>
                 }
                 @if (!types.Any())
                 {
                     <span class="small text-muted">
                         @Localizer.Get("Create a Certificate Type first:")
-                        <a asp-controller="CertificateType" asp-action="SaveCertificateType">
-                            @Localizer.Get("New Certificate Type")
-                        </a>
+                        <permission controller="CertificateTemplate" action="CertificateType" type="create">
+                            <a asp-controller="CertificateType" asp-action="SaveCertificateType">
+                                @Localizer.Get("New Certificate Type")
+                            </a>
+                        </permission>
                     </span>
                 }
             </div>
@@ -78,11 +82,13 @@
                                         <span class="text-muted">(@t.CertificateType?.AppliesTo)</span>
                                     </td>
                                     <td class="text-nowrap">
-                                        <a asp-action="SaveCertificateTemplate"
-                                           asp-route-id="@t.CertificateTemplateId"
-                                           class="btn btn-warning btn-sm">
-                                            @Localizer.Get("Edit")
-                                        </a>
+                                        <permission controller="CertificateTemplate" action="CertificateTemplate" type="edit">
+                                            <a asp-action="SaveCertificateTemplate"
+                                               asp-route-id="@t.CertificateTemplateId"
+                                               class="btn btn-warning btn-sm">
+                                                @Localizer.Get("Edit")
+                                            </a>
+                                        </permission>
 
                                         <a asp-controller="CertificateGenerate"
                                            asp-action="DataEntry"
@@ -91,11 +97,13 @@
                                             @Localizer.Get("Generate")
                                         </a>
 
-                                        <button type="button"
-                                                class="btn btn-danger btn-sm delete-btn"
-                                                data-id="@t.CertificateTemplateId">
-                                            @Localizer.Get("Delete")
-                                        </button>
+                                        <permission controller="CertificateTemplate" action="CertificateTemplate" type="delete">
+                                            <button type="button"
+                                                    class="btn btn-danger btn-sm delete-btn"
+                                                    data-id="@t.CertificateTemplateId">
+                                                @Localizer.Get("Delete")
+                                            </button>
+                                        </permission>
                                     </td>
                                 </tr>
                             }

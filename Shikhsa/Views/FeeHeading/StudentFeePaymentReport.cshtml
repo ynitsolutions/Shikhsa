@@ -189,12 +189,12 @@
                     <i class="fa fa-search"></i> @Localizer.Get("Apply Filter")
                 </button>
 
-                <a href="@Url.Action("ExportFeePaymentReportPdf")?batchId=@Model.SelectedBatchId&classId=@Model.SelectedClassId&sectionId=@Model.SelectedSectionId&studentId=@Model.SelectedStudentId"
+                <a href="@Url.Action("ExportStudentFeePaymentReportPdf")?batchId=@Model.SelectedBatchId&classId=@Model.SelectedClassId&sectionId=@Model.SelectedSectionId&studentId=@Model.SelectedStudentId"
                    class="btn btn-outline-danger btn-sm" target="_blank">
                     <i class="fa fa-file-pdf-o"></i> Export PDF
                 </a>
 
-                <a href="@Url.Action("ExportFeePaymentReportExcel")?batchId=@Model.SelectedBatchId&classId=@Model.SelectedClassId&sectionId=@Model.SelectedSectionId&studentId=@Model.SelectedStudentId"
+                <a href="@Url.Action("ExportStudentFeePaymentReportExcel")?batchId=@Model.SelectedBatchId&classId=@Model.SelectedClassId&sectionId=@Model.SelectedSectionId&studentId=@Model.SelectedStudentId"
                    class="btn btn-outline-success btn-sm">
                     <i class="fa fa-file-excel-o"></i> @Localizer.Get("Export Excel")
                 </a>

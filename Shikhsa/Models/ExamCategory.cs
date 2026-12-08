@@ -40,7 +40,7 @@ namespace Shikhsa.Models
         public string? ClassName { get; set; }
         //
         [ForeignKey(nameof(CoScholasticId))]
-        public virtual CoScholastic CoScholastic { get; set; }
+        public virtual CoScholastic? CoScholastic { get; set; }
     }
     public class CoScholastic : BaseEntity
     {

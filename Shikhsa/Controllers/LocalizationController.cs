@@ -379,7 +379,7 @@ namespace Shikhsa.Controllers
 
             SuccessMessage("Languages Saved Successfully");
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Languages");
         }
       
         public async Task<IActionResult> Inactive(int id)

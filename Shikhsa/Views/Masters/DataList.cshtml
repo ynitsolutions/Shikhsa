@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<Shikhsa.Models.DataList>
 
 @{
-    ViewData["Title"] = "Data List";
+    ViewData["Title"] = @Localizer.Get("Data List");
 }
 
 <div class="container-fluid">
@@ -61,7 +61,7 @@
                                                             <i class="fa fa-pencil"></i> @Localizer.Get("Edit")
                                                         </a>
                                                     </permission>
-                                                    <permission controller="Masters" action="DataList" type="Edit">
+                                                    <permission controller="Masters" action="DataList" type="delete">
                                                         <a asp-action="DeleteDataList" asp-route-id="@item.DataListId" class="btn btn-info btn-sm">
                                                             @(item.IsActive ? Localizer.Get("InActive") : Localizer.Get("Active"))
                                                         </a>

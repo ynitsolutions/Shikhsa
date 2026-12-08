@@ -41,12 +41,14 @@
                    value="true" @(Model[i].CanDelete ? "checked" : null) />
         </td>
         <td class="text-center">
-            <button type="button"
-                    class="btn btn-sm btn-link text-danger p-0 ms-2"
-                    title="@Localizer.Get("Remove this permission item")"
-                    onclick="deleteChild(@Model[i].MenuId)">
-                <i class="ti ti-trash"></i>
-            </button>
+            <permission controller="Masters" action="SubMenus" type="delete">
+                <button type="button"
+                        class="btn btn-sm btn-link text-danger p-0 ms-2"
+                        title="@Localizer.Get("Remove this permission item")"
+                        onclick="deleteChild(@Model[i].MenuId)">
+                    <i class="ti ti-trash"></i>
+                </button>
+            </permission>
         </td>
     </tr>
 }

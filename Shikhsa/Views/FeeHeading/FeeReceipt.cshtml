@@ -1240,11 +1240,13 @@
 
                             <div class="col-md-6 text-end">
 
-                                <button type="submit" class="btn btn-success btn-sm px-4" id="saveReceiptBtn">
-
-                                    💾 @Localizer.Get("Save Receipt")
-
-                                </button>
+                                <permission controller="FeeHeading" action="FeeReceipt" type="create">
+                                    <button type="submit" class="btn btn-success btn-sm px-4" id="saveReceiptBtn">
+    
+                                        💾 @Localizer.Get("Save Receipt")
+    
+                                    </button>
+                                </permission>
 
                             </div>
 

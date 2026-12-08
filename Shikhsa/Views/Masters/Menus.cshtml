@@ -61,12 +61,23 @@
 
                         <!-- Buttons -->
                         <div class="mt-3 d-flex flex-wrap gap-2">
-                            <permission controller="Masters" action="Menus" type="create">
-                                <button type="submit" class="btn btn-success">
-                                    @Localizer.Get("Save Menu")
-                                </button>
-                            </permission>
-                            <button type="reset" class="btn btn-secondary">@Localizer.Get("Reset")</button>
+                            @if (Model.Id == 0)
+                            {
+                                <permission controller="Masters" action="Menus" type="create">
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <i class="fa fa-save"></i>@Localizer.Get("Save")
+                                    </button>
+                                </permission>
+                            }
+                            else
+                            {
+                                <permission controller="Masters" action="Menus" type="edit">
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <i class="fa fa-save"></i>@Localizer.Get("Save")
+                                    </button>
+                                </permission>
+                            }
+                            <button type="reset" class="btn btn-secondary btn-sm">@Localizer.Get("Reset")</button>
                         </div>
                     </form>
                 </div>

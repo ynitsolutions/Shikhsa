@@ -1,13 +1,13 @@
 ﻿@using Shikhsa.ViewModels
 @model RolePermissionVM
 @{
-    ViewData["Title"] = "Role Permission Management";
+    ViewData["Title"] = @Localizer.Get("Role Permission Management");
 }
 
 <div class="container-fluid">
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-white">
-            <h5 class="mb-0">@Localizer.Get("Assign") @Localizer.Get("Permissions")</h5>
+            <h5 class="mb-0">@Localizer.Get("Assign Permissions")</h5>
         </div>
         <div class="card-body">
             <form asp-action="SaveRoleMenuPermission" method="post">
@@ -60,8 +60,8 @@
                     </div>
 
                     <!-- ADD CHILD BUTTON -->
-                    <div class="col-12 col-md-6 col-lg-4 d-flex align-items-end">
-                        <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#menuModal">
+                    <div class="col-12 col-md-6 col-lg-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#menuModal">
                             <i class="ti ti-plus"></i> @Localizer.Get("Add Child")
                         </button>
                     </div>
@@ -107,11 +107,11 @@
                 <!-- BUTTONS (responsive) -->
                 <div class="mt-3 d-flex flex-wrap gap-2">
                     <permission controller="Masters" action="RoleMenuPermission" type="create">
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-success btn-sm">
                             <i class="ti ti-device-floppy"></i> @Localizer.Get("Save Permissions")
                         </button>
                     </permission>
-                    <button type="reset" class="btn btn-secondary">
+                    <button type="reset" class="btn btn-secondary btn-sm">
                         <i class="ti ti-refresh"></i> @Localizer.Get("Reset")
                     </button>
                 </div>
@@ -248,7 +248,7 @@
         $("#btnSaveChild").click(function() {
             let parentId = $("#TabId").val() || $("#SubMenuId").val() || $("#MenuId").val();
             if (!parentId) {
-                alert("@Localizer.Get("Please select Parent.")");
+                ShowWarning("@Localizer.Get("Please select Parent.")");
                 return;
             }
             $.post('@Url.Action("AddChildMenu")', {
@@ -258,7 +258,7 @@
                 actionName: $("#ActionName").val()
             }, function(res) {
                 if (!res.success) {
-                    alert(res.message);
+                    ShowError(res.message);
                     return;
                 }
                 $("#menuModal").modal("hide");
@@ -284,12 +284,12 @@
                 else if ($("#SubMenuId").val()) loadPermission($("#SubMenuId").val());
             });
         }*@
-        function deleteChild(id) {
+        @*function deleteChild(id) {
             if (!confirm("Delete ?")) return;
 
             $.post('@Url.Action("DeleteChildMenu")', { id: id }, function (res) {
                 if (!res.success) {
-                    alert(res.message);
+                        ShowError(res.message);
                     return;
                 }
 
@@ -300,9 +300,31 @@
                 else if (subMenuId) loadChildren(subMenuId, "#TabId", "Select Tab");
                 else loadChildren($("#MenuId").val(), "#SubMenuId", "Select Sub Menu");
             }).fail(function (xhr) {
-                alert("Delete failed: " + xhr.status);
+                    ShowError("Delete failed: " + xhr.status);
             });
-        }
+        }*@
+            function deleteChild(id) {
+                ShowConfirm("Delete this item?", function () {
+
+                    $.post('@Url.Action("DeleteChildMenu")', { id: id }, function (res) {
+                        if (!res.success) {
+                            ShowError(res.message);   // pehle ShowSuccess tha, wo galat tha
+                            return;
+                        }
+
+                        const tabId = $("#TabId").val();
+                        const subMenuId = $("#SubMenuId").val();
+
+                        if (tabId) loadPermission(tabId);
+                        else if (subMenuId) loadChildren(subMenuId, "#TabId", "Select Tab");
+                        else loadChildren($("#MenuId").val(), "#SubMenuId", "Select Sub Menu");
+
+                    }).fail(function (xhr) {
+                        ShowError("Delete failed: " + xhr.status);
+                    });
+
+                });
+            }
         function resetAll() {
             $("#permissionBody").html("");
             $("#UserId").html('<option value="">@Localizer.Get("Role Level") (@Localizer.Get("All Staff"))</option>');

@@ -38,9 +38,11 @@
                         <td>@item.BatchName</td>
                         <td>
                             <div class="d-flex flex-wrap gap-1">
-                                <button type="button" class="btn btn-info btn-sm btnStatus" data-studentid="@item.ApplicationNo" title="@Localizer.Get("Promote")">
-                                    <i class="ti ti-reload"></i>
-                                </button>
+                                <permission controller="Students" action="StudentPromotions" type="edit">
+                                    <button type="button" class="btn btn-info btn-sm btnStatus" data-studentid="@item.ApplicationNo" title="@Localizer.Get("Promote")">
+                                        <i class="ti ti-reload"></i>
+                                    </button>
+                                </permission>
                             </div>
                         </td>
                     </tr>
@@ -106,7 +108,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer.Get("Close")</button>
-                <button type="button" class="btn btn-success" id="btnSaveStatus">@Localizer.Get("Save")</button>
+                <permission controller="Students" action="StudentPromotions" type="edit">
+                    <button type="button" class="btn btn-success" id="btnSaveStatus">@Localizer.Get("Save")</button>
+                </permission>
             </div>
         </div>
     </div>

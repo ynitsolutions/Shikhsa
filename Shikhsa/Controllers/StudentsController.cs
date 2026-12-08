@@ -1521,10 +1521,105 @@ namespace Shikhsa.Controllers
         }
 
         #endregion
-        #region Promotion
-        public async Task<IActionResult> StudentPromotions()
+        #region Promotion old
+        //[HttpGet]
+        //public async Task<IActionResult> StudentPromotions()
+        //{
+        //    ViewBag.BatchList = _context.Batches.Where(x => (x.ActiveForAdmission || x.ActiveForRegistration) && x.IsActive == true).ToList();
+        //    ViewBag.CategoryList = GetDataListItems("Category");
+        //    ViewBag.ReligionList = GetDataListItems("Religion");
+        //    ViewBag.BoardList = GetDataListItems("Board");
+        //    ViewBag.ClassList = GetDataListItems("Class");
+        //    ViewBag.GenderList = GetDataListItems("Gender");
+        //    ViewBag.StatusList = GetDataListItems("Status");
+        //    ViewBag.SectionList = GetDataListItems("Section");
+        //    var model = new StudentReportPageVM();
+
+        //    model.Filter = new StudentListFilterVM();
+
+        //    model.Filter.SelectedColumns =
+        //    [
+        //        "ApplicationNo","StudentName","FatherName", "MotherName","Class","Section","Batch"
+        //    ];
+        //    model.Students = await _repo.GetAdmittedStudentsList(model.Filter);
+
+        //    return View(model);
+        //}
+        //[HttpPost]
+        //public async Task<IActionResult> StudentPromotions(StudentReportPageVM model)
+        //{
+        //    model.Students = await _repo.GetAdmittedStudentsList(model.Filter);
+        //    using var transaction = await _context.Database.BeginTransactionAsync();
+
+        //    try
+        //    {
+        //        var currentUser = HttpContext.Session.GetCurrentUser();
+        //        string userName = currentUser?.UserName ?? User.Identity?.Name ?? "";
+
+        //        var ids = model.Students.StudentIds
+        //                       .Split(',', StringSplitOptions.RemoveEmptyEntries)
+        //                      // .Select(long.Parse)
+        //                       .ToList();
+
+        //        var students = await _context.Tbl_Students
+        //                                     .Where(x => ids.Contains(x.ApplicationNo))
+        //                                     .ToListAsync();
+
+        //        if (!students.Any())
+        //        {
+        //            return Json(new
+        //            {
+        //                success = false,
+        //                message = "No students found."
+        //            });
+        //        }
+
+        //        foreach (var student in students)
+        //        {
+        //            if (model.Students.ClassId.HasValue)
+        //                student.AdmitClassId = model.ClassId.Value;
+
+        //            if (model.SectionId.HasValue)
+        //                student.AdmitSectionId = model.SectionId.Value;
+
+        //            if (model.BatchId.HasValue)
+        //                student.AdmitBatchId = model.BatchId.Value;
+
+        //            student.UpdatedBy = userName;
+        //            student.UpdatedDate = DateTime.Now;
+        //        }
+
+        //        await _context.SaveChangesAsync();
+        //        await transaction.CommitAsync();
+
+        //        return Json(new
+        //        {
+        //            success = true,
+        //            message = "Class, Section and Batch updated successfully."
+        //        });
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        await transaction.RollbackAsync();
+
+        //        return Json(new
+        //        {
+        //            success = false,
+        //            message = ex.Message
+        //        });
+        //    }
+        //}
+        #endregion Promotion
+        #region Promotion new
+       
+
+        private void LoadPromotionViewBags()
         {
-            ViewBag.BatchList = _context.Batches.Where(x => (x.ActiveForAdmission || x.ActiveForRegistration) && x.IsActive == true).ToList();
+            ViewBag.BatchList = _context.Batches
+                .Where(x => (x.ActiveForAdmission || x.ActiveForRegistration)
+                            && x.IsActive == true)
+                .ToList();
+
             ViewBag.CategoryList = GetDataListItems("Category");
             ViewBag.ReligionList = GetDataListItems("Religion");
             ViewBag.BoardList = GetDataListItems("Board");
@@ -1532,21 +1627,76 @@ namespace Shikhsa.Controllers
             ViewBag.GenderList = GetDataListItems("Gender");
             ViewBag.StatusList = GetDataListItems("Status");
             ViewBag.SectionList = GetDataListItems("Section");
-            var model = new StudentReportPageVM();
+        }
 
-            model.Filter = new StudentListFilterVM();
+        [HttpGet]
+        public async Task<IActionResult> StudentPromotions()
+        {
+            LoadPromotionViewBags();
 
-            model.Filter.SelectedColumns =
-            [
-                "ApplicationNo","StudentName","FatherName", "MotherName","Class","Section","Batch"
-            ];
+            var model = new StudentReportPageVM
+            {
+                Filter = new StudentListFilterVM
+                {
+                    SelectedColumns =
+                    [
+                        "ApplicationNo",
+                "StudentName",
+                "FatherName",
+                "MotherName",
+                "Class",
+                "Section",
+                "Batch"
+                    ]
+                }
+            };
+
+            model.Students = await _repo.GetAdmittedStudentsList(model.Filter);
+
+            return View(model);
+        }
+
+        // Search Records
+        [HttpPost]
+        public async Task<IActionResult> StudentPromotions(StudentReportPageVM model)
+        {
+            LoadPromotionViewBags();
+
+            model.Filter ??= new StudentListFilterVM();
+
+            model.Filter.SelectedColumns ??= new List<string>
+    {
+        "ApplicationNo",
+        "StudentName",
+        "FatherName",
+        "MotherName",
+        "Class",
+        "Section",
+        "Batch"
+    };
+
             model.Students = await _repo.GetAdmittedStudentsList(model.Filter);
 
             return View(model);
         }
         [HttpPost]
-        public async Task<IActionResult> StudentPromotions(StudentStatusUpdateVM model)
+        public async Task<IActionResult> SaveStudentPromotions(StudentStatusUpdateVM model)
         {
+            if (string.IsNullOrWhiteSpace(model.StudentIds))
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Please select students."
+                });
+            }
+
+            var ids = model.StudentIds
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(x => x.Trim())
+                .Distinct()
+                .ToList();
+
             using var transaction = await _context.Database.BeginTransactionAsync();
 
             try
@@ -1554,14 +1704,9 @@ namespace Shikhsa.Controllers
                 var currentUser = HttpContext.Session.GetCurrentUser();
                 string userName = currentUser?.UserName ?? User.Identity?.Name ?? "";
 
-                var ids = model.StudentIds
-                               .Split(',', StringSplitOptions.RemoveEmptyEntries)
-                              // .Select(long.Parse)
-                               .ToList();
-
                 var students = await _context.Tbl_Students
-                                             .Where(x => ids.Contains(x.ApplicationNo))
-                                             .ToListAsync();
+                    .Where(x => ids.Contains(x.ApplicationNo))
+                    .ToListAsync();
 
                 if (!students.Any())
                 {
@@ -1607,7 +1752,9 @@ namespace Shikhsa.Controllers
                 });
             }
         }
-        #endregion Promotion
+
+        
+#endregion
         #region profile
         // GET: /Students/Profile/101
         [HttpGet]

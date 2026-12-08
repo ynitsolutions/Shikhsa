@@ -8,10 +8,12 @@
                 <i class="ti ti-files"></i>
                 @Localizer.Get("Documents")
             </h5>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddDocument">
-                <i class="ti ti-plus"></i>
-                @Localizer.Get("Add Document")
-            </button>
+            <permission controller="Staff" action="Staffs" type="create">
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddDocument">
+                    <i class="ti ti-plus"></i>
+                    @Localizer.Get("Add Document")
+                </button>
+            </permission>
         </div>
     </div>
 
@@ -92,9 +94,11 @@
             </div>
 
             <div class="modal-footer d-flex flex-wrap gap-2">
-                <button type="button" class="btn btn-success" id="btnDocumentSave">
-                    <i class="ti ti-device-floppy"></i> @Localizer.Get("Save")
-                </button>
+                <permission controller="Staff" action="Staffs" type="edit">
+                    <button type="button" class="btn btn-success" id="btnDocumentSave">
+                        <i class="ti ti-device-floppy"></i> @Localizer.Get("Save")
+                    </button>
+                </permission>
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     @Localizer.Get("Close")
                 </button>

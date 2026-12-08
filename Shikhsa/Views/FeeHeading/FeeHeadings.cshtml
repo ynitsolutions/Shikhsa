@@ -796,16 +796,36 @@
 
                 <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 form-actions">
 
-                    <button type="submit"
-                            class="btn btn-success btn-sm order-2 order-sm-1">
-
-                        <i class="fa fa-save"></i>
-
-                        @(Model.Form.FeeHeadingId == 0
-                            ? Localizer.Get("Save")
-                            : Localizer.Get("Update"))
-
-                    </button>
+                    @if (Model.Form.FeeHeadingId == 0)
+                    {
+                        <permission controller="FeeHeading" action="FeeHeadings" type="create">
+                        <button type="submit"
+                                class="btn btn-success btn-sm order-2 order-sm-1">
+    
+                            <i class="fa fa-save"></i>
+    
+                            @(Model.Form.FeeHeadingId == 0
+                                ? Localizer.Get("Save")
+                                : Localizer.Get("Update"))
+    
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="FeeHeading" action="FeeHeadings" type="edit">
+                        <button type="submit"
+                                class="btn btn-success btn-sm order-2 order-sm-1">
+    
+                            <i class="fa fa-save"></i>
+    
+                            @(Model.Form.FeeHeadingId == 0
+                                ? Localizer.Get("Save")
+                                : Localizer.Get("Update"))
+    
+                        </button>
+                        </permission>
+                    }
 
 
                     <a asp-action="Index"

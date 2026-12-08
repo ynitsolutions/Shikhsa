@@ -11,10 +11,10 @@
     <div class="card shadow-sm mb-4">
 
         <div class="card-header text-white">
-            <h5 class="mb-0">
+            @* <h5 class="mb-0">
                 <i class="ti ti-file-text"></i>
                 
-            </h5>
+            </h5> *@
         </div>
 
         <div class="card-body">
@@ -92,16 +92,36 @@
 
                         <label>&nbsp;</label>
 
-                        <button type="submit"
-                                class="btn btn-primary">
-
-                            <i class="ti ti-device-floppy"></i>
-
-                          @*   @(Model.ExamCategory.ExamCategoryId == 0
-                                                        ? @Localizer.Get("Save")
-                                                        : @Localizer.Get("Update")) *@
-
-                        </button>
+                        @if (Model.ExamCategory.ExamCategoryId == 0)
+                        {
+                            <permission controller="Exam" action="ExamCategory" type="create">
+                            <button type="submit"
+                                    class="btn btn-primary">
+    
+                                <i class="ti ti-device-floppy"></i>
+    
+                              @*   @(Model.ExamCategory.ExamCategoryId == 0
+                                                            ? @Localizer.Get("Save")
+                                                            : @Localizer.Get("Update")) *@
+    
+                            </button>
+                            </permission>
+                        }
+                        else
+                        {
+                            <permission controller="Exam" action="ExamCategory" type="edit">
+                            <button type="submit"
+                                    class="btn btn-primary">
+    
+                                <i class="ti ti-device-floppy"></i>
+    
+                              @*   @(Model.ExamCategory.ExamCategoryId == 0
+                                                            ? @Localizer.Get("Save")
+                                                            : @Localizer.Get("Update")) *@
+    
+                            </button>
+                            </permission>
+                        }
 
                     </div>
 
@@ -159,14 +179,14 @@
     <div class="card shadow-sm">
 
         <div class="card-header text-white">
-
+@* 
             <h5 class="mb-0">
 
                 <i class="ti ti-list"></i>
 
                
 
-            </h5>
+            </h5> *@
 
         </div>
 

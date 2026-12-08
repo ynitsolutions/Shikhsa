@@ -106,9 +106,11 @@
     <!-- HEADER -->
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
         <h3 class="mb-0 text-center text-sm-start">@Localizer.Get("Language Management")</h3>
-        <button type="button" class="btn btn-primary" onclick="addRow()">
-            <i class="fa fa-plus"></i> @Localizer.Get("Add Language")
-        </button>
+        <permission controller="Localization" action="Languages" type="create">
+            <button type="button" class="btn btn-primary" onclick="addRow()">
+                <i class="fa fa-plus"></i> @Localizer.Get("Add Language")
+            </button>
+        </permission>
     </div>
 
     <!-- ALERT -->
@@ -164,11 +166,13 @@
                                             <a asp-action="Active" asp-route-id="@Model[i].LanguageId" class="btn btn-danger btn-sm">Inctive</a>
                                         } *@
                                        
-                                            <a asp-action="DeleteLanguages"
-                                               asp-route-id="@Model[i].LanguageId"
-                                               class="btn @(Model[i].IsActive ? "btn-danger" : "btn-success") btn-sm">
-                                                @(Model[i].IsActive ? Localizer.Get("Deactivate") : Localizer.Get("Activate"))
-                                            </a>
+                                            <permission controller="Localization" action="Languages" type="delete">
+                                                <a asp-action="DeleteLanguages"
+                                                   asp-route-id="@Model[i].LanguageId"
+                                                   class="btn @(Model[i].IsActive ? "btn-danger" : "btn-success") btn-sm">
+                                                    @(Model[i].IsActive ? Localizer.Get("Deactivate") : Localizer.Get("Activate"))
+                                                </a>
+                                            </permission>
                                         
                                     </td>
                                 </tr>
@@ -186,9 +190,11 @@
             </div>
 
             <div class="card-footer bg-white border-0 d-grid gap-2 d-sm-flex justify-content-sm-end px-2 px-md-3">
-                <button type="submit" class="btn btn-success px-4">
-                    <i class="fa fa-save"></i> @Localizer.Get("Save All")
-                </button>
+                <permission controller="Localization" action="Languages" type="edit">
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="fa fa-save"></i> @Localizer.Get("Save All")
+                    </button>
+                </permission>
             </div>
         </div>
     </form>

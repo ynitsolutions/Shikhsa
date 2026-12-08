@@ -205,9 +205,11 @@
                         <button type="submit" name="Page" value="Report" formaction="@Url.Action("ExportExcel")" class="btn btn-success btn-sm d-flex align-items-center gap-1">
                             <i class="ti ti-file-spreadsheet"></i>@Localizer.Get("Export")
                         </button>
-                        <a href="javascript:void(0);" class="btn btn-warning btn-sm d-flex align-items-center gap-1" id="btnBulkStatus">
-                            <i class="ti ti-reload"></i> @Localizer.Get("Bulk Status Update")
-                        </a>
+                        <permission controller="Students" action="StudentsReport" type="edit">
+                            <a href="javascript:void(0);" class="btn btn-warning btn-sm d-flex align-items-center gap-1" id="btnBulkStatus">
+                                <i class="ti ti-reload"></i> @Localizer.Get("Bulk Status Update")
+                            </a>
+                        </permission>
                     </div>
                 </div>
             </div>
@@ -338,12 +340,12 @@
                                         
                                         <td>
                                             <div class="d-flex flex-wrap gap-1">
-                                                <permission controller="Students" action="StudentRegistrations" type="edit">
+                                                <permission controller="Students" action="StudentsReport" type="edit">
                                                     <a asp-action="SaveStudentRegistrations" asp-route-ApplicationNo="@item.ApplicationNo" class="btn btn-primary btn-sm">
                                                         <i class="ti ti-edit"></i>
                                                     </a>
                                                 </permission>
-                                                <permission controller="Students" action="StudentRegistrations" type="delete">
+                                                <permission controller="Students" action="StudentsReport" type="delete">
                                                     <a asp-action="DeleteStudentRegistrations" asp-route-id="@item.ApplicationNo" class="btn btn-danger btn-sm">
                                                         <i class="ti ti-trash"></i>
                                                     </a>
@@ -353,16 +355,20 @@
                                                         <i class="ti ti-eye"></i>
                                                     </a>
                                                 </permission>
-                                                <button class="btn btn-warning btn-sm btnStatus" data-studentid="@item.StudentId">
-                                                    <i class="ti ti-reload"></i>
-                                                </button>
-                                                <button type="button" class="btn btn-secondary btn-sm btnIssuedDocs"
-                                                        data-subjectid="@item.StudentId"
-                                                        data-subjecttype="Student"
-                                                        title="@Localizer.Get("Issued Documents")"
-                                                        data-bs-toggle="modal" data-bs-target="#issuedDocsModal">
-                                                    <i class="ti ti-certificate"></i>
-                                                </button>
+                                                <permission controller="Students" action="StudentsReport" type="edit">
+                                                    <button class="btn btn-warning btn-sm btnStatus" data-studentid="@item.StudentId">
+                                                        <i class="ti ti-reload"></i>
+                                                    </button>
+                                                </permission>
+                                                 <permission controller="Students" action="StudentsReport" type="view">
+                                                    <button type="button" class="btn btn-secondary btn-sm btnIssuedDocs"
+                                                            data-subjectid="@item.StudentId"
+                                                            data-subjecttype="Student"
+                                                            title="@Localizer.Get("Issued Documents")"
+                                                            data-bs-toggle="modal" data-bs-target="#issuedDocsModal">
+                                                        <i class="ti ti-certificate"></i>
+                                                    </button>
+                                                </permission>
                                             </div>
                                         </td>
                                     </tr>

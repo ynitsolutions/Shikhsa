@@ -8,10 +8,12 @@
                 <i class="ti ti-briefcase"></i>
                 @Localizer.Get("Experience Details")
             </h5>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddExperience">
-                <i class="ti ti-plus"></i>
-                @Localizer.Get("Add Experience")
-            </button>
+            <permission controller="Staff" action="Staffs" type="create">
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddExperience">
+                    <i class="ti ti-plus"></i>
+                    @Localizer.Get("Add Experience")
+                </button>
+            </permission>
         </div>
     </div>
 
@@ -143,9 +145,11 @@
             </div>
 
             <div class="modal-footer d-flex flex-wrap gap-2">
-                <button type="button" class="btn btn-success" id="btnExperienceSave">
-                    <i class="ti ti-device-floppy"></i> @Localizer.Get("Save")
-                </button>
+                <permission controller="Staff" action="Staffs" type="edit">
+                    <button type="button" class="btn btn-success" id="btnExperienceSave">
+                        <i class="ti ti-device-floppy"></i> @Localizer.Get("Save")
+                    </button>
+                </permission>
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     @Localizer.Get("Close")
                 </button>

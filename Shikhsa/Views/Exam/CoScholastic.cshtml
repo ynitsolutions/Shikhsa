@@ -37,10 +37,24 @@
             </div>
 
             <div class="mt-3 d-flex flex-wrap gap-2">
-                <button class="btn btn-primary btn-sm d-flex align-items-center gap-1">
-                    <i class="fa fa-save"></i>
-                    @(Model.CoScholastic.CoScholasticId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
-                </button>
+                @if (Model.CoScholastic.CoScholasticId == 0)
+                {
+                    <permission controller="Exam" action="CoScholastic" type="create">
+                    <button class="btn btn-primary btn-sm d-flex align-items-center gap-1">
+                        <i class="fa fa-save"></i>
+                        @(Model.CoScholastic.CoScholasticId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                    </button>
+                    </permission>
+                }
+                else
+                {
+                    <permission controller="Exam" action="CoScholastic" type="edit">
+                    <button class="btn btn-primary btn-sm d-flex align-items-center gap-1">
+                        <i class="fa fa-save"></i>
+                        @(Model.CoScholastic.CoScholasticId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                    </button>
+                    </permission>
+                }
                 <a asp-action="Index" class="btn btn-secondary btn-sm d-flex align-items-center gap-1">
                     <i class="fa fa-undo"></i> @Localizer.Get("Reset")
                 </a>

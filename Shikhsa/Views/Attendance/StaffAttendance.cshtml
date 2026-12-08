@@ -2,7 +2,7 @@
 @model StaffAttendanceVM
 
 @{
-    ViewData["Title"] = "Staff Attendance";
+    ViewData["Title"] = @Localizer.Get("Staff Attendance");
     var summary = ViewBag.Summary as AttendanceSummary;
 }
 <style>
@@ -62,7 +62,7 @@
 
         <div class="card-header  text-white">
             <h4 class="mb-0">
-                @Localizer.Get("Staff") @Localizer.Get("Attendance")
+                @Localizer.Get("Staff Attendance")
             </h4>
         </div>
 
@@ -169,42 +169,26 @@
                 <input asp-for="AttendanceDate" type="hidden" />
 
                 <div class="mb-3">
-
-                 @*    <button type="submit"
-                            class="btn btn-success">
-
-                        <i class="fa fa-save"></i>
-
-                        Save Attendance
-
-                    </button>
-
-                    <button type="submit"
-                            name="markAll"
-                            value="true"
-                            class="btn btn-warning">
-
-                        Mark All Present
-
-                    </button> *@
                     <permission controller="Attendance" action="StaffAttendance" type="create">
                         <button type="submit"
                                 name="submitType"
                                 value="Save"
                                 class="btn btn-success">
 
-                            @Localizer.Get("Save") @Localizer.Get("Attendance")
+                            @Localizer.Get("Save Attendance")
 
                         </button>
                     </permission>
-                    <button type="submit"
-                            name="submitType"
-                            value="MarkAll"
-                            class="btn btn-warning">
-
-                        @Localizer.Get("Mark") @Localizer.Get("All") @Localizer.Get("Present")
-
-                    </button>
+                    <permission controller="Attendance" action="StaffAttendance" type="create">
+                        <button type="submit"
+                                name="submitType"
+                                value="MarkAll"
+                                class="btn btn-warning">
+    
+                            @Localizer.Get("Mark All Present")
+    
+                        </button>
+                    </permission>
 
                 </div>
 
@@ -218,7 +202,7 @@
 
                                 <th width="70">Code</th>
 
-                                <th>@Localizer.Get("Staff") @Localizer.Get("Name")</th>
+                                <th>@Localizer.Get("Staff Name")</th>
 
                                 @foreach (var type in Model.AttendanceTypes.OrderBy(x=>x.DisplayOrder))
                                 {

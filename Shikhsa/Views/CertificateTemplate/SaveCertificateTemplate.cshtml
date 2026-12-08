@@ -123,7 +123,18 @@
         </div>
 
         <div class="tpl-actions">
-            <button type="submit" class="btn btn--primary">@Localizer.Get("Save Template")</button>
+            @if (Model.CertificateTemplateId == 0)
+            {
+                <permission controller="CertificateTemplate" action="CertificateTemplate" type="create">
+                <button type="submit" class="btn btn--primary">@Localizer.Get("Save Template")</button>
+                </permission>
+            }
+            else
+            {
+                <permission controller="CertificateTemplate" action="CertificateTemplate" type="edit">
+                <button type="submit" class="btn btn--primary">@Localizer.Get("Save Template")</button>
+                </permission>
+            }
             <a asp-action="CertificateTemplate" class="btn btn--ghost">@Localizer.Get("Cancel")</a>
         </div>
     </form>

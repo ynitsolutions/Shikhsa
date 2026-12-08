@@ -1,5 +1,7 @@
 ﻿@model Shikhsa.ViewModels.AttendanceTypeVM
-
+@{
+    ViewData["Title"] = @Localizer.Get("Attendance Types");
+}
 <div class="container-fluid">
 
     <div class="card shadow">
@@ -59,10 +61,24 @@
 
                 <!-- Buttons -->
                 <div class="mt-3 d-flex flex-wrap gap-2">
-                    <button class="btn btn-success btn-sm d-flex align-items-center gap-1">
-                        <i class="fa fa-save"></i>
-                        @(Model.AttendanceType.AttendanceTypeId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
-                    </button>
+                    @if (Model.AttendanceType.AttendanceTypeId == 0)
+                    {
+                        <permission controller="Attendance" action="AttendanceType" type="create">
+                        <button class="btn btn-success btn-sm d-flex align-items-center gap-1">
+                            <i class="fa fa-save"></i>
+                            @(Model.AttendanceType.AttendanceTypeId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="Attendance" action="AttendanceType" type="edit">
+                        <button class="btn btn-success btn-sm d-flex align-items-center gap-1">
+                            <i class="fa fa-save"></i>
+                            @(Model.AttendanceType.AttendanceTypeId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                        </button>
+                        </permission>
+                    }
                     <a asp-action="Index" class="btn btn-secondary btn-sm d-flex align-items-center gap-1">
                         <i class="fa fa-times"></i> @Localizer.Get("Clear")
                     </a>
@@ -107,13 +123,22 @@
                                                 <i class="fa fa-edit"></i> @Localizer.Get("Edit")
                                             </a>
                                         </permission>
-                                        <permission controller="Attendance" action="AttendanceType" type="delete">
-                                            <a asp-action="DeleteAttendanceTypee"
+                                        @*<permission controller="Attendance" action="AttendanceType" type="delete">
+                                            <a asp-action="DeleteAttendanceType"
                                                asp-route-id="@item.AttendanceTypeId"
                                                onclick="return confirm('Delete this record?')"
                                                class="btn btn-danger btn-sm d-flex align-items-center gap-1">
                                                 <i class="fa fa-trash"></i> @Localizer.Get("Delete")
                                             </a>
+                                        </permission>*@
+                                        <permission controller="Attendance" action="AttendanceType" type="delete">
+                                            <form asp-action="DeleteAttendanceType" method="post" style="display:inline;">
+                                                <input type="hidden" name="id" value="@item.AttendanceTypeId" />
+                                                <button type="submit" class="btn btn-danger btn-sm d-flex align-items-center gap-1"
+                                                        data-confirm="@Localizer.Get("Delete this record?")">
+                                                    <i class="fa fa-trash"></i> @Localizer.Get("Delete")
+                                                </button>
+                                            </form>
                                         </permission>
                                     </div>
                                 </td>

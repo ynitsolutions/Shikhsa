@@ -98,7 +98,9 @@
                             <span asp-validation-for="ApplicationBody" class="text-danger"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">@Localizer.Get("Submit Application")</button>
+                        <permission controller="Attendance" action="Leaves" type="create">
+                            <button type="submit" class="btn btn-primary">@Localizer.Get("Submit Application")</button>
+                        </permission>
                     </form>
 
                 </div>
@@ -224,12 +226,14 @@
                                         </button>
                                         @if (a.Status == LeaveStatus.Pending)
                                         {
-                                            <button type="button" class="btn btn-sm btn-primary btn-action"
-                                                    data-id="@a.LeaveId"
-                                                    data-title="@a.ApplicantName - @(a.LeaveSubject ?? a.LeaveTypeName)"
-                                                    data-body="@a.ApplicationBody">
-                                                @Localizer.Get("Action")
-                                            </button>
+                                            <permission controller="Attendance" action="Leaves" type="edit">
+                                                <button type="button" class="btn btn-sm btn-primary btn-action"
+                                                        data-id="@a.LeaveId"
+                                                        data-title="@a.ApplicantName - @(a.LeaveSubject ?? a.LeaveTypeName)"
+                                                        data-body="@a.ApplicationBody">
+                                                    @Localizer.Get("Action")
+                                                </button>
+                                            </permission>
                                         }
                                     </td>
                                 </tr>
@@ -272,8 +276,12 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer.Get("Close")</button>
-                <button type="submit" name="isApproved" value="false" class="btn btn-danger" id="btnReject">@Localizer.Get("Reject")</button>
-                <button type="submit" name="isApproved" value="true" class="btn btn-success">@Localizer.Get("Approve")</button>
+                <permission controller="Attendance" action="Leaves" type="edit">
+                    <button type="submit" name="isApproved" value="false" class="btn btn-danger" id="btnReject">@Localizer.Get("Reject")</button>
+                </permission>
+                <permission controller="Attendance" action="Leaves" type="edit">
+                    <button type="submit" name="isApproved" value="true" class="btn btn-success">@Localizer.Get("Approve")</button>
+                </permission>
             </div>
         </form>
     </div>

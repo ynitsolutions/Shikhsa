@@ -23,7 +23,7 @@
                                     <div class="fw-bold">@Model.Columns[c].SubjectName</div>
                                     <small>@Model.Columns[c].ExamName</small>
                                     <br />
-                                    <span class="badge ">@Localizer.Get("Max") : @Model.Columns[c].MaxMarks</span>
+                                    <span>@Localizer.Get("Max") : @Model.Columns[c].MaxMarks</span>
                                     <input type="hidden" asp-for="Columns[c].ExamId" />
                                     <input type="hidden" asp-for="Columns[c].SubjectId" />
                                     <input type="hidden" asp-for="Columns[c].MaxMarks" />
@@ -40,9 +40,11 @@
                                 <th style="min-width:80px;" class="text-center">
                                     @Localizer.Get("Freeze")
                                     <br />
-                                    <button type="button" id="toggleAllFreeze" class="btn btn-sm btn-link p-0">
-                                        <i id="headerFreezeIcon" class="fa-solid fa-lock-open text-success fs-5"></i>
-                                    </button>
+                                    <permission controller="Exam" action="ExamMarksEntry" type="edit">
+                                        <button type="button" id="toggleAllFreeze" class="btn btn-sm btn-link p-0">
+                                            <i id="headerFreezeIcon" class="fa-solid fa-lock-open text-success fs-5"></i>
+                                        </button>
+                                    </permission>
                                 </th>
                             }
                         </tr>
@@ -134,9 +136,11 @@
                                     {
                                         <td class="text-center">
                                             <input asp-for="Students[i].IsFreeze" class="freeze-value" type="hidden" />
-                                            <button type="button" class="btn btn-sm btn-link toggle-freeze p-0">
-                                                <i class="freeze-icon fa-solid @(Model.Students[i].IsFreeze ? "fa-lock text-danger" : "fa-lock-open text-success") fs-5"></i>
-                                            </button>
+                                            <permission controller="Exam" action="ExamMarksEntry" type="edit">
+                                                <button type="button" class="btn btn-sm btn-link toggle-freeze p-0">
+                                                    <i class="freeze-icon fa-solid @(Model.Students[i].IsFreeze ? "fa-lock text-danger" : "fa-lock-open text-success") fs-5"></i>
+                                                </button>
+                                            </permission>
                                         </td>
                                     }
                                 </tr>
@@ -152,11 +156,13 @@
 
         <!-- Footer Actions – responsive with flex-wrap -->
         <div class="card-footer d-flex flex-wrap justify-content-end gap-2">
-            <button type="submit"
-                    formaction="@Url.Action("ExamMarksEntry", "Exam")"
-                    class="btn btn-success btn-sm d-flex align-items-center gap-1">
-                <i class="fa fa-save"></i> @Localizer.Get("Save Marks")
-            </button>
+            <permission controller="Exam" action="ExamMarksEntry" type="edit">
+                <button type="submit"
+                        formaction="@Url.Action("ExamMarksEntry", "Exam")"
+                        class="btn btn-success btn-sm d-flex align-items-center gap-1">
+                    <i class="fa fa-save"></i> @Localizer.Get("Save Marks")
+                </button>
+            </permission>
             <button type="submit"
                     formaction="@Url.Action("ExportExcel", "Exam")"
                     class="btn btn-success btn-sm d-flex align-items-center gap-1">

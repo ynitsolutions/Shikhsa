@@ -26,7 +26,7 @@
                     <!-- Academic Year -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <label class="form-label">
-                            @Localizer.Get("Academic Year / Batch") *
+                            @Localizer.Get("Academic Year / Batch") 
                         </label>
 
                         <select asp-for="Form.AcademicYearId"
@@ -94,17 +94,19 @@
                                 </option>
                             </select>
 
-                            <button type="button"
-                                    class="btn btn-outline-primary"
-                                    id="btnBulkStudents"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#bulkStudentModal"
-                                    title="@Localizer.Get("Select Multiple Students")">
-                                <i class="ti ti-table-plus"></i>
-                                <span class="d-none d-sm-inline">
-                                    @Localizer.Get("Bulk Select")
-                                </span>
-                            </button>
+                            <permission controller="FeeHeading" action="StudentTransportAssignment" type="create">
+                                <button type="button"
+                                        class="btn btn-outline-primary"
+                                        id="btnBulkStudents"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#bulkStudentModal"
+                                        title="@Localizer.Get("Select Multiple Students")">
+                                    <i class="ti ti-table-plus"></i>
+                                    <span class="d-none d-sm-inline">
+                                        @Localizer.Get("Bulk Select")
+                                    </span>
+                                </button>
+                            </permission>
                         </div>
 
                         <div id="draftStudentSummary"
@@ -180,12 +182,28 @@
                 <!-- Buttons -->
                 <div class="d-flex flex-wrap gap-2 mt-4">
 
-                    <button type="submit" class="btn btn-primary">
-                        <i class="ti ti-device-floppy me-1"></i>
-                        @(Model.Form.Id == 0
-                            ? Localizer.Get("Save Assignment")
-                            : Localizer.Get("Update Assignment"))
-                    </button>
+                    @if (Model.Form.Id == 0)
+                    {
+                        <permission controller="FeeHeading" action="StudentTransportAssignment" type="create">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ti ti-device-floppy me-1"></i>
+                            @(Model.Form.Id == 0
+                                ? Localizer.Get("Save Assignment")
+                                : Localizer.Get("Update Assignment"))
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="FeeHeading" action="StudentTransportAssignment" type="edit">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ti ti-device-floppy me-1"></i>
+                            @(Model.Form.Id == 0
+                                ? Localizer.Get("Save Assignment")
+                                : Localizer.Get("Update Assignment"))
+                        </button>
+                        </permission>
+                    }
 
                     <a asp-action="StudentTransportAssignment"
                        class="btn btn-light border">
@@ -326,12 +344,14 @@
                                     @Localizer.Get("Cancel")
                                 </button>
 
-                                <button type="button"
-                                        class="btn btn-primary"
-                                        id="btnDraftStudents">
-                                    <i class="ti ti-device-floppy me-1"></i>
-                                    @Localizer.Get("Draft")
-                                </button>
+                                <permission controller="FeeHeading" action="StudentTransportAssignment" type="create">
+                                    <button type="button"
+                                            class="btn btn-primary"
+                                            id="btnDraftStudents">
+                                        <i class="ti ti-device-floppy me-1"></i>
+                                        @Localizer.Get("Draft")
+                                    </button>
+                                </permission>
 
                             </div>
 
@@ -420,14 +440,14 @@
 
                                     <td>
                                         <div class="d-flex justify-content-center gap-1">
-
-                                            <a asp-action="StudentTransportAssignment"
-                                               asp-route-id="@item.Id"
-                                               class="btn btn-sm btn-outline-primary"
-                                               title="@Localizer.Get("Edit")">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-
+                                            <permission controller="FeeHeading" action="StudentTransportAssignment" type="edit">
+                                                <a asp-action="StudentTransportAssignment"
+                                                   asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-outline-primary"
+                                                   title="@Localizer.Get("Edit")">
+                                                    <i class="ti ti-edit"></i>
+                                                </a>
+                                            </permission>
                                             <form asp-action="DeleteStudentTransportAssignment"
                                                   method="post"
                                                   class="d-inline"
@@ -439,11 +459,13 @@
                                                        name="id"
                                                        value="@item.Id" />
 
-                                                <button type="submit"
-                                                        class="btn btn-sm btn-outline-danger"
-                                                        title="@Localizer.Get("Deactivate")">
-                                                    <i class="ti ti-ban"></i>
-                                                </button>
+                                                <permission controller="FeeHeading" action="StudentTransportAssignment" type="delete">
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-danger"
+                                                            title="@Localizer.Get("Deactivate")">
+                                                        <i class="ti ti-ban"></i>
+                                                    </button>
+                                                </permission>
 
                                             </form>
 

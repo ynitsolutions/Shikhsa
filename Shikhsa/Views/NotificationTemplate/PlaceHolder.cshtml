@@ -1,7 +1,7 @@
 ﻿@model Shikhsa.ViewModels.NotificationPlaceholderVM
 
 @{
-    ViewData["Title"] = "Notification Placeholders";
+    ViewData["Title"] = @Localizer.Get("Notification Placeholders");
 }
 
 <div class="container-fluid">
@@ -82,7 +82,18 @@
                 </div>
 
                 <div class="mt-3 d-flex flex-column flex-sm-row gap-2">
-                    <button class="btn btn-success px-4">@Localizer.Get("Save")</button>
+                    @if (Model.Placeholder.NotificationPlaceholderId == 0)
+                    {
+                        <permission controller="NotificationTemplate" action="PlaceHolder" type="create">
+                        <button class="btn btn-success px-4">@Localizer.Get("Save")</button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="NotificationTemplate" action="PlaceHolder" type="edit">
+                        <button class="btn btn-success px-4">@Localizer.Get("Save")</button>
+                        </permission>
+                    }
                     <a asp-action="PlaceHolder" class="btn btn-secondary px-4">@Localizer.Get("Reset")</a>
                 </div>
             </form>
@@ -127,14 +138,18 @@
                                     }
                                 </td>
                                 <td class="text-nowrap">
-                                    <a asp-action="Edit"
-                                       asp-route-id="@item.NotificationPlaceholderId"
-                                       class="btn btn-warning btn-sm">@Localizer.Get("Edit")</a>
+                                    <permission controller="NotificationTemplate" action="PlaceHolder" type="edit">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.NotificationPlaceholderId"
+                                           class="btn btn-warning btn-sm">@Localizer.Get("Edit")</a>
+                                    </permission>
 
                                     <form asp-action="Delete" method="post" class="d-inline">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@item.NotificationPlaceholderId" />
-                                        <button class="btn btn-danger btn-sm">@Localizer.Get("Delete")</button>
+                                        <permission controller="NotificationTemplate" action="PlaceHolder" type="delete">
+                                            <button class="btn btn-danger btn-sm">@Localizer.Get("Delete")</button>
+                                        </permission>
                                     </form>
                                 </td>
                             </tr>

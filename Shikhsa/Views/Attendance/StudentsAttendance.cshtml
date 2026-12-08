@@ -1,7 +1,8 @@
-﻿@model Shikhsa.ViewModels.StudentAttendanceVM
+﻿
+@model Shikhsa.ViewModels.StudentAttendanceVM
 
 @{
-    ViewData["Title"] = "Student Attendance";
+    ViewData["Title"] = @Localizer.Get("Student Attendance");
 }
 <style>
     .table-scroll {
@@ -52,15 +53,6 @@
     }
 </style>
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-
 <form id="frmAttendance" asp-controller="Attendance" asp-action="StudentsAttendance" method="post">
     @Html.AntiForgeryToken()
 
@@ -81,7 +73,7 @@
                 <!-- Load Button -->
                 <div class="col-6 col-md-4 col-lg-3 col-xl-2">
                     <button type="submit" class="btn btn-primary w-100" id="btnLoadStudents">
-                        <i class="fa fa-search"></i> @Localizer.Get("Load") @Localizer.Get("Students")
+                        <i class="fa fa-search"></i> @Localizer.Get("Load Students")
                     </button>
                 </div>
 

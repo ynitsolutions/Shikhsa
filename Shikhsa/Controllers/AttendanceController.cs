@@ -193,7 +193,7 @@ namespace Shikhsa.Controllers
 
             return RedirectToAction(nameof(AttendanceType));
         }
-        public async Task<IActionResult> DeleteAttendanceTypee(int id)
+        public async Task<IActionResult> DeleteAttendanceType(int id)
         {
             await _repository.DeleteAsync(id);
 

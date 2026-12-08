@@ -61,10 +61,24 @@
                     <!-- Buttons -->
                     <div class="col-12">
                         <div class="d-flex flex-wrap gap-2">
-                            <button class="btn btn-primary">
-                                <i class="ti ti-device-floppy"></i>
-                                @(Model.HeaderId > 0 ? Localizer.Get("Update") : Localizer.Get("Save"))
-                            </button>
+                            @if (!(Model.HeaderId > 0))
+                            {
+                                <permission controller="Masters" action="ClassBatchSubjectMapping" type="create">
+                                <button class="btn btn-primary">
+                                    <i class="ti ti-device-floppy"></i>
+                                    @(Model.HeaderId > 0 ? Localizer.Get("Update") : Localizer.Get("Save"))
+                                </button>
+                                </permission>
+                            }
+                            else
+                            {
+                                <permission controller="Masters" action="ClassBatchSubjectMapping" type="edit">
+                                <button class="btn btn-primary">
+                                    <i class="ti ti-device-floppy"></i>
+                                    @(Model.HeaderId > 0 ? Localizer.Get("Update") : Localizer.Get("Save"))
+                                </button>
+                                </permission>
+                            }
                             <a asp-action="ClassBatchSubjectMapping" class="btn btn-secondary">
                                 @Localizer.Get("Reset")
                             </a>

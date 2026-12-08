@@ -1,404 +1,186 @@
-﻿//$(document).ready(function () {
-
-//    // 1. Live Change Trigger: Option select hote hi error automatic gayab ho jaye
-//    $(document).on('change', 'select.form-control.select2.required', function () {
-//        var $selectBox = $(this);
-//        if ($selectBox.val() !== "" && $selectBox.val() !== null) {
-//            var $container = $selectBox.next('.select2-container');
-
-//            // Red style aur dynamic message dono remove karein
-//            $container.find('.select2-selection--single').parent().removeClass('is-invalid');
-//            $container.removeClass('is-invalid');
-//            $selectBox.closest('.form-group, .mb-3').find('.select2-required-error').remove();
-//        }
-//    });
-//    // Decimal Only
-//    $(document).on('input', '.decimal', function () {
-//        var value = $(this).val();
-
-//        // Only digits and one decimal point
-//        value = value.replace(/[^0-9.]/g, '');
-
-//        // Allow only one decimal point
-//        var parts = value.split('.');
-//        if (parts.length > 2) {
-//            value = parts[0] + '.' + parts.slice(1).join('');
-//        }
-
-//        $(this).val(value);
-//    });
-
-//    // Number Only
-//    $(document).on('input', '.number-only', function () {
-//        $(this).val($(this).val().replace(/\D/g, ''));
-//    });
-//    // 2. Global Form Submit Validator logic
-//    $(document).on('submit', 'form', function (e) {
-//        var $currentForm = $(this);
-//        var isFormValid = true;
-
-//        // Aapke code ke configuration ".form-control.select2.required" par search karega
-//        $currentForm.find('select.form-control.select2.required').each(function () {
-//            var $selectBox = $(this);
-//            var $container = $selectBox.next('.select2-container');
-
-//            // Purani errors clean karein
-//            $container.removeClass('is-invalid');
-//            $selectBox.closest('.form-group, .mb-3').find('.select2-required-error').remove();
-
-//            // Check agar Select value null ya empty string hai
-//            if ($selectBox.val() === "" || $selectBox.val() === null) {
-//                isFormValid = false;
-
-//                // Red line trigger karne ke liye is-invalid add kareinssss
-//                $container.addClass('is-invalid');
-
-//                // Error message template creation
-//                var errorMessage = '<span class="select2-required-error">Something is required.</span>';
-
-//                // Select2 structure block ke exact baad apply karein
-//                $container.after(errorMessage);
-//            }
-//        });
-
-//        // Validation failed state trigger control
-//        if (!isFormValid) {
-//            e.preventDefault(); // Stop form post
-
-//            // Screen tracking bounce to component error
-//            $('html, body').animate({
-//                scrollTop: $currentForm.find('.is-invalid').first().offset().top - 120
-//            }, 200);
-//        }
-//    });
-//});
-//$(document).ready(function () {
-
-//    // Helper function error display aur highlight karne ke liye
-//    function toggleValidationError($element, isValid, errorMessage) {
-//        $element.removeClass('is-invalid');
-//        $element.parent().find('.jquery-validation-error').remove();
-
-//        if (!isValid && $element.val().trim() !== "") {
-//            $element.addClass('is-invalid');
-//            $element.after('<span class="jquery-validation-error">' + errorMessage + '</span>');
-//            return false;
-//        }
-//        return true;
-//    }
-
-//    // 1. Only alphabets (no spaces)
-//    function validateOnlyAlphabets(input) {
-//        return /^[a-zA-Z]+$/.test(input);
-//    }
-
-//    // 2. Alphabets with spaces
-//    function validateAlphabetsWithSpace(input) {
-//        return /^[a-zA-Z\s]+$/.test(input);
-//    }
-
-//    // 3. No special characters (Letters, numbers, and spaces allowed)
-//    function validateNoSpecialChars(input) {
-//        return /^[a-zA-Z0-9\s]+$/.test(input);
-//    }
-
-//    // 4. Indian Mobile Numbers (Optional +91, 10 digits starting with 6-9)
-//    function validateIndianMobile(input) {
-//        return /^(?:\+91)?(?:[6-9]\d{9})$/.test(input);
-//    }
-//    // 5. Decimal Number
-//    function validateDecimal(input) {
-//        return /^\d+(\.\d+)?$/.test(input);
-//    }
-
-//    // 6. Numbers Only (0-9)
-//    function validateNumberOnly(input) {
-//        return /^\d+$/.test(input);
-//    }
-//    // Dynamic Typing Validation Trigger: Jab user type karega toh error realtime mein check hogi
-//    $(document).on('input change', '.text-only, .textspaceonly, .nospecialchars, .indianmobile', function () {
-//        var $el = $(this);
-//        var val = $el.val();
-
-//        if ($el.hasClass('text-only')) {
-//            toggleValidationError($el, validateOnlyAlphabets(val), "Only alphabets without spaces are allowed.");
-//        }
-//        else if ($el.hasClass('textspaceonly')) {
-//            toggleValidationError($el, validateAlphabetsWithSpace(val), "Only alphabets and spaces are allowed.");
-//        }
-//        else if ($el.hasClass('nospecialchars')) {
-//            toggleValidationError($el, validateNoSpecialChars(val), "Special characters are not allowed.");
-//        }
-//        else if ($el.hasClass('indianmobile')) {
-//            toggleValidationError($el, validateIndianMobile(val), "Please enter a valid Indian mobile number.");
-//        }
-//        else if ($el.hasClass('decimal')) {
-//            toggleValidationError($el, validateDecimal(val), "Please enter a valid decimal number.");
-//        }
-//        else if ($el.hasClass('number-only')) {
-//            toggleValidationError($el, validateNumberOnly(val), "Only numbers are allowed.");
-//        }
-//    });
-
-//    // Global Form Submit Interceptor: Form submit hone par saari custom validations check karega
-//    $(document).on('submit', 'form', function (e) {
-//        var $form = $(this);
-//        var isAllValid = true;
-
-//        // Check Only Alphabets
-//        $form.find('.text-only').each(function () {
-//            if (!toggleValidationError($(this), validateOnlyAlphabets($(this).val()), "Only alphabets without spaces are allowed.")) {
-//                isAllValid = false;
-//            }
-//        });
-
-//        // Check Alphabets with Space
-//        $form.find('.textspaceonly').each(function () {
-//            if (!toggleValidationError($(this), validateAlphabetsWithSpace($(this).val()), "Only alphabets and spaces are allowed.")) {
-//                isAllValid = false;
-//            }
-//        });
-
-//        // Check No Special Chars
-//        $form.find('.nospecialchars').each(function () {
-//            if (!toggleValidationError($(this), validateNoSpecialChars($(this).val()), "Special characters are not allowed.")) {
-//                isAllValid = false;
-//            }
-//        });
-
-//        // Check Indian Mobile
-//        $form.find('.indianmobile').each(function () {
-//            if (!toggleValidationError($(this), validateIndianMobile($(this).val()), "Please enter a valid Indian mobile number.")) {
-//                isAllValid = false;
-//            }
-//        });
-//        // Decimal
-//        $form.find('.decimal').each(function () {
-//            if (!toggleValidationError($(this),
-//                validateDecimal($(this).val()),
-//                "Please enter a valid decimal number.")) {
-//                isAllValid = false;
-//            }
-//        });
-
-//        // Number Only
-//        $form.find('.number-only').each(function () {
-//            if (!toggleValidationError($(this),
-//                validateNumberOnly($(this).val()),
-//                "Only numbers are allowed.")) {
-//                isAllValid = false;
-//            }
-//        });
-//        // Agar koi bhi field invalid hai toh form stop karein aur smooth scroll karein
-//        if (!isAllValid) {
-//            e.preventDefault();
-//            $('html, body').animate({
-//                scrollTop: $form.find('.is-invalid').first().offset().top - 120
-//            }, 200);
-//        }
-//    });
-//});
-
-
-$(function () {
+﻿$(function () {
 
     /* ==========================================================
-       Helper Function : Show/Hide Validation Error
+       Error Messages (nayi language yahan add karein)
     ========================================================== */
 
-    function toggleValidationError($element, isValid, errorMessage) {
-
-        $element.removeClass("is-invalid");
-        $element.parent().find(".jquery-validation-error").remove();
-
-        if (!isValid && $.trim($element.val()) !== "") {
-
-            $element.addClass("is-invalid");
-
-            $element.after(
-                '<span class="jquery-validation-error text-danger">' +
-                errorMessage +
-                "</span>"
-            );
-
-            return false;
+    var messages = {
+        en: {
+            textOnly: "Only alphabets without spaces are allowed.",
+            textSpace: "Only alphabets and spaces are allowed.",
+            noSpecial: "Special characters are not allowed.",
+            mobile: "Please enter a valid Indian mobile number.",
+            decimal: "Please enter a valid decimal number.",
+            number: "Only numbers are allowed.",
+            required: "This field is required."
+        },
+        hi: {
+            textOnly: "केवल अक्षर मान्य हैं, खाली जगह नहीं।",
+            textSpace: "केवल अक्षर और खाली जगह मान्य हैं।",
+            noSpecial: "विशेष चिह्न मान्य नहीं हैं।",
+            mobile: "कृपया सही भारतीय मोबाइल नंबर भरें।",
+            decimal: "कृपया सही दशमलव संख्या भरें।",
+            number: "केवल अंक मान्य हैं।",
+            required: "यह जानकारी भरना ज़रूरी है।"
         }
+    };
 
+    // <html lang="..."> se current language leta hai, na mile to English
+    function msg(key) {
+        var lang = (document.documentElement.lang || "en").split("-")[0].toLowerCase();
+        return (messages[lang] || messages.en)[key];
+    }
+
+    /* ==========================================================
+       Kisi bhi language ke digits ko 0-9 me badalna
+    ========================================================== */
+
+    function toAsciiDigits(input) {
+        return input.replace(/\p{Nd}/gu, function (ch) {
+            var code = ch.codePointAt(0);
+            var n = 0;
+            while (/\p{Nd}/u.test(String.fromCodePoint(code - n - 1))) n++;
+            return String(n % 10);
+        });
+    }
+
+    /* ==========================================================
+       Validation Functions (all languages)
+       \p{L} = akshar, \p{M} = matra/halant,
+       \u200C \u200D = joiner (Indic, Urdu/Persian typing)
+    ========================================================== */
+
+    function validateOnlyAlphabets(input) {
+        return /^\p{L}[\p{L}\p{M}\u200C\u200D]*$/u.test(input);
+    }
+
+    function validateAlphabetsWithSpace(input) {
+        return /^\s*\p{L}[\p{L}\p{M}\u200C\u200D\s]*$/u.test(input);
+    }
+
+    function validateNoSpecialChars(input) {
+        return /^\s*[\p{L}\p{N}][\p{L}\p{M}\p{N}\u200C\u200D\s]*$/u.test(input);
+    }
+
+    function validateIndianMobile(input) {
+        return /^(?:\+91)?[6-9]\d{9}$/.test(toAsciiDigits(input));
+    }
+
+    function validateDecimal(input) {
+        return /^(\d+(\.\d+)?|\.\d+)$/.test(toAsciiDigits(input));
+    }
+
+    function validateNumberOnly(input) {
+        return /^\d+$/.test(toAsciiDigits(input));
+    }
+
+    var rules = [
+        { cls: "text-only", test: validateOnlyAlphabets, key: "textOnly" },
+        { cls: "textspaceonly", test: validateAlphabetsWithSpace, key: "textSpace" },
+        { cls: "nospecialchars", test: validateNoSpecialChars, key: "noSpecial" },
+        { cls: "indianmobile", test: validateIndianMobile, key: "mobile" },
+        { cls: "decimal", test: validateDecimal, key: "decimal" },
+        { cls: "number-only", test: validateNumberOnly, key: "number" }
+    ];
+
+    var ruleSelector = rules.map(function (r) { return "." + r.cls; }).join(",");
+
+    /* ==========================================================
+       Show/Hide Validation Error
+    ========================================================== */
+
+    function validateField($el) {
+        $el.removeClass("is-invalid");
+        $el.next(".jquery-validation-error").remove();
+
+        var value = $el.val() || "";
+        if ($.trim(value) === "") return true;
+
+        for (var i = 0; i < rules.length; i++) {
+            if ($el.hasClass(rules[i].cls) && !rules[i].test(value)) {
+                $el.addClass("is-invalid");
+                $("<span class='jquery-validation-error text-danger'></span>")
+                    .text(msg(rules[i].key))
+                    .insertAfter($el);
+                return false;
+            }
+        }
         return true;
     }
 
     /* ==========================================================
-       Validation Functions
+       Input Restriction (numbers)
     ========================================================== */
 
-    //function validateOnlyAlphabets(input) {
-    //    return /^[A-Za-z]+$/.test(input);
-    //}
-
-    //function validateAlphabetsWithSpace(input) {
-    //    return /^[A-Za-z\s]+$/.test(input);
-    //}
-
-    //function validateNoSpecialChars(input) {
-    //    return /^[A-Za-z0-9\s]+$/.test(input);
-    //}
-    // Only alphabets (any language)
-    function validateOnlyAlphabets(input) {
-        return /^\p{L}+$/u.test(input);
+    function setIfChanged($el, value) {
+        if ($el.val() !== value) $el.val(value);
     }
 
-    // Alphabets with spaces (any language)
-    function validateAlphabetsWithSpace(input) {
-        return /^[\p{L}\s]+$/u.test(input);
-    }
+    $(document).on("input compositionend", ".decimal", function (e) {
+        if (e.originalEvent && e.originalEvent.isComposing) return;
 
-    // Alphabets + Numbers + Spaces (any language)
-    function validateNoSpecialChars(input) {
-        return /^[\p{L}\p{N}\s]+$/u.test(input);
-    }
-
-    function validateIndianMobile(input) {
-        return /^(?:\+91)?[6-9]\d{9}$/.test(input);
-    }
-
-    function validateDecimal(input) {
-        return /^(\d+(\.\d+)?|\.\d+)$/.test(input);
-    }
-
-    function validateNumberOnly(input) {
-        return /^\d+$/.test(input);
-    }
-
-    /* ==========================================================
-       Input Restriction
-    ========================================================== */
-
-    // Decimal
-    $(document).on("input", ".decimal", function () {
-
-        var value = $(this).val();
-
-        value = value.replace(/[^0-9.]/g, "");
+        var $el = $(this);
+        var value = toAsciiDigits($el.val())
+            .replace(/\u066B/g, ".")          // Arabic decimal separator
+            .replace(/[^0-9.]/g, "");
 
         var parts = value.split(".");
-
         if (parts.length > 2) {
             value = parts[0] + "." + parts.slice(1).join("");
         }
-
-        $(this).val(value);
-
+        setIfChanged($el, value);
     });
 
-    // Number Only
-    $(document).on("input", ".number-only", function () {
+    $(document).on("input compositionend", ".number-only", function (e) {
+        if (e.originalEvent && e.originalEvent.isComposing) return;
 
-        $(this).val(
-            $(this).val().replace(/\D/g, "")
-        );
+        var $el = $(this);
+        setIfChanged($el, toAsciiDigits($el.val()).replace(/\D/g, ""));
+    });
 
+    // Mobile: field chhodte hi digits 0-9 me
+    $(document).on("change", ".indianmobile", function () {
+        setIfChanged($(this), toAsciiDigits($(this).val()));
     });
 
     /* ==========================================================
        Live Validation
     ========================================================== */
 
-    $(document).on(
-        "input change",
-        ".text-only,.textspaceonly,.nospecialchars,.indianmobile,.decimal,.number-only",
-        function () {
-
-            var $el = $(this);
-
-            var value = $el.val();
-
-            if ($el.hasClass("text-only")) {
-
-                toggleValidationError(
-                    $el,
-                    validateOnlyAlphabets(value),
-                    "Only alphabets without spaces are allowed."
-                );
-
-            }
-
-            else if ($el.hasClass("textspaceonly")) {
-
-                toggleValidationError(
-                    $el,
-                    validateAlphabetsWithSpace(value),
-                    "Only alphabets and spaces are allowed."
-                );
-
-            }
-
-            else if ($el.hasClass("nospecialchars")) {
-
-                toggleValidationError(
-                    $el,
-                    validateNoSpecialChars(value),
-                    "Special characters are not allowed."
-                );
-
-            }
-
-            else if ($el.hasClass("indianmobile")) {
-
-                toggleValidationError(
-                    $el,
-                    validateIndianMobile(value),
-                    "Please enter a valid Indian mobile number."
-                );
-
-            }
-
-            else if ($el.hasClass("decimal")) {
-
-                toggleValidationError(
-                    $el,
-                    validateDecimal(value),
-                    "Please enter a valid decimal number."
-                );
-
-            }
-
-            else if ($el.hasClass("number-only")) {
-
-                toggleValidationError(
-                    $el,
-                    validateNumberOnly(value),
-                    "Only numbers are allowed."
-                );
-
-            }
-
-        });
+    $(document).on("input change compositionend", ruleSelector, function (e) {
+        if (e.originalEvent && e.originalEvent.isComposing) return;
+        validateField($(this));
+    });
 
     /* ==========================================================
        Select2 Required Validation
     ========================================================== */
 
-    $(document).on("change", "select.form-control.select2.required", function () {
+    var selectSelector = "select.form-control.select2.required";
 
-        var $select = $(this);
+    function validateSelect($select) {
+        var $container = $select.next(".select2-container");
 
-        if ($select.val() !== "" && $select.val() !== null) {
+        $container.removeClass("is-invalid");
+        $select.closest(".form-group,.mb-3").find(".select2-required-error").remove();
 
-            var $container = $select.next(".select2-container");
+        var value = $select.val();
+        var empty = value === null || value === "" || value.length === 0;
 
-            $container.removeClass("is-invalid");
-
-            $container
-                .find(".select2-selection")
-                .removeClass("is-invalid");
-
-            $select
-                .closest(".form-group,.mb-3")
-                .find(".select2-required-error")
-                .remove();
-
+        if (empty) {
+            $container.addClass("is-invalid");
+            $("<span class='select2-required-error text-danger'></span>")
+                .text(msg("required"))
+                .insertAfter($container);
         }
+        return !empty;
+    }
 
+    $(document).on("change", selectSelector, function () {
+        var value = $(this).val();
+        if (value !== null && value !== "" && value.length !== 0) {
+            validateSelect($(this));
+        }
     });
 
     /* ==========================================================
@@ -406,155 +188,384 @@ $(function () {
     ========================================================== */
 
     $(document).on("submit", "form", function (e) {
-
         var $form = $(this);
-
         var isValid = true;
 
-        /* -----------------------------
-           Select2 Required
-        ----------------------------- */
-
-        $form.find("select.form-control.select2.required").each(function () {
-
-            var $select = $(this);
-
-            var $container = $select.next(".select2-container");
-
-            $container.removeClass("is-invalid");
-
-            $select
-                .closest(".form-group,.mb-3")
-                .find(".select2-required-error")
-                .remove();
-
-            if ($select.val() === "" || $select.val() === null) {
-
-                isValid = false;
-
-                $container.addClass("is-invalid");
-
-                $container.after(
-                    '<span class="select2-required-error text-danger">This field is required.</span>'
-                );
-
-            }
-
+        $form.find(selectSelector).each(function () {
+            if (!validateSelect($(this))) isValid = false;
         });
 
-        /* -----------------------------
-           Text Only
-        ----------------------------- */
-
-        $form.find(".text-only").each(function () {
-
-            if (!toggleValidationError($(this),
-                validateOnlyAlphabets($(this).val()),
-                "Only alphabets without spaces are allowed.")) {
-
-                isValid = false;
-
-            }
-
+        $form.find(ruleSelector).each(function () {
+            if (!validateField($(this))) isValid = false;
         });
-
-        /* -----------------------------
-           Text With Space
-        ----------------------------- */
-
-        $form.find(".textspaceonly").each(function () {
-
-            if (!toggleValidationError($(this),
-                validateAlphabetsWithSpace($(this).val()),
-                "Only alphabets and spaces are allowed.")) {
-
-                isValid = false;
-
-            }
-
-        });
-
-        /* -----------------------------
-           No Special Characters
-        ----------------------------- */
-
-        $form.find(".nospecialchars").each(function () {
-
-            if (!toggleValidationError($(this),
-                validateNoSpecialChars($(this).val()),
-                "Special characters are not allowed.")) {
-
-                isValid = false;
-
-            }
-
-        });
-
-        /* -----------------------------
-           Mobile
-        ----------------------------- */
-
-        $form.find(".indianmobile").each(function () {
-
-            if (!toggleValidationError($(this),
-                validateIndianMobile($(this).val()),
-                "Please enter a valid Indian mobile number.")) {
-
-                isValid = false;
-
-            }
-
-        });
-
-        /* -----------------------------
-           Decimal
-        ----------------------------- */
-
-        $form.find(".decimal").each(function () {
-
-            if (!toggleValidationError($(this),
-                validateDecimal($(this).val()),
-                "Please enter a valid decimal number.")) {
-
-                isValid = false;
-
-            }
-
-        });
-
-        /* -----------------------------
-           Number Only
-        ----------------------------- */
-
-        $form.find(".number-only").each(function () {
-
-            if (!toggleValidationError($(this),
-                validateNumberOnly($(this).val()),
-                "Only numbers are allowed.")) {
-
-                isValid = false;
-
-            }
-
-        });
-
-        /* -----------------------------
-           Stop Submit
-        ----------------------------- */
 
         if (!isValid) {
-
             e.preventDefault();
 
-            $("html,body").animate({
-
-                scrollTop:
-                    $form.find(".is-invalid").first().offset().top - 120
-
-            }, 300);
-
+            var $first = $form.find(".is-invalid").first();
+            if ($first.length) {
+                $("html,body").animate({ scrollTop: $first.offset().top - 120 }, 300);
+            }
         }
-
     });
 
 });
+
+// $(function () {
+
+//     /* ==========================================================
+//        Helper Function : Show/Hide Validation Error
+//     ========================================================== */
+
+//     function toggleValidationError($element, isValid, errorMessage) {
+
+//         $element.removeClass("is-invalid");
+//         $element.parent().find(".jquery-validation-error").remove();
+
+//         if (!isValid && $.trim($element.val()) !== "") {
+
+//             $element.addClass("is-invalid");
+
+//             $element.after(
+//                 '<span class="jquery-validation-error text-danger">' +
+//                 errorMessage +
+//                 "</span>"
+//             );
+
+//             return false;
+//         }
+
+//         return true;
+//     }
+
+//     /* ==========================================================
+//        Validation Functions
+//     ========================================================== */
+
+//     //function validateOnlyAlphabets(input) {
+//     //    return /^[A-Za-z]+$/.test(input);
+//     //}
+
+//     //function validateAlphabetsWithSpace(input) {
+//     //    return /^[A-Za-z\s]+$/.test(input);
+//     //}
+
+//     //function validateNoSpecialChars(input) {
+//     //    return /^[A-Za-z0-9\s]+$/.test(input);
+//     //}
+//     // Only alphabets (any language)
+//     function validateOnlyAlphabets(input) {
+//         return /^\p{L}+$/u.test(input);
+//     }
+
+//     // Alphabets with spaces (any language)
+//     function validateAlphabetsWithSpace(input) {
+//         return /^[\p{L}\s]+$/u.test(input);
+//     }
+
+//     // Alphabets + Numbers + Spaces (any language)
+//     function validateNoSpecialChars(input) {
+//         return /^[\p{L}\p{N}\s]+$/u.test(input);
+//     }
+
+//     function validateIndianMobile(input) {
+//         return /^(?:\+91)?[6-9]\d{9}$/.test(input);
+//     }
+
+//     function validateDecimal(input) {
+//         return /^(\d+(\.\d+)?|\.\d+)$/.test(input);
+//     }
+
+//     function validateNumberOnly(input) {
+//         return /^\d+$/.test(input);
+//     }
+
+//     /* ==========================================================
+//        Input Restriction
+//     ========================================================== */
+
+//     // Decimal
+//     $(document).on("input", ".decimal", function () {
+
+//         var value = $(this).val();
+
+//         value = value.replace(/[^0-9.]/g, "");
+
+//         var parts = value.split(".");
+
+//         if (parts.length > 2) {
+//             value = parts[0] + "." + parts.slice(1).join("");
+//         }
+
+//         $(this).val(value);
+
+//     });
+
+//     // Number Only
+//     $(document).on("input", ".number-only", function () {
+
+//         $(this).val(
+//             $(this).val().replace(/\D/g, "")
+//         );
+
+//     });
+
+//     /* ==========================================================
+//        Live Validation
+//     ========================================================== */
+
+//     $(document).on(
+//         "input change",
+//         ".text-only,.textspaceonly,.nospecialchars,.indianmobile,.decimal,.number-only",
+//         function () {
+
+//             var $el = $(this);
+
+//             var value = $el.val();
+
+//             if ($el.hasClass("text-only")) {
+
+//                 toggleValidationError(
+//                     $el,
+//                     validateOnlyAlphabets(value),
+//                     "Only alphabets without spaces are allowed."
+//                 );
+
+//             }
+
+//             else if ($el.hasClass("textspaceonly")) {
+
+//                 toggleValidationError(
+//                     $el,
+//                     validateAlphabetsWithSpace(value),
+//                     "Only alphabets and spaces are allowed."
+//                 );
+
+//             }
+
+//             else if ($el.hasClass("nospecialchars")) {
+
+//                 toggleValidationError(
+//                     $el,
+//                     validateNoSpecialChars(value),
+//                     "Special characters are not allowed."
+//                 );
+
+//             }
+
+//             else if ($el.hasClass("indianmobile")) {
+
+//                 toggleValidationError(
+//                     $el,
+//                     validateIndianMobile(value),
+//                     "Please enter a valid Indian mobile number."
+//                 );
+
+//             }
+
+//             else if ($el.hasClass("decimal")) {
+
+//                 toggleValidationError(
+//                     $el,
+//                     validateDecimal(value),
+//                     "Please enter a valid decimal number."
+//                 );
+
+//             }
+
+//             else if ($el.hasClass("number-only")) {
+
+//                 toggleValidationError(
+//                     $el,
+//                     validateNumberOnly(value),
+//                     "Only numbers are allowed."
+//                 );
+
+//             }
+
+//         });
+
+//     /* ==========================================================
+//        Select2 Required Validation
+//     ========================================================== */
+
+//     $(document).on("change", "select.form-control.select2.required", function () {
+
+//         var $select = $(this);
+
+//         if ($select.val() !== "" && $select.val() !== null) {
+
+//             var $container = $select.next(".select2-container");
+
+//             $container.removeClass("is-invalid");
+
+//             $container
+//                 .find(".select2-selection")
+//                 .removeClass("is-invalid");
+
+//             $select
+//                 .closest(".form-group,.mb-3")
+//                 .find(".select2-required-error")
+//                 .remove();
+
+//         }
+
+//     });
+
+//     /* ==========================================================
+//        Form Submit Validation
+//     ========================================================== */
+
+//     $(document).on("submit", "form", function (e) {
+
+//         var $form = $(this);
+
+//         var isValid = true;
+
+//         /* -----------------------------
+//            Select2 Required
+//         ----------------------------- */
+
+//         $form.find("select.form-control.select2.required").each(function () {
+
+//             var $select = $(this);
+
+//             var $container = $select.next(".select2-container");
+
+//             $container.removeClass("is-invalid");
+
+//             $select
+//                 .closest(".form-group,.mb-3")
+//                 .find(".select2-required-error")
+//                 .remove();
+
+//             if ($select.val() === "" || $select.val() === null) {
+
+//                 isValid = false;
+
+//                 $container.addClass("is-invalid");
+
+//                 $container.after(
+//                     '<span class="select2-required-error text-danger">This field is required.</span>'
+//                 );
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            Text Only
+//         ----------------------------- */
+
+//         $form.find(".text-only").each(function () {
+
+//             if (!toggleValidationError($(this),
+//                 validateOnlyAlphabets($(this).val()),
+//                 "Only alphabets without spaces are allowed.")) {
+
+//                 isValid = false;
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            Text With Space
+//         ----------------------------- */
+
+//         $form.find(".textspaceonly").each(function () {
+
+//             if (!toggleValidationError($(this),
+//                 validateAlphabetsWithSpace($(this).val()),
+//                 "Only alphabets and spaces are allowed.")) {
+
+//                 isValid = false;
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            No Special Characters
+//         ----------------------------- */
+
+//         $form.find(".nospecialchars").each(function () {
+
+//             if (!toggleValidationError($(this),
+//                 validateNoSpecialChars($(this).val()),
+//                 "Special characters are not allowed.")) {
+
+//                 isValid = false;
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            Mobile
+//         ----------------------------- */
+
+//         $form.find(".indianmobile").each(function () {
+
+//             if (!toggleValidationError($(this),
+//                 validateIndianMobile($(this).val()),
+//                 "Please enter a valid Indian mobile number.")) {
+
+//                 isValid = false;
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            Decimal
+//         ----------------------------- */
+
+//         $form.find(".decimal").each(function () {
+
+//             if (!toggleValidationError($(this),
+//                 validateDecimal($(this).val()),
+//                 "Please enter a valid decimal number.")) {
+
+//                 isValid = false;
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            Number Only
+//         ----------------------------- */
+
+//         $form.find(".number-only").each(function () {
+
+//             if (!toggleValidationError($(this),
+//                 validateNumberOnly($(this).val()),
+//                 "Only numbers are allowed.")) {
+
+//                 isValid = false;
+
+//             }
+
+//         });
+
+//         /* -----------------------------
+//            Stop Submit
+//         ----------------------------- */
+
+//         if (!isValid) {
+
+//             e.preventDefault();
+
+//             $("html,body").animate({
+
+//                 scrollTop:
+//                     $form.find(".is-invalid").first().offset().top - 120
+
+//             }, 300);
+
+//         }
+
+//     });
+
+// });

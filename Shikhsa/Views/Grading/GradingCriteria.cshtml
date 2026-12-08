@@ -10,7 +10,7 @@
 
         <div class="page-header">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div>
+                @* <div>
                     <h3>
                         <i class="fa fa-list-check"></i>
                         @Localizer.Get("Manage Grading Criteria")
@@ -18,12 +18,14 @@
                     <small>
                         @Localizer.Get("Define and manage grading criteria for student evaluations.")
                     </small>
-                </div>
+                </div> *@
                 <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#bulkModal">
-                        <i class="fa fa-stack"></i>
-                        @Localizer.Get("Bulk Create")
-                    </button>
+                    <permission controller="Grading" action="GradingCriteria" type="create">
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#bulkModal">
+                            <i class="ti ti-layers"></i>
+                            @Localizer.Get("Bulk Create")
+                        </button>
+                    </permission>
                     <button class="btn btn-success btn-sm" onclick="exportGradingCriteriaExcel()">
                         <i class="fa fa-download"></i>
                         @Localizer.Get("Export CSV")
@@ -35,11 +37,11 @@
         <div class="form-card">
             <form asp-action="SaveGradingCriteria" method="post">
                 <input asp-for="Criteria.GradingCriteriaId" type="hidden" />
-
+@* 
                 <div class="section-title">
                     <i class="fa fa-plus-circle-fill text-primary"></i>
                     @Localizer.Get("Add New Grading Criteria")
-                </div>
+                </div> *@
 
                 <div class="row g-3">
                     <!-- Term -->
@@ -117,10 +119,12 @@
                 </div>
 
                 <div class="text-end mt-3">
-                    <button class="btn btn-purple px-5">
-                        <i class="fa fa-check-circle"></i>
-                        @Localizer.Get("Save")
-                    </button>
+                    <permission controller="Grading" action="GradingCriteria" type="create">
+                        <button class="btn btn-success btn-sm">
+                            <i class="fa fa-check-circle"></i>
+                            @Localizer.Get("Save")
+                        </button>
+                    </permission>
                 </div>
             </form>
 
@@ -133,7 +137,7 @@
                             @Localizer.Get("Grading Criteria List")
                         </h5>
                         <button class="btn btn-success btn-sm" id="btnRefresh">
-                            <i class="fa fa-arrow-clockwise"></i>
+                            <i class="fa fa-refresh fa-spin"></i>
                             @Localizer.Get("Refresh")
                         </button>
                     </div>

@@ -107,15 +107,17 @@
 
                     </table>
 
-                    <button type="button"
-                            class="btn btn-success btn-sm btnAddTeacher"
-                            data-class="@cls.ClassId">
-
-                        <i class="fa fa-plus-circle"></i>
-
-                        @Localizer.Get("Add Teacher")
-
-                    </button>
+                    <permission controller="ClassTeacher" action="TeacherAllocation" type="create">
+                        <button type="button"
+                                class="btn btn-success btn-sm btnAddTeacher"
+                                data-class="@cls.ClassId">
+    
+                            <i class="fa fa-plus-circle"></i>
+    
+                            @Localizer.Get("Add Teacher")
+    
+                        </button>
+                    </permission>
 
                 </div>
 

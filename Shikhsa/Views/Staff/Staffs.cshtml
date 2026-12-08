@@ -14,7 +14,7 @@
             <h4 class="mb-0">
                 <i class="ti ti-users"></i> @Localizer.Get("Staff List")
             </h4>
-            <permission controller="Staff" action="Staffs" type="View">
+            <permission controller="Staff" action="Staffs" type=create">
                 <a asp-action="SaveStaffs" class="btn btn-light mt-2 mt-sm-0">
                     <i class="ti ti-plus"></i> @Localizer.Get("Add Staff")
                 </a>
@@ -128,24 +128,24 @@
                                     </td>
                                     <td>
                                         <div class="d-flex flex-wrap gap-1">
-                                            <permission controller="Students" action="Profile" type="View">
+                                            <permission controller="Staff" action="Staffs" type="edit">
                                                 <a asp-action="SaveStaffs" asp-route-id="@item.StaffId"
                                                    class="btn btn-primary btn-sm" title="@Localizer.Get("Edit")">
                                                     <i class="ti ti-edit"></i>
                                                 </a>
                                             </permission>
-                                            <permission controller="Students" action="Profile" type="View">
+                                            <permission controller="Staff" action="Profile" type="View">
                                                 <a asp-action="Profile" asp-route-id="@item.StaffId"
                                                    class="btn btn-info btn-sm" title="@Localizer.Get("View")">
                                                     <i class="ti ti-eye"></i>
                                                 </a>
                                             </permission>
-                                            <permission controller="Students" action="Profile" type="View">
+                                            <permission ccontroller="Staff" action="Staffs" type="delete">
                                                 <button class="btn btn-danger btn-sm btnDelete" data-id="@item.StaffId" title="@Localizer.Get("Delete")">
                                                     <i class="ti ti-trash"></i>
                                                 </button>
                                             </permission>
-                                            <permission controller="Students" action="Profile" type="View">
+                                            <permission controller="Staff" action="Staffs" type="View">
                                                 <button class="btn btn-warning btn-sm btnReset" data-id="@item.StaffId" title="@Localizer.Get("Reset Password")">
                                                     <i class="ti ti-key"></i>
                                                 </button>

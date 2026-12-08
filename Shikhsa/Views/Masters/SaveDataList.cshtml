@@ -105,8 +105,19 @@
                             </div>
 
                             <div class="mt-3 d-flex flex-wrap gap-2">
-                                <button type="submit" class="btn btn-success">@Localizer.Get("Save")</button>
-                                <a asp-action="DataList" class="btn btn-secondary">@Localizer.Get("Cancel")</a>
+                                @if (Model.DataList.DataListId == 0)
+                                {
+                                    <permission controller="Masters" action="DataList" type="create">
+                                        <button type="submit" class="btn btn-success btn-sm">@Localizer.Get("Save")</button>
+                                    </permission>
+                                }
+                                else
+                                {
+                                    <permission controller="Masters" action="DataList" type="edit">
+                                    <button type="submit" class="btn btn-success btn-sm">@Localizer.Get("Save")</button>
+                                    </permission>
+                                }
+                                <a asp-action="DataList" class="btn btn-secondary btn-sm">@Localizer.Get("Cancel")</a>
                             </div>
                         </div>
 

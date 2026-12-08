@@ -250,7 +250,9 @@
             }
 
             <div class="cert-actions">
-                <button type="submit" class="btn btn--primary">@Localizer.Get("Save & Preview / Print")</button>
+                <permission controller="Certificate" action="Index" type="create">
+                    <button type="submit" class="btn btn--primary">@Localizer.Get("Save & Preview / Print")</button>
+                </permission>
             </div>
         </div>
 

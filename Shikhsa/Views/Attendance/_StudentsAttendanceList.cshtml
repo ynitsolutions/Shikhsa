@@ -9,7 +9,7 @@
                 <div class="card  text-white text-center summary-card">
                     <div class="card-body py-2">
                         <h3 id="totalCount">@Model.Students.Count</h3>
-                        <small>@Localizer.Get("Total") @Localizer.Get("Students")</small>
+                        <small>@Localizer.Get("Total Students")</small>
                     </div>
                 </div>
             </div>
@@ -106,7 +106,7 @@
 
         <!-- Responsive Action Buttons -->
         <div class="card-footer d-flex flex-wrap justify-content-end gap-2">
-            <button type="submit" asp-action="ExportAttendanceExcel" class="btn btn-success btn-sm d-flex align-items-center gap-1">
+            <button type="submit" asp-action="ExportAttendance" class="btn btn-success btn-sm d-flex align-items-center gap-1">
                 <i class="fa fa-file-excel"></i> @Localizer.Get("Export Excel")
             </button>
             <permission controller="Attendance" action="StudentsAttendance" type="create">

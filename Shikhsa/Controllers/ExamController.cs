@@ -267,7 +267,7 @@ namespace Shikhsa.Controllers
         }
         #endregion
         #region CoScholastic
-        public async Task<IActionResult> CoScholastic(int id = 0)
+        public async Task<IActionResult> CoScholastic(long id = 0)
         {
             CoScholasticPageVM vm = new();
 
@@ -325,7 +325,7 @@ namespace Shikhsa.Controllers
             return RedirectToAction(nameof(CoScholastic));
         }
 
-        public async Task<IActionResult> DeleteCoScholastic(int id)
+        public async Task<IActionResult> DeleteCoScholastic(long id)
         {
             var data = await _context.CoScholastics.FindAsync(id);
             var currentUser = HttpContext.Session.GetCurrentUser();
@@ -349,7 +349,7 @@ namespace Shikhsa.Controllers
         //    vm.ClassList = GetDataListItems("Class");
         //    return View(vm);
         //}
-        public async Task<IActionResult> CoScholasticArea(long? id, long? coScholasticId, int? classId)
+        public async Task<IActionResult> CoScholasticArea(long? id, long? searchCoScholasticId, int? searchClassId)
         {
             CoScholasticAreaVM vm = new();
                 vm = await _repository.GetDropdownsAsync();
@@ -360,7 +360,7 @@ namespace Shikhsa.Controllers
                 vm.CoScholasticArea = await _repository.GetCoScholasticAreaByIdAsync(id.Value);
             }
 
-            ViewBag.List = await _repository.GetCoScholasticAreaListAsync(coScholasticId, classId);
+            ViewBag.List = await _repository.GetCoScholasticAreaListAsync(searchCoScholasticId, searchClassId);
 
             return View(vm);
         }
@@ -374,7 +374,7 @@ namespace Shikhsa.Controllers
                 model.ClassList = vm.ClassList;
                 model.CoScholasticList = vm.CoScholasticList;
 
-                return View("Index", model);
+                return View("CoScholasticArea", model);
             }
             var currentUser = HttpContext.Session.GetCurrentUser();
             string userName = currentUser?.UserName ?? User.Identity?.Name ?? "";

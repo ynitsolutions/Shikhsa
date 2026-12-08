@@ -1,10 +1,10 @@
 ﻿@model Shikhsa.ViewModels.FeeFrequencyPageVM
 
 @{
-    ViewData["Title"] = "Fee Frequency Master";
+    ViewData["Title"] = @Localizer.Get("Fee Frequency Master");
 }
 
-<style>
+@* <style>
     /* ── Custom responsive tweaks for this view ── */
     .card-header .d-flex {
         flex-wrap: wrap;
@@ -110,7 +110,7 @@
             max-width: 16.6667%;
         }
     }
-</style>
+</style> *@
 
 <div class="container-fluid mt-2 mt-sm-3">
 
@@ -137,9 +137,7 @@
 
         <div class="card-body p-2 p-sm-3 p-md-4">
 
-            <form asp-action="SaveFeeFrequency"
-                  method="post"
-                  autocomplete="off">
+            <form asp-action="SaveFeeFrequency" method="post" autocomplete="off">
 
                 @Html.AntiForgeryToken()
 
@@ -208,11 +206,26 @@
                 <!-- ── Form Actions ── -->
                 <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 form-actions">
 
-                    <button type="submit"
-                            class="btn btn-primary btn-sm order-2 order-sm-1">
-                        <i class="fa fa-save"></i>
-                        @(Model.Form.FrequencyId == 0 ? @Localizer.Get("Save") : @Localizer.Get("Update"))
-                    </button>
+                    @if (Model.Form.FrequencyId == 0)
+                    {
+                        <permission controller="FeeHeading" action="FeeFrequency" type="create">
+                        <button type="submit"
+                                class="btn btn-primary btn-sm order-2 order-sm-1">
+                            <i class="fa fa-save"></i>
+                            @(Model.Form.FrequencyId == 0 ? @Localizer.Get("Save") : @Localizer.Get("Update"))
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="FeeHeading" action="FeeFrequency" type="edit">
+                        <button type="submit"
+                                class="btn btn-primary btn-sm order-2 order-sm-1">
+                            <i class="fa fa-save"></i>
+                            @(Model.Form.FrequencyId == 0 ? @Localizer.Get("Save") : @Localizer.Get("Update"))
+                        </button>
+                        </permission>
+                    }
 
                     <a asp-action="Index"
                        class="btn btn-secondary btn-sm order-1 order-sm-2">
@@ -231,7 +244,7 @@
     <!-- ──── LIST CARD ──── -->
     <div class="card shadow-sm mt-3 mt-sm-4">
 
-        <div class="card-header bg-dark text-white py-2 py-sm-3">
+        <div class="card-header  py-2 py-sm-3">
 
             <div class="d-flex justify-content-between align-items-center">
 

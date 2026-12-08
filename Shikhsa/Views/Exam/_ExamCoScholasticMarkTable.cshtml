@@ -33,13 +33,15 @@
                             <th class="text-center" style="min-width:120px;">
                                 @if (Model.IsClassTeacher.GetValueOrDefault())
                                 {
-                                    <button type="button"
-                                            class="btn btn-link btn-sm p-0"
-                                            id="toggleAllFreeze"
-                                            title="Freeze / Unfreeze All">
-                                        <i id="toggleAllFreezeIcon"
-                                           class="fa-solid fa-lock-open text-success fs-5"></i>
-                                    </button>
+                                    <permission controller="Exam" action="CoScholasticMarkEntry" type="edit">
+                                        <button type="button"
+                                                class="btn btn-link btn-sm p-0"
+                                                id="toggleAllFreeze"
+                                                title="Freeze / Unfreeze All">
+                                            <i id="toggleAllFreezeIcon"
+                                               class="fa-solid fa-lock-open text-success fs-5"></i>
+                                        </button>
+                                    </permission>
                                 }
                                 else
                                 {
@@ -92,9 +94,11 @@
                                     @if (Model.IsClassTeacher.GetValueOrDefault())
                                     {
                                         <input asp-for="Students[i].IsFreeze" class="freeze-value" type="hidden" />
-                                        <button type="button" class="btn btn-sm btn-link toggle-freeze p-0">
-                                            <i class="freeze-icon fa-solid @(Model.Students[i].IsFreeze ? "fa-lock text-danger" : "fa-lock-open text-success") fs-5"></i>
-                                        </button>
+                                        <permission controller="Exam" action="CoScholasticMarkEntry" type="edit">
+                                            <button type="button" class="btn btn-sm btn-link toggle-freeze p-0">
+                                                <i class="freeze-icon fa-solid @(Model.Students[i].IsFreeze ? "fa-lock text-danger" : "fa-lock-open text-success") fs-5"></i>
+                                            </button>
+                                        </permission>
                                     }
                                     else
                                     {
@@ -119,11 +123,13 @@
                     class="btn btn-success btn-sm d-flex align-items-center gap-1">
                 <i class="fa fa-file-excel"></i> @Localizer.Get("Export Excel")
             </button>
-            <button type="submit"
-                    asp-action="CoScholasticMarkEntry"
-                    class="btn btn-primary btn-sm d-flex align-items-center gap-1">
-                <i class="fa fa-save"></i> @Localizer.Get("Save Grades")
-            </button>
+            <permission controller="Exam" action="CoScholasticMarkEntry" type="edit">
+                <button type="submit"
+                        asp-action="CoScholasticMarkEntry"
+                        class="btn btn-primary btn-sm d-flex align-items-center gap-1">
+                    <i class="fa fa-save"></i> @Localizer.Get("Save Grades")
+                </button>
+            </permission>
         </div>
 
     </div>

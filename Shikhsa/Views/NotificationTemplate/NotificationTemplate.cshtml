@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<Shikhsa.Models.Notification.NotificationTemplate>
 
 @{
-    ViewData["Title"] = "Notification Templates";
+    ViewData["Title"] = @Localizer.Get("Notification Templates");
 }
 
 <div class="card shadow-sm">
@@ -14,14 +14,16 @@
                 @Localizer.Get("Notification Templates")
             </h5>
 
-            <a asp-action="SaveNotificationTemplate"
-               class="btn btn-light">
-
-                <i class="fa fa-plus-circle"></i>
-
-                @Localizer.Get("Add Template")
-
-            </a>
+            <permission controller="NotificationTemplate" action="NotificationTemplate" type="create">
+                <a asp-action="SaveNotificationTemplate"
+                   class="btn btn-primary btn-sm">
+    
+                    <i class="fa fa-plus-circle"></i>
+    
+                    @Localizer.Get("Add Template")
+    
+                </a>
+            </permission>
 
         </div>
 
@@ -112,20 +114,24 @@
 
                         <td>
 
-                            <a asp-action="SaveNotificationTemplate"
-                               asp-route-id="@item.NotificationTemplateId"
-                               class="btn btn-warning btn-sm">
+                            <permission controller="NotificationTemplate" action="NotificationTemplate" type="edit">
+                                <a asp-action="SaveNotificationTemplate"
+                                   asp-route-id="@item.NotificationTemplateId"
+                                   class="btn btn-warning btn-sm">
+    
+                                    <i class="fa fa-pencil-square"></i>
+    
+                                </a>
+                            </permission>
 
-                                <i class="fa fa-pencil-square"></i>
-
-                            </a>
-
-                            <button class="btn btn-danger btn-sm"
-                                    onclick="Delete(@item.NotificationTemplateId)">
-
-                                <i class="fa fa-trash"></i>
-
-                            </button>
+                            <permission controller="NotificationTemplate" action="NotificationTemplate" type="delete">
+                                <button class="btn btn-danger btn-sm"
+                                        onclick="Delete(@item.NotificationTemplateId)">
+    
+                                    <i class="fa fa-trash"></i>
+    
+                                </button>
+                            </permission>
 
                         </td>
 

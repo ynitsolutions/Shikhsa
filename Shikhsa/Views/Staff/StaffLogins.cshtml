@@ -59,9 +59,11 @@
 
                 <!-- Action Buttons -->
                 <div class="col-12 col-sm-6 col-lg-2">
-                    <button type="button" class="btn btn-success w-100" id="btnSave">
-                        <i class="ti ti-device-floppy"></i> @Localizer.Get("Save")
-                    </button>
+                    <permission controller="Staff" action="StaffLogins" type="edit">
+                        <button type="button" class="btn btn-success w-100" id="btnSave">
+                            <i class="ti ti-device-floppy"></i> @Localizer.Get("Save")
+                        </button>
+                    </permission>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-2">
                     <button type="button" class="btn btn-secondary w-100" id="btnClear">

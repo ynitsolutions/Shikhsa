@@ -7,10 +7,12 @@
 <div style="max-width:900px; margin:24px auto; font-family:sans-serif;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
         <h2>@Localizer.Get(type == "tc" ? "Transfer Certificates" : "Character Certificates")</h2>
-        <a asp-action="Create" asp-route-type="@type"
-           style="background:#2563eb;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px;">
-            + @Localizer.Get("New") @type.ToUpper()
-        </a>
+        <permission controller="Certificate" action="Index" type="create">
+            <a asp-action="Create" asp-route-type="@type"
+               style="background:#2563eb;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px;">
+                + @Localizer.Get("New") @type.ToUpper()
+            </a>
+        </permission>
     </div>
 
     <table style="width:100%; border-collapse:collapse; font-size:14px;">
@@ -41,7 +43,9 @@
                             <form asp-action="Delete" asp-route-id="@cert.Id" method="post" style="display:inline"
                                   onsubmit="return confirm('@Localizer.Get("Delete this certificate?")')">
                                 @Html.AntiForgeryToken()
-                                <button type="submit" style="border:none;background:none;color:#dc2626;cursor:pointer;">@Localizer.Get("Delete")</button>
+                                <permission controller="Certificate" action="Index" type="delete">
+                                    <button type="submit" style="border:none;background:none;color:#dc2626;cursor:pointer;">@Localizer.Get("Delete")</button>
+                                </permission>
                             </form>
                         </td>
                     </tr>

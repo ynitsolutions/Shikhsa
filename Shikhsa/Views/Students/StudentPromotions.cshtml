@@ -8,7 +8,7 @@
 <div class="container-fluid">
     <div class="card shadow-sm">
         <div class="card-body">
-            <form method="post" asp-action="StudentPromotions">
+            <form method="Post" asp-action="StudentPromotions">
 
                 <!-- Filter Fields (responsive grid) -->
                 <div class="row g-3">
@@ -75,9 +75,11 @@
                             <i class="ti ti-download"></i> @Localizer.Get("Export")
                         </button>
 
-                        <button type="button" class="btn btn-info" id="btnBulkStatus" title="@Localizer.Get("Bulk Promote")">
-                            <i class="ti ti-reload"></i> @Localizer.Get("Bulk Promote")
-                        </button>
+                        <permission controller="Students" action="StudentPromotions" type="edit">
+                            <button type="button" class="btn btn-info" id="btnBulkStatus" title="@Localizer.Get("Bulk Promote")">
+                                <i class="ti ti-reload"></i> @Localizer.Get("Bulk Promote")
+                            </button>
+                        </permission>
                     </div>
                 </div>
 
@@ -139,14 +141,16 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer.Get("Close")</button>
-                <button type="button" class="btn btn-primary" id="btnSaveStatus">@Localizer.Get("Promote")</button>
+                <permission controller="Students" action="StudentPromotions" type="edit">
+                    <button type="button" class="btn btn-primary" id="btnSaveStatus">@Localizer.Get("Promote")</button>
+                </permission>
             </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
-    <script>
+  @*   <script>
         $(document).on('change', '#chkAll', function() {
             $('.student-checkbox').prop('checked', $(this).prop('checked'));
         });
@@ -203,12 +207,87 @@
             });
         });
 
-        // Re‑initialise Select2 inside modal
-        // $('#statusModal').on('shown.bs.modal', function() {
-        //     $('#ClassId, #SectionId, #BatchId').select2({
-        //         dropdownParent: $('#statusModal'),
-        //         width: '100%'
-        //     });
-        // });
+    </script> *@
+    <script>
+        $(document).ready(function () {
+
+            // Select All
+            $(document).on("change", "#chkAll", function () {
+                $(".student-checkbox").prop("checked", $(this).prop("checked"));
+            });
+
+            // Single Student Promote
+            $(document).on("click", ".btnStatus", function () {
+
+                var studentId = $(this).attr("data-studentid");
+
+                $("#StudentIds").val(studentId);
+
+                $(".student-checkbox").prop("checked", false);
+
+                $("#statusModal").modal("show");
+            });
+
+            // Bulk Promote
+            $("#btnBulkStatus").on("click", function () {
+
+                var ids = [];
+
+                $(".student-checkbox:checked").each(function () {
+                    ids.push($(this).val());
+                });
+
+                if (ids.length === 0) {
+                    ShowWarning("Select student first");
+                    return;
+                }
+
+                $("#StudentIds").val(ids.join(','));
+
+                $("#statusModal").modal("show");
+            });
+
+            // Save Promotion
+            $("#btnSaveStatus").on("click", function () {
+
+                var studentIds = $("#StudentIds").val();
+
+                if (!studentIds) {
+                    ShowWarning("Please select at least one student.");
+                    return;
+                }
+
+                var data = {
+                    StudentIds: studentIds,
+                    ClassId: $("#ClassId").val() || null,
+                    SectionId: $("#SectionId").val() || null,
+                    BatchId: $("#BatchId").val() || null,
+                    __RequestVerificationToken:
+                        $('input[name="__RequestVerificationToken"]').val()
+                };
+
+                $.ajax({
+                    url: '@Url.Action("SaveStudentPromotions", "Students")',
+                    type: 'POST',
+                    data: data,
+
+                    success: function (response) {
+
+                        if (response.success) {
+                            ShowSuccess(response.message);
+                            location.reload();
+                        }
+                        else {
+                            ShowError(response.message);
+                        }
+                    },
+
+                    error: function (xhr) {
+                        ShowError(xhr.responseText);
+                    }
+                });
+            });
+
+        });
     </script>
 }

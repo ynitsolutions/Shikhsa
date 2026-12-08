@@ -194,9 +194,22 @@
 
                 <!-- Responsive Form Actions (full-width stacked on mobile, inline on sm+) -->
                 <div class="d-grid gap-2 d-sm-flex justify-content-sm-start mt-3">
-                    <button class="btn btn-primary" type="submit">
-                        @(isEdit ? Localizer.Get("Update Configuration") : Localizer.Get("Save Configuration"))
-                    </button>
+                    @if (!isEdit)
+                    {
+                        <permission controller="FeeHeading" action="TransportFeeConfig" type="create">
+                        <button class="btn btn-primary" type="submit">
+                            @(isEdit ? Localizer.Get("Update Configuration") : Localizer.Get("Save Configuration"))
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="FeeHeading" action="TransportFeeConfig" type="edit">
+                        <button class="btn btn-primary" type="submit">
+                            @(isEdit ? Localizer.Get("Update Configuration") : Localizer.Get("Save Configuration"))
+                        </button>
+                        </permission>
+                    }
                     <a asp-action="TransportFeeConfig" class="btn btn-secondary">@Localizer.Get("Reset")</a>
                 </div>
             </form>
@@ -267,17 +280,21 @@
                                 </td>
                                 <td class="text-nowrap">
                                     <div class="d-flex gap-1">
-                                        <a asp-action="TransportFeeConfig" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
-                                            @Localizer.Get("Edit")
-                                        </a>
+                                        <permission controller="FeeHeading" action="TransportFeeConfig" type="edit">
+                                            <a asp-action="TransportFeeConfig" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                                @Localizer.Get("Edit")
+                                            </a>
+                                        </permission>
                                         @if (item.IsActive)
                                         {
                                             <form asp-action="DeleteTransportFeeConfig" method="post" class="d-inline">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@item.Id" />
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('@Localizer.Get("Deactivate this configuration?")')">
-                                                    @Localizer.Get("Deactivate")
-                                                </button>
+                                                <permission controller="FeeHeading" action="TransportFeeConfig" type="delete">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('@Localizer.Get("Deactivate this configuration?")')">
+                                                        @Localizer.Get("Deactivate")
+                                                    </button>
+                                                </permission>
                                             </form>
                                         }
                                     </div>

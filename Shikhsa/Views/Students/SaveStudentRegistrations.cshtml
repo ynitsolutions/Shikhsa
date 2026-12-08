@@ -16,9 +16,22 @@
 
     <div class="card">
         <div class="card-header">
-            <button type="button" class="btn btn-primary" onclick="document.getElementById('studentRegistrationForm').submit();">
-                <i class="ti ti-device-floppy fs-3"></i>
-            </button>
+            @if (Model.StudentId == 0)
+            {
+                <permission controller="Students" action="StudentRegistrations" type="create">
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('studentRegistrationForm').submit();">
+                    <i class="ti ti-device-floppy fs-3"></i>
+                </button>
+                </permission>
+            }
+            else
+            {
+                <permission controller="Students" action="StudentRegistrations" type="edit">
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('studentRegistrationForm').submit();">
+                    <i class="ti ti-device-floppy fs-3"></i>
+                </button>
+                </permission>
+            }
             <permission controller="Students" action="StudentRegistrations" type="view">
                 <a asp-controller="Students"
                    asp-action="StudentRegistrations"

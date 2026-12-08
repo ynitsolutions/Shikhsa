@@ -20,10 +20,24 @@
                         : $"{@Localizer.Get("Edit Staff")} ({string.Join(" ", new[] { Model.FirstName, Model.MiddleName, Model.LastName }.Where(s => !string.IsNullOrEmpty(s)))})")
                 </h4>
                 <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-success btn-sm">
-                        <i class="ti ti-device-floppy"></i>
-                        @Localizer.Get("Save")
-                    </button>
+                    @if (Model.StaffId == 0)
+                    {
+                        <permission controller="Staff" action="Staffs" type="create">
+                        <button class="btn btn-success btn-sm">
+                            <i class="ti ti-device-floppy"></i>
+                            @Localizer.Get("Save")
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="Staff" action="Staffs" type="edit">
+                        <button class="btn btn-success btn-sm">
+                            <i class="ti ti-device-floppy"></i>
+                            @Localizer.Get("Save")
+                        </button>
+                        </permission>
+                    }
                     <a asp-action="Staffs" class="btn btn-danger btn-sm">
                         @Localizer.Get("Cancel")
                     </a>

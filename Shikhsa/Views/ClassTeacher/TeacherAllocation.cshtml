@@ -2,7 +2,7 @@
 @model Shikhsa.ViewModels.ClassTeacherAssignmentVM
 
 @{
-    ViewData["Title"] = "Class Teacher & Subject Assignment";
+    ViewData["Title"] = @Localizer.Get("Class Teacher & Subject Assignment");
 }
 
 <div class="container-fluid">
@@ -20,14 +20,14 @@
             <div class="row">
 
                 <div class="col-md-3">
-                    <label> @Localizer.Get("Academic")  @Localizer.Get("Batch")</label>
+                    <label> @Localizer.Get("Academic Batch")</label>
 
                     <select asp-for="BatchId"
                             asp-items="Model.Batches"
                             class="form-control select2 required"
                             id="BatchId">
 
-                        <option value=""> @Localizer.Get("Select")  @Localizer.Get("Batch")</option>
+                        <option value=""> @Localizer.Get("Select Batch")</option>
 
                     </select>
 
@@ -42,7 +42,7 @@
                             class="form-control select2 required"
                             id="SectionId">
 
-                        <option value=""> @Localizer.Get("Select")  @Localizer.Get("Section")</option>
+                        <option value=""> @Localizer.Get("Select  Section")</option>
 
                     </select>
 
@@ -50,13 +50,13 @@
 
                 <div class="col-md-3">
 
-                    <label> @Localizer.Get("Copy")  @Localizer.Get("From")  @Localizer.Get("Batch")</label>
+                    <label> @Localizer.Get("Copy From Batch")</label>
 
                     <select id="CopyBatchId"
                             asp-items="Model.CopyBatches"
                             class="form-control select2">
 
-                        <option value=""> @Localizer.Get("Select")  @Localizer.Get("Batch")</option>
+                        <option value=""> @Localizer.Get("Select Batch")</option>
 
                     </select>
 
@@ -73,14 +73,16 @@
 
                     </button>
 
-                    <button class="btn btn-warning"
-                            id="btnCopy">
-
-                        <i class="fa fa-copy"></i>
-
-                         @Localizer.Get("Copy")
-
-                    </button>
+                    <permission controller="ClassTeacher" action="TeacherAllocation" type="create">
+                        <button class="btn btn-warning"
+                                id="btnCopy">
+    
+                            <i class="fa fa-copy"></i>
+    
+                             @Localizer.Get("Copy")
+    
+                        </button>
+                    </permission>
 
                 </div>
 
@@ -93,12 +95,12 @@
 
             <div class="text-end mt-3">
                 <permission controller="ClassTeacher" action="TeacherAllocation" type="create">
-                        <button class="btn btn-success"
+                        <button class="btn btn-success btn-sm"
                                 id="btnSave">
 
                             <i class="fa fa-check-circle"></i>
 
-                             @Localizer.Get("Save")  @Localizer.Get("Assignment")
+                             @Localizer.Get("Save Assignment")
 
                         </button>
                 </permission>
@@ -139,11 +141,13 @@
 
         <td class="text-center">
 
-            <button type="button" class="btn btn-danger btnDelete">
-
-                <i class="fa fa-trash"></i>
-
-            </button>
+            <permission controller="ClassTeacher" action="TeacherAllocation" type="delete">
+                <button type="button" class="btn btn-danger btnDelete">
+    
+                    <i class="fa fa-trash"></i>
+    
+                </button>
+            </permission>
 
         </td>
 

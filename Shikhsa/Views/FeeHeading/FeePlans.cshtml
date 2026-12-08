@@ -176,7 +176,9 @@
 
                                 <div class="col-12 text-end form-actions d-flex flex-wrap justify-content-end gap-2 mt-3">
                                     <button type="reset" class="btn btn-outline-secondary">@Localizer.Get("Reset")</button>
-                                    <button type="submit" class="btn btn-primary">@Localizer.Get("Save Tuition Plan")</button>
+                                    <permission controller="FeeHeading" action="TuitionFee" type="create">
+                                        <button type="submit" class="btn btn-primary">@Localizer.Get("Save Tuition Plan")</button>
+                                    </permission>
                                 </div>
                             </form>
 
@@ -295,7 +297,9 @@
 
                                 <div class="col-12 text-end form-actions d-flex flex-wrap justify-content-end gap-2 mt-3">
                                     <button type="reset" class="btn btn-outline-secondary">@Localizer.Get("Reset")</button>
-                                    <button type="submit" class="btn btn-success">@Localizer.Get("Save Transport Plan")</button>
+                                    <permission controller="FeeHeading" action="TransportFee" type="create">
+                                        <button type="submit" class="btn btn-success">@Localizer.Get("Save Transport Plan")</button>
+                                    </permission>
                                 </div>
                             </form>
 
@@ -328,15 +332,19 @@
                                                     <td>₹@p.TransportFee</td>
                                                     <td>@p.TransportOption</td>
                                                     <td class="text-center">
-                                                        <a asp-action="SaveTransportFee" asp-route-id="@p.TransportFeePlanId" class="btn btn-outline-primary btn-action-sm" title="@Localizer.Get("Edit")">
-                                                            <span class="ti ti-pencil"></span>
-                                                        </a>
+                                                        <permission controller="FeeHeading" action="TransportFee" type="edit">
+                                                            <a asp-action="SaveTransportFee" asp-route-id="@p.TransportFeePlanId" class="btn btn-outline-primary btn-action-sm" title="@Localizer.Get("Edit")">
+                                                                <span class="ti ti-pencil"></span>
+                                                            </a>
+                                                        </permission>
                                                         <form asp-action="DeleteTransportFee" asp-route-id="@p.TransportFeePlanId" method="post" class="d-inline"
                                                               onsubmit="return confirm('@Localizer.Get("Delete this plan?")');">
                                                             @Html.AntiForgeryToken()
-                                                            <button type="submit" class="btn btn-outline-danger btn-action-sm" title="@Localizer.Get("Delete")">
-                                                                <span class="ti ti-trash"></span>
-                                                            </button>
+                                                            <permission controller="FeeHeading" action="TransportFee" type="delete">
+                                                                <button type="submit" class="btn btn-outline-danger btn-action-sm" title="@Localizer.Get("Delete")">
+                                                                    <span class="ti ti-trash"></span>
+                                                                </button>
+                                                            </permission>
                                                         </form>
                                                     </td>
                                                 </tr>
@@ -419,7 +427,9 @@
                                 <div class="col-12 text-end form-actions d-flex flex-wrap justify-content-end gap-2 mt-3">
                                     <button type="reset" class="btn btn-outline-secondary">@Localizer.Get("Reset")</button>
 
-                                    <button type="submit" class="btn btn-danger">@Localizer.Get("Save Hostel Plan")</button>
+                                    <permission controller="FeeHeading" action="HostelFee" type="create">
+                                        <button type="submit" class="btn btn-danger">@Localizer.Get("Save Hostel Plan")</button>
+                                    </permission>
                                 </div>
                             </form>
 

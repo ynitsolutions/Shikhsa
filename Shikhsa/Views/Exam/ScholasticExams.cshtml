@@ -98,7 +98,18 @@
 
                     <!-- Buttons -->
                     <div class="col-12 col-md-6 d-flex align-items-end justify-content-md-end justify-content-start gap-2 flex-wrap mt-2">
-                        <button type="submit" class="btn btn-primary">@Localizer.Get("Save")</button>
+                        @if (Model.Exam.Id == 0)
+                        {
+                            <permission controller="Exam" action="ScholasticExams" type="create">
+                            <button type="submit" class="btn btn-primary">@Localizer.Get("Save")</button>
+                            </permission>
+                        }
+                        else
+                        {
+                            <permission controller="Exam" action="ScholasticExams" type="edit">
+                            <button type="submit" class="btn btn-primary">@Localizer.Get("Save")</button>
+                            </permission>
+                        }
                         <a asp-action="Index" class="btn btn-secondary">@Localizer.Get("Reset")</a>
                     </div>
                 </div>
@@ -217,11 +228,11 @@
                 loadSubjects();
             }
 
-            // Initialise DataTable
-            $("#testlist").DataTable({
-                responsive: true,
-                autoWidth: false
-            });
+            // // Initialise DataTable
+            // $("#testlist").DataTable({
+            //     responsive: true,
+            //     autoWidth: false
+            // });
 
             // Ensure select2 width is responsive
             $('.select2').select2({

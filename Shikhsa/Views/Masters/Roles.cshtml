@@ -39,10 +39,19 @@
 
                         <!-- Buttons -->
                         <div class="mt-3 d-flex flex-wrap gap-2">
-                            <permission controller="Masters" action="Roles" type="create">
-                                <button type="submit" class="btn btn-success">@Localizer.Get("Save")</button>
-                            </permission>
-                            <button type="reset" class="btn btn-secondary">@Localizer.Get("Reset")</button>
+                            @if (Model.Id == string.Empty)
+                            {
+                                <permission controller="Masters" action="Roles" type="create">
+                                    <button type="submit" class="btn btn-success btn-sm">@Localizer.Get("Save")</button>
+                                </permission>
+                            }
+                            else
+                            {
+                                <permission controller="Masters" action="Roles" type="edit">
+                                    <button type="submit" class="btn btn-success btn-sm">@Localizer.Get("Save")</button>
+                                </permission>
+                            }
+                            <button type="reset" class="btn btn-secondary btn-sm">@Localizer.Get("Reset")</button>
                         </div>
                     </form>
                 </div>
@@ -101,7 +110,11 @@
                                                     <permission controller="Masters" action="Roles" type="delete">
                                                         <form asp-action="DeleteRoles" method="post" style="display:inline;">
                                                             <input type="hidden" name="id" value="@item.Id" />
-                                                            <button type="submit" class="btn @(item.IsActive ? "btn-danger" : "btn-success") btn-sm" onclick="return confirm('Are you sure?');">
+                                                            <button type="submit"
+                                                                    class="btn @(item.IsActive ? "btn-danger" : "btn-success") btn-sm"
+                                                                    data-confirm="@Localizer.Get(item.IsActive ? "Do you want to deactivate this role?" : "Do you want to activate this role?")"
+                                                                    data-confirm-text="@Localizer.Get(item.IsActive ? "Yes, deactivate" : "Yes, activate")"
+                                                                    data-confirm-color="@(item.IsActive ? "#dc3545" : "#198754")">
                                                                 @(item.IsActive ? Localizer.Get("InActive") : Localizer.Get("Active"))
                                                             </button>
                                                         </form>

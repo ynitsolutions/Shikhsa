@@ -3,6 +3,7 @@
 
 @{
     var batchList = ViewBag.BatchList as List<Batches>;
+    ViewData["Title"] = @Localizer.Get("Batch");
 }
 
 <div class="container-fluid">
@@ -64,9 +65,22 @@
 
                 <!-- Buttons: stack on small screens -->
                 <div class="d-flex flex-wrap gap-2">
-                    <button type="submit" class="btn btn-success">
-                        @(Model.BatchId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
-                    </button>
+                    @if (Model.BatchId == 0)
+                    {
+                        <permission controller="Masters" action="Batches" type="create">
+                        <button type="submit" class="btn btn-success">
+                            @(Model.BatchId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                        </button>
+                        </permission>
+                    }
+                    else
+                    {
+                        <permission controller="Masters" action="Batches" type="edit">
+                        <button type="submit" class="btn btn-success">
+                            @(Model.BatchId == 0 ? Localizer.Get("Save") : Localizer.Get("Update"))
+                        </button>
+                        </permission>
+                    }
                     <a href="@Url.Action("Batches")" class="btn btn-secondary">
                         @Localizer.Get("Reset")
                     </a>
@@ -87,6 +101,7 @@
                             <th class="text-center">@Localizer.Get("Admission")</th>
                             <th class="text-center">@Localizer.Get("Payment")</th>
                             <th class="text-center">@Localizer.Get("Current Year")</th>
+                            <th class="text-center">@Localizer.Get("Status")</th>
                             <th style="min-width:150px;">@Localizer.Get("Action")</th>
                         </tr>
                     </thead>
@@ -107,6 +122,16 @@
                                 <td class="text-center">
                                     <input type="checkbox" @(item.IsCurrentYear ? "checked" : "") disabled />
                                 </td>
+                                <td class="text-center">
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">@Localizer.Get("Active")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@Localizer.Get("InActive")</span>
+                                    }
+                                </td>
                                 <td>
                                     <div class="d-flex flex-wrap gap-1">
                                         <permission controller="Masters" action="Batches" type="edit">
@@ -115,12 +140,22 @@
                                             </a>
                                         </permission>
                                         <permission controller="Masters" action="Batches" type="delete">
+                                            <form asp-action="DeleteBatches" method="post" style="display:inline;">
+                                                <input type="hidden" name="id" value="@item.BatchId" />
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        data-confirm="@Localizer.Get("Delete this record?")">
+                                                    @Localizer.Get("Delete")
+                                                </button>
+                                            </form>
+                                        </permission>
+                                       @*  <permission controller="Masters" action="Batches" type="delete">
                                             <a href="@Url.Action("DeleteBatches", new { id = item.BatchId })"
                                                onclick="return confirm('@Localizer.Get("Delete this record?")');"
                                                class="btn btn-danger btn-sm">
                                                 @Localizer.Get("Delete")
                                             </a>
-                                        </permission>
+                                        </permission> *@
                                     </div>
                                 </td>
                             </tr>
